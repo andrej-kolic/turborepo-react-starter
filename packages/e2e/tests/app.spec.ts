@@ -28,6 +28,31 @@ test.describe('app smoke', () => {
     },
   );
 
+  test('opens the showcase from the home page and each component page from the showcase', async ({
+    page,
+  }) => {
+    const appPage = new AppPage(page);
+    await appPage.goto();
+
+    await appPage.openShowcaseFromHome();
+    await expect(appPage.showcasePage).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/showcase');
+
+    await appPage.openFromShowcase('Scroller');
+    await expect(appPage.scroller).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/showcase/scroller');
+
+    await page.goBack();
+    await appPage.openFromShowcase('Errors');
+    await expect(appPage.errorDemos).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/showcase/errors');
+
+    await page.goBack();
+    await appPage.openFromShowcase('Asset imports');
+    await expect(appPage.resourceCards).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/showcase/asset-imports');
+  });
+
   test('shows the build version and environment in the header', async ({
     page,
   }) => {
@@ -45,25 +70,25 @@ test.describe('app smoke', () => {
     page,
   }) => {
     const appPage = new AppPage(page);
-    await appPage.gotoAssetImports();
+    await appPage.gotoErrors();
 
-    await appPage.throwDemoError();
+    await appPage.throwRouteError();
     await expect(appPage.routeError).toContainText('Something went wrong');
-    await expect(appPage.resourceCards).toBeHidden();
+    await expect(appPage.errorDemos).toBeHidden();
     // the layout around the page stays
     await expect(appPage.header).toBeVisible();
     await expect(appPage.appError).toBeHidden();
 
     await appPage.tryAgain();
     await expect(appPage.routeError).toBeHidden();
-    await expect(appPage.resourceCards).toBeVisible();
+    await expect(appPage.errorDemos).toBeVisible();
   });
 
   test('shows the app error screen on an error outside the router and recovers on Try again', async ({
     page,
   }) => {
     const appPage = new AppPage(page);
-    await appPage.goto();
+    await appPage.gotoErrors();
 
     await appPage.throwAppError();
     await expect(appPage.appError).toContainText('Something went wrong');
@@ -72,6 +97,6 @@ test.describe('app smoke', () => {
 
     await appPage.tryAgain();
     await expect(appPage.appError).toBeHidden();
-    await appPage.expectRegisteredRegionsVisible();
+    await expect(appPage.errorDemos).toBeVisible();
   });
 });

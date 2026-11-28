@@ -4,7 +4,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
 ## Add a page
 
-1. Create two files in `src/routes/`. The file name is the path: `contact.tsx` is `/contact`, `demo/asset-imports.tsx` is `/demo/asset-imports`, `index.tsx` is `/`.
+1. Create two files in `src/routes/`. The file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
 
    ```tsx
    // contact.tsx: in the main bundle; route options only, no component
@@ -39,7 +39,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
    Commit `routeTree.gen.ts` with the route. `Verify: Code` fails when the committed file differs from a fresh one.
 
-3. Link to it with `<Link to="/contact">`; the menu is [`components/MainNav`](../../packages/web/src/components/MainNav/index.tsx). A link to a path that doesn't exist fails `pnpm check:type`.
+3. Link to it with `<Link to="/contact">`; the menu is [`components/MainNav`](../../packages/web/src/components/MainNav/index.tsx). A demo page under `showcase/` goes in the showcase list instead, [`routes/showcase/index.lazy.tsx`](../../packages/web/src/routes/showcase/index.lazy.tsx). A link to a path that doesn't exist fails `pnpm check:type`.
 
 4. Add the page's `data-testid` to `PAGES` in [`packages/dev-tools/config/page-split-check.ts`](../../packages/dev-tools/config/page-split-check.ts) and to the [test ID registry](component-validation-contract.md#registry). `pnpm check:page-split` then fails if the page's component ever lands in the main bundle.
 

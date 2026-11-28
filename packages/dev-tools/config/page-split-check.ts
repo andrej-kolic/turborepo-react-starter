@@ -8,17 +8,12 @@ import { readBuildScripts, readEagerFiles } from './build-output';
 
 export type Page = { path: string; source: string; testId: string };
 
-/** Each page's component file (a .lazy.tsx route) and the data-testid only that component renders. */
+/** Each page's data-testid, which only that page renders, and the file that renders it. */
 export const PAGES: readonly Page[] = [
   {
     path: '/',
-    source: 'packages/web/src/components/Scroller/index.tsx',
-    testId: 'scroller',
-  },
-  {
-    path: '/about',
-    source: 'packages/web/src/routes/about.lazy.tsx',
-    testId: 'about-page',
+    source: 'packages/web/src/routes/index.lazy.tsx',
+    testId: 'home-page',
   },
   {
     path: '/todos',
@@ -26,14 +21,34 @@ export const PAGES: readonly Page[] = [
     testId: 'todos-page',
   },
   {
+    path: '/showcase',
+    source: 'packages/web/src/routes/showcase/index.lazy.tsx',
+    testId: 'showcase-page',
+  },
+  {
+    path: '/showcase/asset-imports',
+    source: 'packages/web/src/components/ResourceCards/index.tsx',
+    testId: 'resource-cards',
+  },
+  {
+    path: '/showcase/errors',
+    source: 'packages/web/src/components/ErrorDemos/index.tsx',
+    testId: 'error-demos',
+  },
+  {
+    path: '/showcase/scroller',
+    source: 'packages/web/src/components/Scroller/index.tsx',
+    testId: 'scroller',
+  },
+  {
     path: '/settings',
     source: 'packages/web/src/routes/settings.lazy.tsx',
     testId: 'settings-page',
   },
   {
-    path: '/demo/asset-imports',
-    source: 'packages/web/src/components/ResourceCards/index.tsx',
-    testId: 'resource-cards',
+    path: '/about',
+    source: 'packages/web/src/routes/about.lazy.tsx',
+    testId: 'about-page',
   },
 ];
 
