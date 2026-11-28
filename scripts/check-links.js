@@ -40,7 +40,12 @@ function findMarkdownFiles() {
 // Captures the path portion, excluding query strings and anchors.
 const LINK_RE = /\[(?:[^\]]*)\]\(([^)#?]+)(?:[#?][^)]*)?\)/g;
 
-function extractLinks(content) {
+// Code blocks and `inline code` show link syntax as plain text, never as a
+// clickable link, so a sample path there must not count as a broken link.
+const CODE_RE = /^[ \t]*```[\s\S]*?^[ \t]*```|`[^`\n]*`/gm;
+
+function extractLinks(source) {
+  const content = source.replace(CODE_RE, '');
   const links = [];
   let m;
   LINK_RE.lastIndex = 0;
