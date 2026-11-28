@@ -16,29 +16,19 @@ export const PAGES: readonly Page[] = [
     testId: 'home-page',
   },
   {
-    path: '/showcase',
-    source: 'packages/web/src/routes/showcase/index.lazy.tsx',
-    testId: 'showcase-page',
-  },
-  {
-    path: '/showcase/scroller',
-    source: 'packages/web/src/components/Scroller/index.tsx',
-    testId: 'scroller',
-  },
-  {
-    path: '/about',
-    source: 'packages/web/src/routes/about.lazy.tsx',
-    testId: 'about-page',
-  },
-  {
     path: '/todos',
     source: 'packages/web/src/routes/todos.lazy.tsx',
     testId: 'todos-page',
   },
   {
-    path: '/settings',
-    source: 'packages/web/src/routes/settings.lazy.tsx',
-    testId: 'settings-page',
+    path: '/showcase',
+    source: 'packages/web/src/routes/showcase/index.lazy.tsx',
+    testId: 'showcase-page',
+  },
+  {
+    path: '/showcase/asset-imports',
+    source: 'packages/web/src/components/ResourceCards/index.tsx',
+    testId: 'resource-cards',
   },
   {
     path: '/showcase/errors',
@@ -46,9 +36,19 @@ export const PAGES: readonly Page[] = [
     testId: 'error-demos',
   },
   {
-    path: '/showcase/asset-imports',
-    source: 'packages/web/src/components/ResourceCards/index.tsx',
-    testId: 'resource-cards',
+    path: '/showcase/scroller',
+    source: 'packages/web/src/components/Scroller/index.tsx',
+    testId: 'scroller',
+  },
+  {
+    path: '/settings',
+    source: 'packages/web/src/routes/settings.lazy.tsx',
+    testId: 'settings-page',
+  },
+  {
+    path: '/about',
+    source: 'packages/web/src/routes/about.lazy.tsx',
+    testId: 'about-page',
   },
 ];
 
