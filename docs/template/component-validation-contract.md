@@ -46,9 +46,12 @@ Kebab-case, unique within a rendered page, no package prefix (`app-header`, not 
 | `app-header`     | `Header`                            | `packages/web/src/components/Header/index.tsx`           |
 | `resource-cards` | `ResourceCards`                     | `packages/web/src/components/ResourceCards/index.tsx`    |
 | `scroller`       | `Scroller` (via `DynamicList` prop) | `packages/web/src/components/Scroller/index.tsx`         |
+| `error-demos`    | `ErrorDemos`                        | `packages/web/src/components/ErrorDemos/index.tsx`       |
 | `app-error`      | `AppErrorBoundary` fallback         | `packages/web/src/components/AppErrorBoundary/index.tsx` |
 | `route-error`    | `RouteError` (router error screen)  | `packages/web/src/components/RouteError/index.tsx`       |
 | `not-found`      | `NotFound` (no route matches)       | `packages/web/src/components/NotFound/index.tsx`         |
+| `home-page`      | `HomePage` (`/`)                    | `packages/web/src/routes/index.lazy.tsx`                 |
+| `showcase-page`  | `ShowcasePage` (`/showcase`)        | `packages/web/src/routes/showcase/index.lazy.tsx`        |
 | `about-page`     | `AboutPage` (`/about`)              | `packages/web/src/routes/about.lazy.tsx`                 |
 | `todos-page`     | `TodosPage` (`/todos`)              | `packages/web/src/routes/todos.lazy.tsx`                 |
 | `settings-page`  | `SettingsPage` (`/settings`)        | `packages/web/src/routes/settings.lazy.tsx`              |

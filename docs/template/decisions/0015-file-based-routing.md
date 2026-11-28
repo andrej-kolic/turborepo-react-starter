@@ -22,7 +22,7 @@ A spike on 2026-11-18 (`@tanstack/router-plugin` 1.169.0, `@tanstack/react-route
 - **`routeTree.gen.ts` is committed.** "Don't gitignore your `routeTree.gen.ts` file. This file is part of your application." ([discussion #1218](https://github.com/TanStack/router/discussions/1218)). `Verify: Code` regenerates it and fails on a difference; the formatter, oxlint and knip's unused-export check skip it.
 - **`pnpm check:page-split`** fails a build whose startup scripts (`index.html`'s scripts and their static imports) contain a page's component, found by its `data-testid`. `check:size` sums every file, so it can't tell.
 - **Deep links:** absolute asset URLs on every bundler (`base: '/'`, `publicPath: '/'`); an `index.html` fallback on the esbuild dev server and `serve -s` previews; Netlify `/* /index.html 200`; on CloudFront a viewer-request function that rewrites paths without a file extension to `/index.html`, so a missing asset still gets a 404.
-- **`/demo/asset-imports`**, two levels deep, holds the asset-loading cards, and the `@smoke` test opens it directly: a relative asset URL then breaks on every bundler in CI.
+- **`/showcase/asset-imports`**, two levels deep, holds the asset-loading cards, and the `@smoke` test opens it directly: a relative asset URL then breaks on every bundler in CI.
 - **One router package: web.** TanStack's monorepo examples put routes in their own package so feature packages get typed links ([router-monorepo-simple-lazy](https://github.com/TanStack/router/tree/main/examples/react/router-monorepo-simple-lazy)); no package here links to a route.
 
 ## Rejected

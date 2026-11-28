@@ -1,8 +1,8 @@
 /**
- * Shared helper for the E2E tests that open the app's pages: the home page and the asset imports page.
+ * Shared helper for the E2E tests that open the app's pages: the home page, the showcase and its component pages.
  *
  * It knows how to find the pages' parts (header, cards, error screens) and how to do what a test needs
- * (open a page, click "Throw error" or "Throw app error", switch the tab away), so each test calls `appPage.throwDemoError()`
+ * (open a page, click "Throw route error" or "Throw app error", switch the tab away), so each test calls `appPage.throwRouteError()`
  * instead of repeating how to find that button.
  */
 
@@ -17,8 +17,11 @@ export class AppPage {
   readonly page: Page;
   readonly main: Locator;
   readonly header: Locator;
+  readonly homePage: Locator;
+  readonly showcasePage: Locator;
   readonly resourceCards: Locator;
   readonly scroller: Locator;
+  readonly errorDemos: Locator;
   readonly aboutPage: Locator;
   readonly routeError: Locator;
   readonly appError: Locator;
@@ -27,8 +30,11 @@ export class AppPage {
     this.page = page;
     this.main = page.locator('main');
     this.header = page.getByTestId('app-header');
+    this.homePage = page.getByTestId('home-page');
+    this.showcasePage = page.getByTestId('showcase-page');
     this.resourceCards = page.getByTestId('resource-cards');
     this.scroller = page.getByTestId('scroller');
+    this.errorDemos = page.getByTestId('error-demos');
     this.aboutPage = page.getByTestId('about-page');
     this.routeError = page.getByTestId('route-error');
     this.appError = page.getByTestId('app-error');
@@ -50,7 +56,19 @@ export class AppPage {
 
   /** Opens the asset imports page directly, two levels deep, as a deep link or reload would. */
   gotoAssetImports(): Promise<Response | null> {
-    return this.page.goto('/demo/asset-imports');
+    return this.page.goto('/showcase/asset-imports');
+  }
+
+  gotoErrors(): Promise<Response | null> {
+    return this.page.goto('/showcase/errors');
+  }
+
+  async openShowcaseFromHome(): Promise<void> {
+    await this.homePage.getByRole('link', { name: 'showcase' }).click();
+  }
+
+  async openFromShowcase(name: string): Promise<void> {
+    await this.showcasePage.getByRole('link', { name }).click();
   }
 
   expectOnOrigin(appUrl: string): void {
@@ -60,7 +78,7 @@ export class AppPage {
   async expectRegisteredRegionsVisible(): Promise<void> {
     await expect(this.main).toBeVisible();
     await expect(this.header).toBeVisible();
-    await expect(this.scroller).toBeVisible();
+    await expect(this.homePage).toBeVisible();
   }
 
   /**
@@ -92,8 +110,8 @@ export class AppPage {
       .click();
   }
 
-  async throwDemoError(): Promise<void> {
-    await this.page.getByRole('button', { name: 'Throw error' }).click();
+  async throwRouteError(): Promise<void> {
+    await this.page.getByRole('button', { name: 'Throw route error' }).click();
   }
 
   async throwAppError(): Promise<void> {

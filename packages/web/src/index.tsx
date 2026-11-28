@@ -3,7 +3,7 @@ import { add } from '@repo/ui/utils';
 import type { CustomType } from '@repo/commons';
 import { RouterProvider } from '@tanstack/react-router';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
-import { AppErrorDemo } from './components/AppErrorDemo';
+import { AppErrorThrower } from './components/AppErrorThrower';
 import { router } from './router';
 
 import '@repo/ui/theme.css';
@@ -31,7 +31,7 @@ export function WebApp(props: WebAppProps): React.JSX.Element {
   return (
     <AppErrorBoundary>
       <RouterProvider router={router} context={{ title: props.title }} />
-      <AppErrorDemo />
+      <AppErrorThrower />
     </AppErrorBoundary>
   );
 }
