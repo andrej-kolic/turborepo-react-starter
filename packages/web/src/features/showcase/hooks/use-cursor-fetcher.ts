@@ -20,7 +20,10 @@ export type Status =
   | 'error'
   | 'done';
 
-/** Discriminated union of pagination status, accumulated items, and error/abort metadata. */
+/**
+ * Discriminated union of pagination status, accumulated items, and error/abort
+ * metadata.
+ */
 export type State<T, C> =
   | { status: 'idle'; items: T[]; nextCursor: C | undefined }
   | {
@@ -34,7 +37,8 @@ export type State<T, C> =
   | { status: 'done'; items: T[] };
 
 /**
- * Cursor-based pagination hook that loads pages via fetch, merges items, and exposes fetchNext and abortFetch.
+ * Cursor-based pagination hook that loads pages via fetch, merges items, and
+ * exposes fetchNext and abortFetch.
  * Ignores duplicate calls while loading or after completion.
  */
 export const useCursorFetcher = <T, C>(

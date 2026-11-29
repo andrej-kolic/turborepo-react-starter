@@ -1,10 +1,13 @@
 /**
- * Check a bundler app's build output for its env guards, Sentry's guard and linked source maps.
+ * Check a bundler app's build output for its env guards, Sentry's guard and
+ * linked source maps.
  *
- * Usage: each bundler app's `check:env-guards` script, run in the app's folder by Turbo after its build:
+ * Usage: each bundler app's `check:env-guards` script, run in the app's folder
+ * by Turbo after its build:
  *   dev-tools-check-env-guards
  *
- * Exits 1 if any check fails. Invoked via `dev-tools-check-env-guards` (bin/check-env-guards.js → run-ts.js).
+ * Exits 1 if any check fails. Invoked via `dev-tools-check-env-guards`
+ * (bin/check-env-guards.js → run-ts.js).
  */
 
 import { basename } from 'node:path';

@@ -1,6 +1,7 @@
 /**
- * Pure CLI argument helpers — kept separate from bin/ so they can be unit-tested
- * without Chrome/CDP (same pattern as Playwright and other CLI tools).
+ * Pure CLI argument helpers — kept separate from bin/ so they can be
+ * unit-tested without Chrome/CDP (same pattern as Playwright and other CLI
+ * tools).
  */
 
 /**
@@ -17,7 +18,10 @@ export function isTruthyFlag(value) {
  * Parse argv into positional args and `--key` / `--key=value` options.
  *
  * @param {string[]} argv
- * @returns {{ positionals: string[], options: Record<string, string | boolean> }}
+ * @returns {{
+ *   positionals: string[],
+ *   options: Record<string, string | boolean>
+ * }}
  */
 export function parseArgs(argv) {
   /** @type {string[]} */
@@ -64,7 +68,12 @@ export function resolveUrl(urlArg) {
  * Normalize shared browser CLI flags into typed session options.
  *
  * @param {Record<string, string | boolean>} options
- * @returns {{ selector?: string, noConsoleErrors: boolean, attach: boolean, timeout?: number }}
+ * @returns {{
+ *   selector?: string,
+ *   noConsoleErrors: boolean,
+ *   attach: boolean,
+ *   timeout?: number
+ * }}
  */
 export function sharedOptions(options) {
   return {

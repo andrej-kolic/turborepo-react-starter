@@ -1,14 +1,17 @@
 /**
- * Resolve app URL/port from BUNDLER / TARGET_URL, or run a child with TARGET_URL injected.
+ * Resolve app URL/port from BUNDLER / TARGET_URL, or run a child with
+ * TARGET_URL injected.
  *
  * Usage:
  *   dev-tools-app-target url [--preview]         Print resolved app URL
  *   dev-tools-app-target port [--preview]        Print resolved app port
- *   dev-tools-app-target resolve [--preview]     Print URL and port (tab-separated)
- *   dev-tools-app-target run <cmd> [args...]     Run command with dev TARGET_URL set
+ *   dev-tools-app-target resolve [--preview]     Print URL and port
+ *                                                (tab-separated)
+ *   dev-tools-app-target run <cmd> [args...]     Run command with dev
+ *                                                TARGET_URL set
  *
- * `run` passes through an existing TARGET_URL; otherwise resolves dev default from BUNDLER
- * and injects TARGET_URL on the child env.
+ * `run` passes through an existing TARGET_URL; otherwise resolves dev default
+ * from BUNDLER and injects TARGET_URL on the child env.
  *
  * Invoked via `dev-tools-app-target` (bin/app-target.js → run-ts.js).
  */

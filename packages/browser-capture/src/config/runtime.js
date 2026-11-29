@@ -19,7 +19,8 @@ export function isSanitizeEnabled() {
 }
 
 /**
- * Toggle post-capture artifact sanitization globally; `--no-sanitize` calls this during CLI parsing.
+ * Toggle post-capture artifact sanitization globally; `--no-sanitize` calls
+ * this during CLI parsing.
  *
  * @param {boolean} value
  */

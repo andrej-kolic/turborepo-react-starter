@@ -2,12 +2,14 @@
 /**
  * Ensure the dev app is running.
  *
- * Reads TARGET_URL from env (injected by dev-tools-app-target via pnpm browser:ensure-app).
+ * Reads TARGET_URL from env (injected by dev-tools-app-target via pnpm
+ * browser:ensure-app).
  * If the app is DOWN, starts `pnpm dev:app` and polls until it responds (60 s).
  * Exits 0 when live, exits 1 on timeout or immediate server crash.
  *
  * Options:
- *   --log-file <path>  Write dev-server stdout/stderr to a file (for CI debugging).
+ *   --log-file <path>  Write dev-server stdout/stderr to a file (for CI
+ *                      debugging).
  *                      On failure, the log is printed to stderr before exit.
  *
  * Run via pnpm browser:ensure-app — do not invoke directly.
@@ -115,7 +117,8 @@ server.on('exit', (code) => {
   serverExitCode = code;
 });
 
-// Short grace period to catch immediate crashes (port conflict, missing .env, etc.)
+// Short grace period to catch immediate crashes (port conflict, missing .env,
+// etc.)
 await new Promise((r) => setTimeout(r, 2000));
 
 if (serverExited) {

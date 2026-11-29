@@ -116,7 +116,8 @@ describe('rootOptions', () => {
     },
   );
 
-  // Vitest fails the run on an unhandled rejection, so passing means the failure was absorbed.
+  // Vitest fails the run on an unhandled rejection, so passing means the
+  // failure was absorbed.
   it('logsErrorWithoutReporting_whenSentryFileFailsToLoad', async () => {
     vi.stubEnv('PROD', true);
     vi.stubEnv('APP_REACT_SENTRY_DSN', DSN);
@@ -144,7 +145,8 @@ describe('mocked API', () => {
 
   function loadOptionalFeatures() {
     vi.resetModules();
-    // The service worker needs a real browser; replace MSW's browser setup at that boundary.
+    // The service worker needs a real browser; replace MSW's browser setup at
+    // that boundary.
     vi.doMock('@repo/core/mocks/browser', () => ({ createWorker }));
     return import('../optional-features');
   }

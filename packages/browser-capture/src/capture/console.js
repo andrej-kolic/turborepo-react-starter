@@ -13,7 +13,8 @@ import { isSanitizeEnabled } from '../config/runtime.js';
 import { sanitizeArtifacts } from '../sanitize/index.js';
 
 /**
- * Monitor console messages for a duration on the attached tab or most recent page.
+ * Monitor console messages for a duration on the attached tab or most recent
+ * page.
  *
  * @param {Record<string, string | boolean>} [options]
  * @param {string} [url]  required when --attach is set

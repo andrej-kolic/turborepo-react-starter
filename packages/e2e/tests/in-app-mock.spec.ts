@@ -1,7 +1,8 @@
 import { expect, test } from '../fixtures/app-target';
 import { TodosPage } from '../pages/todos.page'; // demo: the todos feature
 
-// These tests check the fake API built into the app. They run only with `APP_REACT_API_URL=mock pnpm e2e`.
+// These tests check the fake API built into the app. They run only with
+// `APP_REACT_API_URL=mock pnpm e2e`.
 test(
   'starts the service worker of the mock inside the app',
   { tag: '@in-app-mock' },

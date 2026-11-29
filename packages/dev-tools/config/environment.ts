@@ -12,14 +12,15 @@ const debuglog = util.debuglog('dev-tools');
 // Fixed: environmentSchema only knows APP_REACT_* keys.
 const PREFIX = 'APP_REACT';
 
-// The builds every check runs on (docs/template/build-profiles.md): no optional features, or all of them.
+// The builds every check runs on (docs/template/build-profiles.md): no optional
+// features, or all of them.
 const BUILD_PROFILES = ['bare', 'features'] as const;
 
 type BuildProfile = (typeof BUILD_PROFILES)[number];
 
 /**
- * The profile `BUILD_PROFILE` names, or undefined when it is unset or empty: a build without a profile,
- * such as a deploy build.
+ * The profile `BUILD_PROFILE` names, or undefined when it is unset or empty: a
+ * build without a profile, such as a deploy build.
  *
  * @throws Error when `BUILD_PROFILE` names no profile
  */
@@ -36,9 +37,10 @@ export function readBuildProfile(): BuildProfile | undefined {
 }
 
 /**
- * The env files to load, in order: a later file beats an earlier one (docs/template/env.md).
- * Each file is followed by its `.local` twin, except with a profile: a check must never read a developer's
- * secrets from a .local file.
+ * The env files to load, in order: a later file beats an earlier one
+ * (docs/template/env.md).
+ * Each file is followed by its `.local` twin, except with a profile: a check
+ * must never read a developer's secrets from a .local file.
  */
 function envFiles({
   buildEnvironment,
@@ -58,8 +60,10 @@ function envFiles({
   return profile ? files : files.flatMap((file) => [file, `${file}.local`]);
 }
 
-// The commit checked out in `dir`, or undefined outside a git checkout (e.g. a downloaded zip).
-// Read here, not passed in, so local and CI builds get it the same way, as Sentry's bundler plugins do.
+// The commit checked out in `dir`, or undefined outside a git checkout (e.g. a
+// downloaded zip).
+// Read here, not passed in, so local and CI builds get it the same way, as
+// Sentry's bundler plugins do.
 function readGitCommit(dir: string) {
   try {
     return execFileSync('git', ['rev-parse', 'HEAD'], {
@@ -74,21 +78,26 @@ function readGitCommit(dir: string) {
 
 /**
  * Load variables from .env files and process.env. Meant to be used in bundlers.
- * 1. Load .env files from envDir, a later one beating an earlier one: `.env`, `.env.<buildEnvironment>`,
- *    `.env.dev-server` for the dev server, `.env.features` on the `features` profile. Each is followed by
- *    its `.local` twin, unless `BUILD_PROFILE` is set
+ * 1. Load .env files from envDir, a later one beating an earlier one: `.env`,
+ *    `.env.<buildEnvironment>`, `.env.dev-server` for the dev server,
+ *    `.env.features` on the `features` profile. Each is followed by its
+ *    `.local` twin, unless `BUILD_PROFILE` is set
  * 2. Merge with process.env (process.env has precedence)
  * 3. Filter only variables with PREFIX
- * 4. Enhance with BUILD_ENVIRONMENT, GIT_COMMIT (the commit checked out in envDir) and customEnvVars
+ * 4. Enhance with BUILD_ENVIRONMENT, GIT_COMMIT (the commit checked out in
+ *    envDir) and customEnvVars
  * 5. Validate against `environmentSchema`
  *
  * @param envDir directory where .env files are located
- * @param buildEnvironment environment name, e.g. 'development', 'production', 'staging'
- * @param devServer true for the dev server, false for a build or a preview of one
+ * @param buildEnvironment environment name, e.g. 'development', 'production',
+ *   'staging'
+ * @param devServer true for the dev server, false for a build or a preview of
+ *   one
  * @param customEnvVars extra values, e.g. BUNDLER, MODE and PROD
  *
  * @returns validated environment variables to be used in the app
- * @throws Error listing every invalid or unknown variable, or when `BUILD_PROFILE` names no profile
+ * @throws Error listing every invalid or unknown variable, or when
+ *   `BUILD_PROFILE` names no profile
  */
 export function loadEnvironmentVariables({
   envDir,
@@ -146,8 +155,10 @@ export function loadEnvironmentVariables({
 }
 
 /**
- * Bundler `define` entries that replace each `import.meta.env.<KEY>` in the schema with its value at build time.
- * A key without a value becomes `undefined`, so the minifier drops code that an `if` on it guards.
+ * Bundler `define` entries that replace each `import.meta.env.<KEY>` in the
+ * schema with its value at build time.
+ * A key without a value becomes `undefined`, so the minifier drops code that an
+ * `if` on it guards.
  * Works as Vite `define`, Rspack `DefinePlugin` and esbuild `define`.
  */
 export function defineEnvironmentVariables(

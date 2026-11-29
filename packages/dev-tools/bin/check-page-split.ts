@@ -1,10 +1,12 @@
 /**
  * Check that a bundler app's build loads each page in its own file.
  *
- * Usage: each bundler app's `check:page-split` script, run in the app's folder by Turbo after its build:
+ * Usage: each bundler app's `check:page-split` script, run in the app's folder
+ * by Turbo after its build:
  *   dev-tools-check-page-split
  *
- * Exits 1 if any check fails. Invoked via `dev-tools-check-page-split` (bin/check-page-split.js → run-ts.js).
+ * Exits 1 if any check fails. Invoked via `dev-tools-check-page-split`
+ * (bin/check-page-split.js → run-ts.js).
  */
 
 import { basename } from 'node:path';

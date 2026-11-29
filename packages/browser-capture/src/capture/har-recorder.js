@@ -32,8 +32,10 @@ import fs from 'node:fs';
  */
 
 /**
- * Records network activity during an attach session into a minimal HAR 1.2 file.
- * Only captures requests that occur while attached — not the full page load history.
+ * Records network activity during an attach session into a minimal HAR 1.2
+ * file.
+ * Only captures requests that occur while attached — not the full page load
+ * history.
  */
 export class HarRecorder {
   constructor() {

@@ -133,7 +133,13 @@ async function waitForChrome(port, timeoutMs = 25_000) {
  * Start Chrome with remote debugging.
  *
  * @param {{ port?: number, headless?: boolean }} options
- * @returns {Promise<{ alreadyRunning: boolean, pid?: string | number, port: number, ready?: boolean, userDataDir?: string }>}
+ * @returns {Promise<{
+ *   alreadyRunning: boolean,
+ *   pid?: string | number,
+ *   port: number,
+ *   ready?: boolean,
+ *   userDataDir?: string
+ * }>}
  */
 export async function start({
   port = Number(process.env.CHROME_DEBUG_PORT || 9222),
@@ -204,7 +210,12 @@ export async function start({
  * Stop Chrome gracefully. Removes the PID file once the process is gone.
  *
  * @param {{ port?: number }} options
- * @returns {{ running: boolean, stopped: boolean, pid?: string, error?: string }}
+ * @returns {{
+ *   running: boolean,
+ *   stopped: boolean,
+ *   pid?: string,
+ *   error?: string
+ * }}
  */
 export function stop({
   port = Number(process.env.CHROME_DEBUG_PORT || 9222),
@@ -245,7 +256,13 @@ export function stop({
  * (e.g. Cursor agent shell) where kill -0 on foreign PIDs is blocked.
  *
  * @param {{ port?: number }} options
- * @returns {Promise<{ running: boolean, pid?: string, port: number, stale?: boolean, external?: boolean }>}
+ * @returns {Promise<{
+ *   running: boolean,
+ *   pid?: string,
+ *   port: number,
+ *   stale?: boolean,
+ *   external?: boolean
+ * }>}
  */
 export async function status({
   port = Number(process.env.CHROME_DEBUG_PORT || 9222),

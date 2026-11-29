@@ -1,6 +1,7 @@
 /**
- * The check behind `dev-tools-check-page-split`: a bundler app's build must load each page in its own file,
- * so no page's component is in the scripts that run before the app starts.
+ * The check behind `dev-tools-check-page-split`: a bundler app's build must
+ * load each page in its own file, so no page's component is in the scripts that
+ * run before the app starts.
  */
 import { existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -8,7 +9,10 @@ import { readBuildScripts, readEagerFiles } from './build-output';
 
 export type Page = { path: string; source: string; testId: string };
 
-/** Each page's data-testid, which only that page renders, and the file that renders it. */
+/**
+ * Each page's data-testid, which only that page renders, and the file that
+ * renders it.
+ */
 export const PAGES: readonly Page[] = [
   {
     path: '/',
@@ -58,9 +62,11 @@ export const PAGES: readonly Page[] = [
 ];
 
 /**
- * Checks the build in `<appDir>/dist`: no page's component may be in index.html's scripts or their static imports.
- * A page is found by its data-testid. Also fails when there is no dist folder, or when a page's data-testid
- * is missing from the whole build, since the check would then prove nothing.
+ * Checks the build in `<appDir>/dist`: no page's component may be in
+ * index.html's scripts or their static imports.
+ * A page is found by its data-testid. Also fails when there is no dist folder,
+ * or when a page's data-testid is missing from the whole build, since the check
+ * would then prove nothing.
  *
  * @returns one message per failure; empty when the build passes
  */
@@ -82,7 +88,8 @@ export function checkPageSplit({
   const errors: string[] = [];
 
   for (const { path, source, testId } of pages) {
-    // As a string literal in any quotes: Vite's minifier writes backticks, the others double quotes.
+    // As a string literal in any quotes: Vite's minifier writes backticks, the
+    // others double quotes.
     const marker = new RegExp(`["'\`]${testId}["'\`]`);
     const pageFiles = files
       .filter(({ text }) => marker.test(text))

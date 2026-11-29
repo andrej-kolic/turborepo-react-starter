@@ -14,7 +14,10 @@ function findSourceMaps(distDir: string) {
   );
 }
 
-/** Names of the credentials `sentry-cli` can't find, in env vars or `~/.sentryclirc`. */
+/**
+ * Names of the credentials `sentry-cli` can't find, in env vars or
+ * `~/.sentryclirc`.
+ */
 function missingCredentials(sentryCli: string) {
   const result = spawnSync(sentryCli, ['info', '--config-status-json'], {
     encoding: 'utf8',
@@ -42,7 +45,8 @@ function upload(sentryCli: string, distDir: string) {
   }
   const run = (args: string[]) =>
     spawnSync(sentryCli, args, { stdio: 'inherit' }).status === 0;
-  // No --release: Sentry matches each map to its file by the debug ID inject writes into both.
+  // No --release: Sentry matches each map to its file by the debug ID inject
+  // writes into both.
   // Without --strict, a map that can't be uploaded still exits 0.
   return (
     run(['sourcemaps', 'inject', distDir]) &&
@@ -51,13 +55,17 @@ function upload(sentryCli: string, distDir: string) {
 }
 
 /**
- * Uploads the build's source maps to Sentry, then deletes every `.map` in `distDir`, so none is published.
- * Without Sentry credentials (a fork) it skips the upload with a warning and still deletes the maps.
- * Why `sentry-cli` and not the bundler plugins: docs/template/decisions/0011-source-maps-with-sentry-cli.md
+ * Uploads the build's source maps to Sentry, then deletes every `.map` in
+ * `distDir`, so none is published.
+ * Without Sentry credentials (a fork) it skips the upload with a warning and
+ * still deletes the maps.
+ * Why `sentry-cli` and not the bundler plugins:
+ * docs/template/decisions/0011-source-maps-with-sentry-cli.md
  *
  * @param distDir the build output to deploy
  *
- * A failed upload only warns, as Sentry's bundler plugins do, so a Sentry outage can't block a deploy.
+ * A failed upload only warns, as Sentry's bundler plugins do, so a Sentry
+ * outage can't block a deploy.
  *
  * @returns false if a `.map` is left, so the deploy must stop
  */
@@ -66,12 +74,16 @@ export function uploadSourceMaps({
   sentryCli,
 }: {
   distDir: string;
-  /** Path to the `sentry-cli` binary; defaults to the one `@sentry/cli` installed. */
+  /**
+   * Path to the `sentry-cli` binary; defaults to the one `@sentry/cli`
+   * installed.
+   */
   sentryCli?: string;
 }) {
   let uploaded = false;
   try {
-    // Inside the try: getPath() throws when the binary for this platform isn't installed.
+    // Inside the try: getPath() throws when the binary for this platform isn't
+    // installed.
     uploaded = upload(sentryCli ?? SentryCli.getPath(), distDir);
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);

@@ -1,7 +1,8 @@
 /**
- * The check behind `dev-tools-check-env-guards`: a bundler app's build output against the env guard
- * lines in packages/web/src/app/env-guards.ts, the Sentry and mocked API guards in packages/web/src/app/optional-features.ts,
- * and the rule that no script links a source map (docs/template/error-reporting.md).
+ * The check behind `dev-tools-check-env-guards`: a bundler app's build output
+ * against the env guard lines in packages/web/src/app/env-guards.ts, the Sentry
+ * and mocked API guards in packages/web/src/app/optional-features.ts, and the
+ * rule that no script links a source map (docs/template/error-reporting.md).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -16,7 +17,8 @@ const OFF_TEXT = 'env-guard:off';
 const SENTRY_TEXT = '__SENTRY__';
 const DSN_PATTERN = /https?:\/\/[0-9a-f]{32}@[^\s"'`]+\/\d+/;
 
-// A message MSW's browser code sends its service worker; no other code in the app has it.
+// A message MSW's browser code sends its service worker; no other code in the
+// app has it.
 const MSW_TEXT = 'MOCKING_ENABLED';
 
 // The comment that tells the browser where a script's source map is.
@@ -24,7 +26,8 @@ const SOURCE_MAP_COMMENT = /^\/\/[#@] sourceMappingURL=/m;
 
 const GUARD_SOURCE = 'packages/web/src/app/env-guards.ts';
 
-// The lines env-guards.ts must have, so a build that drops or keeps them proves the guards work.
+// The lines env-guards.ts must have, so a build that drops or keeps them proves
+// the guards work.
 const GUARD_LINES = [
   `if (import.meta.env.PROD) console.debug('${PROD_TEXT}');`,
   `if (import.meta.env.APP_REACT_GUARD_ON) console.debug('${ON_TEXT}');`,
@@ -32,14 +35,16 @@ const GUARD_LINES = [
 ];
 
 /**
- * Checks the build in `<appDir>/dist`: code behind PROD (true in every build) and APP_REACT_GUARD_ON (set)
- * must ship, code behind APP_REACT_GUARD_OFF (unset) must be gone. Sentry's code ships only with
- * APP_REACT_SENTRY_DSN set, must ship on a features build (docs/template/build-profiles.md),
- * and never loads before the app starts. MSW's code is only in a file the app loads through import().
+ * Checks the build in `<appDir>/dist`: code behind PROD (true in every build)
+ * and APP_REACT_GUARD_ON (set) must ship, code behind APP_REACT_GUARD_OFF
+ * (unset) must be gone. Sentry's code ships only with APP_REACT_SENTRY_DSN set,
+ * must ship on a features build (docs/template/build-profiles.md), and never
+ * loads before the app starts. MSW's code is only in a file the app loads
+ * through import().
  * No script may link a source map.
  *
- * Also fails when env-guards.ts no longer has all of `GUARD_LINES`, or when there is no dist folder,
- * since the build check would then prove nothing.
+ * Also fails when env-guards.ts no longer has all of `GUARD_LINES`, or when
+ * there is no dist folder, since the build check would then prove nothing.
  *
  * @returns one message per failure; empty when the build passes
  */

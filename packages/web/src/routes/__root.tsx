@@ -1,4 +1,7 @@
-/** Root route: the layout every page renders inside, and the context the router passes down. */
+/**
+ * Root route: the layout every page renders inside, and the context the router
+ * passes down.
+ */
 
 import React from 'react';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';

@@ -17,6 +17,7 @@
     "dev-tools-sentry-sourcemaps": "./bin/sentry-sourcemaps.js"
   },
   "scripts": {
+    "lint": "oxlint --type-aware",
     "check:type": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -26,6 +27,7 @@
   "license": "MIT",
   "devDependencies": {
     "@repo/client-types": "workspace:*",
+    "@repo/oxlint-config": "workspace:*",
     "@sentry/cli": "3.8.2",
     "@types/node": "catalog:",
     "dotenv-flow": "4.1.0",

@@ -1,12 +1,13 @@
 /**
- * The todo API's JSON format, checked on every response. Not exported from the package: callers
- * get `Todo` models.
+ * The todo API's JSON format, checked on every response. Not exported from the
+ * package: callers get `Todo` models.
  */
 
 import * as z from 'zod';
 
-// No .transform: it runs on every check, and the mock (@msw/data) checks each todo as it saves it,
-// so the mock would store and send the app's shape instead of the server's.
+// No .transform: it runs on every check, and the mock (@msw/data) checks each
+// todo as it saves it, so the mock would store and send the app's shape instead
+// of the server's.
 export const todoDtoSchema = z.object({
   id: z.string(),
   title: z.string(),

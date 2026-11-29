@@ -3,8 +3,8 @@ import { Card } from '@repo/ui';
 import { triggerAppError } from '../AppErrorThrower/trigger';
 import './styles.css';
 
-// throws during render, not in the click handler, because error boundaries only catch
-// render errors
+// throws during render, not in the click handler, because error boundaries only
+// catch render errors
 function RouteErrorButton(): React.JSX.Element {
   const [shouldThrow, setShouldThrow] = useState(false);
 
@@ -23,7 +23,10 @@ function RouteErrorButton(): React.JSX.Element {
   );
 }
 
-/** One card per error screen: an error inside a page, and an error outside the router. */
+/**
+ * One card per error screen: an error inside a page, and an error outside the
+ * router.
+ */
 export function ErrorDemos(): React.JSX.Element {
   return (
     <section

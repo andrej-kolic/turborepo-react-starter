@@ -3,12 +3,14 @@ import { defineConfig } from 'oxlint';
 import type { OxlintConfig } from 'oxlint';
 import react, { reactRestrictedImportPaths } from '@repo/oxlint-config/react';
 
-// Lint fails when shared code or another feature imports a feature, so a demo's folder can be
-// deleted without breaking anything. Why: docs/template/decisions/0023-feature-folders-in-web.md
+// Lint fails when shared code or another feature imports a feature, so a demo's
+// folder can be deleted without breaking anything. Why:
+// docs/template/decisions/0023-feature-folders-in-web.md
 type RuleConfig = NonNullable<OxlintConfig['rules']>['no-restricted-imports'];
 
 const featuresDir = new URL('./src/features/', import.meta.url);
-// A fork that deleted every feature has no features folder: git keeps no empty folders.
+// A fork that deleted every feature has no features folder: git keeps no empty
+// folders.
 const features = existsSync(featuresDir)
   ? readdirSync(featuresDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
@@ -22,15 +24,16 @@ function escapeRegex(text: string): string {
 /**
  * Makes lint fail on an import that goes into one of `folders`.
  * With folders = ['todos']: '../todos/api' fails, '../todos-list/api' passes.
- * oxlint has no rule that checks which folder the imported file is in, so this checks the import's
- * text: a package named 'todos' fails too.
+ * oxlint has no rule that checks which folder the imported file is in, so this
+ * checks the import's text: a package named 'todos' fails too.
  */
 function blockImports(folders: string[], message: string): RuleConfig {
   return [
     'error',
     {
-      // Keeps the ban on importing `forwardRef` and `useContext` from 'react'. That ban comes from
-      // @repo/oxlint-config/react, and setting this rule here replaces it, so it must be repeated.
+      // Keeps the ban on importing `forwardRef` and `useContext` from 'react'.
+      // That ban comes from @repo/oxlint-config/react, and setting this rule
+      // here replaces it, so it must be repeated.
       paths: reactRestrictedImportPaths,
       patterns: [
         { regex: `(^|/)(${folders.map(escapeRegex).join('|')})(/|$)`, message },
@@ -39,8 +42,8 @@ function blockImports(folders: string[], message: string): RuleConfig {
   ];
 }
 
-// The type is written out because `pnpm check:type` fails without it: the type TypeScript would
-// guess uses types that oxlint doesn't export.
+// The type is written out because `pnpm check:type` fails without it: the type
+// TypeScript would guess uses types that oxlint doesn't export.
 const config: OxlintConfig = defineConfig({
   ...react,
   ignorePatterns: [
@@ -53,13 +56,15 @@ const config: OxlintConfig = defineConfig({
   overrides: [
     ...(react.overrides ?? []),
     {
-      // A route file exports `Route` next to its page component, which this rule always flags.
+      // A route file exports `Route` next to its page component, which this
+      // rule always flags.
       files: ['src/routes/**'],
       rules: { 'react/only-export-components': 'off' },
     },
     {
-      // Shared code may not import a feature. The root files (`src/*.ts`, `src/*.tsx`) and every shared
-      // folder are listed by hand: a new shared folder must be added here, or its files may import a feature.
+      // Shared code may not import a feature. The root files (`src/*.ts`,
+      // `src/*.tsx`) and every shared folder are listed by hand: a new shared
+      // folder must be added here, or its files may import a feature.
       files: [
         'src/*.ts',
         'src/*.tsx',

@@ -6,20 +6,23 @@ import {
 } from '../lib/sentry-spans';
 import { AppPage } from '../pages/app.page';
 
-// @features: runs only on the features build, which has a DSN and samples every visit; see docs/template/build-profiles.md.
+// @features: runs only on the features build, which has a DSN and samples every
+// visit; see docs/template/build-profiles.md.
 test.describe('web vitals', { tag: '@features' }, () => {
   test('sends LCP, CLS and INP named after the page once the page is hidden', async ({
     page,
   }) => {
     const spans = await captureSentrySpans(page);
-    // Sentry loads after the app and sends its first request as it starts; an earlier click would go unseen.
+    // Sentry loads after the app and sends its first request as it starts; an
+    // earlier click would go unseen.
     const sentryStarted = page.waitForRequest(SENTRY_ENVELOPE);
     const appPage = new AppPage(page);
     await appPage.goto();
     await appPage.expectRegisteredRegionsVisible();
     await sentryStarted;
 
-    // INP needs a real interaction; Sentry sends CLS and INP only when the page is hidden.
+    // INP needs a real interaction; Sentry sends CLS and INP only when the page
+    // is hidden.
     await appPage.header.click();
     await appPage.waitForFirstInputRecorded();
     await appPage.hide();

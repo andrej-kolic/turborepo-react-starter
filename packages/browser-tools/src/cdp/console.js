@@ -7,7 +7,8 @@
  */
 
 /**
- * Attach page console listeners. Full mode records all messages; errors mode collects errors only.
+ * Attach page console listeners. Full mode records all messages; errors mode
+ * collects errors only.
  *
  * @overload
  * @param {Page} page

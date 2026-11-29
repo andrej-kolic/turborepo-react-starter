@@ -7,11 +7,15 @@
  *
  * Usage:
  *   browser-tools open       --url <url>
- *   browser-tools validate   [--url <url>] --selector <css> [--contains <text>] [--no-console-errors] [--attach]
+ *   browser-tools validate   [--url <url>] --selector <css> [--contains <text>]
+ *     [--no-console-errors] [--attach]
  *   browser-tools read       [--url <url>] --selector <css> [--json] [--attach]
- *   browser-tools eval       [--url <url>] --expr <js> [--selector <css>] [--expect] [--no-console-errors] [--json] [--attach]
- *   browser-tools screenshot [--url <url>] [--selector <css>] [--output <path>] [--base64] [--full-page] [--json] [--attach]
- *   browser-tools snapshot   [--url <url>] [--selector <css>] [--json] [--attach]
+ *   browser-tools eval       [--url <url>] --expr <js> [--selector <css>]
+ *     [--expect] [--no-console-errors] [--json] [--attach]
+ *   browser-tools screenshot [--url <url>] [--selector <css>] [--output <path>]
+ *     [--base64] [--full-page] [--json] [--attach]
+ *   browser-tools snapshot   [--url <url>] [--selector <css>] [--json]
+ *     [--attach]
  *
  * URL resolution when --url is omitted:
  *   1. TARGET_URL env var
@@ -289,7 +293,14 @@ async function runEval(options) {
   }
 
   if (asJson) {
-    /** @type {{ url: string, selector: string | null, value: unknown, pass?: boolean }} */
+    /**
+     * @type {{
+     *   url: string,
+     *   selector: string | null,
+     *   value: unknown,
+     *   pass?: boolean
+     * }}
+     */
     const payload = {
       url,
       selector: selector ?? null,

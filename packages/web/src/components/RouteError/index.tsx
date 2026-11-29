@@ -3,8 +3,9 @@ import { useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { ErrorScreen } from '../ErrorScreen';
 
 /**
- * The router's default error screen: shown in place of a page that threw, while the
- * layout around it (header, navigation) stays. "Try again" reloads the route.
+ * The router's default error screen: shown in place of a page that threw, while
+ * the layout around it (header, navigation) stays. "Try again" reloads the
+ * route.
  */
 export function RouteError({ error }: ErrorComponentProps): React.ReactNode {
   const router = useRouter();

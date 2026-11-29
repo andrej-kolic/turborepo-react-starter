@@ -39,7 +39,8 @@ test.describe('app smoke', () => {
     const appPage = new AppPage(page);
     await appPage.goto();
 
-    // Format, not exact values: a TARGET_URL preview may be built from another .env.
+    // Format, not exact values: a TARGET_URL preview may be built from another
+    // .env.
     const environments = environmentSchema.shape.BUILD_ENVIRONMENT.options;
     await expect(appPage.header).toContainText(
       new RegExp(String.raw`v\d+\.\d+\.\d+\S* - (${environments.join('|')})`),

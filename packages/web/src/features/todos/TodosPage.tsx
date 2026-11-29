@@ -1,6 +1,7 @@
 /**
- * Todo page (`/todos`): adds, checks off and deletes todos through the todo API, and reloads the list after
- * each change. Hides completed todos while that setting is on.
+ * Todo page (`/todos`): adds, checks off and deletes todos through the todo
+ * API, and reloads the list after each change. Hides completed todos while that
+ * setting is on.
  */
 
 import React, { useActionState, useTransition } from 'react';

@@ -1,17 +1,23 @@
 /**
- * Lets an E2E test read the spans (page views with their Web Vitals) the app sends to Sentry,
- * without a real Sentry project: requests are intercepted in the browser and never leave it.
+ * Lets an E2E test read the spans (page views with their Web Vitals) the app
+ * sends to Sentry, without a real Sentry project: requests are intercepted in
+ * the browser and never leave it.
  */
 
 import type { Page } from '@playwright/test';
 
 /**
- * The URL the Sentry SDK sends everything to, `<DSN host>/api/<project id>/envelope/`, on any host:
- * sentry.io, a regional one like `o<org>.ingest.de.sentry.io`, or a self-hosted Sentry.
+ * The URL the Sentry SDK sends everything to,
+ * `<DSN host>/api/<project id>/envelope/`, on any host:
+ * sentry.io, a regional one like `o<org>.ingest.de.sentry.io`, or a self-hosted
+ * Sentry.
  */
 export const SENTRY_ENVELOPE = /\/api\/\d+\/envelope\//;
 
-/** The answer a test gives in Sentry's place: HTTP 200 with an empty JSON body, as Sentry answers a stored envelope. */
+/**
+ * The answer a test gives in Sentry's place: HTTP 200 with an empty JSON body,
+ * as Sentry answers a stored envelope.
+ */
 export const SENTRY_REPLY = { status: 200, body: '{}' };
 
 type SpanAttributes = Record<string, { value: unknown } | undefined>;
@@ -23,16 +29,19 @@ export type SentrySpan = {
 };
 
 /**
- * Answers every request to Sentry with HTTP 200 instead of sending it, and collects the spans they carry.
+ * Answers every request to Sentry with HTTP 200 instead of sending it, and
+ * collects the spans they carry.
  * Call before `page.goto`.
  *
  * @returns the spans received so far; the array grows as the page sends more
  */
 export async function captureSentrySpans(page: Page): Promise<SentrySpan[]> {
   const spans: SentrySpan[] = [];
-  // On the browser context: once the mocked API's service worker runs, page routes miss the page's requests.
+  // On the browser context: once the mocked API's service worker runs, page
+  // routes miss the page's requests.
   await page.context().route(SENTRY_ENVELOPE, async (route) => {
-    // An envelope is one JSON value per line; a span item's payload holds its spans in `items`.
+    // An envelope is one JSON value per line; a span item's payload holds its
+    // spans in `items`.
     for (const line of (route.request().postData() ?? '').split('\n')) {
       if (!line.startsWith('{')) continue;
       const value: unknown = JSON.parse(line);

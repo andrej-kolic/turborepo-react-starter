@@ -1,7 +1,8 @@
 // demo: the showcase feature, whole file
 /**
- * Shared helper for the E2E tests of the showcase and its component pages: finds their parts (cards, error
- * screens) and does what a test needs (open a page, click "Throw route error" or "Throw app error").
+ * Shared helper for the E2E tests of the showcase and its component pages:
+ * finds their parts (cards, error screens) and does what a test needs (open a
+ * page, click "Throw route error" or "Throw app error").
  */
 
 import {
@@ -28,7 +29,10 @@ export class ShowcasePage {
     this.errorDemos = page.getByTestId('error-demos');
   }
 
-  /** Opens the asset imports page directly, two levels deep, as a deep link or reload would. */
+  /**
+   * Opens the asset imports page directly, two levels deep, as a deep link or
+   * reload would.
+   */
   gotoAssetImports(): Promise<Response | null> {
     return this.page.goto('/showcase/asset-imports');
   }
@@ -46,8 +50,9 @@ export class ShowcasePage {
   }
 
   /**
-   * Checks that every way the asset imports page loads an asset worked: each card image has
-   * decoded, and the public text file is served as itself, not as the app's index.html fallback.
+   * Checks that every way the asset imports page loads an asset worked: each
+   * card image has decoded, and the public text file is served as itself, not
+   * as the app's index.html fallback.
    */
   async expectAssetsLoaded(): Promise<void> {
     await expect(this.resourceCards).toBeVisible();

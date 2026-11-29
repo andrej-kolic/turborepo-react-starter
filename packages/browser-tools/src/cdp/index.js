@@ -1,5 +1,6 @@
 /**
- * Public CDP API — import surface for bin/browser.js and @repo/browser-tools/cdp.
+ * Public CDP API — import surface for bin/browser.js
+ * and @repo/browser-tools/cdp.
  */
 
 export {

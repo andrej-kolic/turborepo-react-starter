@@ -45,7 +45,8 @@ async function collectTestIdRegions(page, rootSelector) {
 }
 
 /**
- * Capture an ARIA accessibility tree snapshot as YAML for agent-readable output.
+ * Capture an ARIA accessibility tree snapshot as YAML for agent-readable
+ * output.
  *
  * @param {Page} page
  * @param {{ selector?: string }} [options]
@@ -60,11 +61,17 @@ async function captureAriaSnapshot(page, options = {}) {
 }
 
 /**
- * Build a combined page snapshot from title, URL, data-testid regions, and ARIA tree.
+ * Build a combined page snapshot from title, URL, data-testid regions, and ARIA
+ * tree.
  *
  * @param {Page} page
  * @param {{ selector?: string }} [options]
- * @returns {Promise<{ title: string, url: string, testIds: TestIdRegion[], ariaYaml: string }>}
+ * @returns {Promise<{
+ *   title: string,
+ *   url: string,
+ *   testIds: TestIdRegion[],
+ *   ariaYaml: string
+ * }>}
  */
 export async function buildPageSnapshot(page, options = {}) {
   const url = page.url();
