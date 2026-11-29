@@ -23,8 +23,7 @@ export function readBuildScripts(distDir: string) {
 }
 
 // Each match's first group. Both patterns' groups are required, so the default
-// never applies;
-// it only satisfies noUncheckedIndexedAccess.
+// never applies; it only satisfies noUncheckedIndexedAccess.
 function firstGroups(text: string, pattern: RegExp) {
   return [...text.matchAll(pattern)].map(([, group = '']) => group);
 }

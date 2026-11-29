@@ -7,7 +7,7 @@
  * Usage:
  *   node scripts/check-links.js              # check all markdown files
  *   node scripts/check-links.js file.md ...  # check specific files
- *     (lint-staged mode)
+ *                                              (lint-staged mode)
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';

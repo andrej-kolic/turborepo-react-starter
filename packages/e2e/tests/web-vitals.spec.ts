@@ -7,7 +7,7 @@ import {
 import { AppPage } from '../pages/app.page';
 
 // @features: runs only on the features build, which has a DSN and samples every
-//   visit; see docs/template/build-profiles.md.
+// visit; see docs/template/build-profiles.md.
 test.describe('web vitals', { tag: '@features' }, () => {
   test('sends LCP, CLS and INP named after the page once the page is hidden', async ({
     page,

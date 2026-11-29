@@ -168,9 +168,8 @@ const rspackConfig = (
         },
         {
           // Compiled workspace packages (@repo/commons dist/) ship modern
-          // syntax;
-          // lower it to the browserslist target. Matches by real path, so they
-          // are not under node_modules.
+          // syntax; lower it to the browserslist target. Matches by real path,
+          // so they are not under node_modules.
           test: /\.[cm]?js$/,
           exclude: /node_modules/,
           loader: 'builtin:swc-loader',

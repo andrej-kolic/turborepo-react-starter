@@ -32,9 +32,8 @@ function blockImports(folders: string[], message: string): RuleConfig {
     'error',
     {
       // Keeps the ban on importing `forwardRef` and `useContext` from 'react'.
-      // That ban comes from
-      // @repo/oxlint-config/react, and setting this rule here replaces it, so
-      //   it must be repeated.
+      // That ban comes from @repo/oxlint-config/react, and setting this rule
+      // here replaces it, so it must be repeated.
       paths: reactRestrictedImportPaths,
       patterns: [
         { regex: `(^|/)(${folders.map(escapeRegex).join('|')})(/|$)`, message },

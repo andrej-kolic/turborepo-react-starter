@@ -24,9 +24,8 @@ if (import.meta.env.APP_REACT_API_URL === 'mock') {
   try {
     const { createWorker } = await import('@repo/core/mocks/browser');
     // The worker sees every request the page makes (scripts, images, Sentry
-    // reports);
-    // 'bypass' sends those with no handler to the network without MSW's default
-    // console warning.
+    // reports); 'bypass' sends those with no handler to the network without
+    // MSW's default console warning.
     await createWorker(apiBaseUrl).start({ onUnhandledFrame: 'bypass' });
   } catch (error) {
     // An error here would stop the apps from rendering; caught, only the pages

@@ -9,7 +9,7 @@
  *
  * Options:
  *   --log-file <path>  Write dev-server stdout/stderr to a file (for CI
- *     debugging).
+ *                      debugging).
  *                      On failure, the log is printed to stderr before exit.
  *
  * Run via pnpm browser:ensure-app — do not invoke directly.

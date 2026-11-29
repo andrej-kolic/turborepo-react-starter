@@ -8,7 +8,7 @@ import { expect, test } from '../fixtures/app-target';
 import { AppPage } from '../pages/app.page';
 
 // @features: only the features build has a DSN, so only it could send to
-//   Sentry; see docs/template/build-profiles.md.
+// Sentry; see docs/template/build-profiles.md.
 for (const url of [
   'https://o0.ingest.de.sentry.io/api/0/envelope/?sentry_key=0',
   'https://sentry.example.com/api/1/envelope/?sentry_key=0',
