@@ -3,7 +3,8 @@ import { defineConfig } from 'oxlint';
 import type { OxlintConfig } from 'oxlint';
 import react, { reactRestrictedImportPaths } from '@repo/oxlint-config/react';
 
-// Why: docs/template/decisions/0023-feature-folders-in-web.md
+// Lint fails when shared code or another feature imports a feature, so a demo's folder can be
+// deleted without breaking anything. Why: docs/template/decisions/0023-feature-folders-in-web.md
 type RuleConfig = NonNullable<OxlintConfig['rules']>['no-restricted-imports'];
 
 const featuresDir = new URL('./src/features/', import.meta.url);
@@ -18,11 +19,18 @@ function escapeRegex(text: string): string {
   return text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 }
 
-/** Fails an import whose path has one of `folders` as a whole segment: `../todos/x`, not `../todos-list`. */
+/**
+ * Makes lint fail on an import that goes into one of `folders`.
+ * With folders = ['todos']: '../todos/api' fails, '../todos-list/api' passes.
+ * oxlint has no rule that checks which folder the imported file is in, so this checks the import's
+ * text: a package named 'todos' fails too.
+ */
 function blockImports(folders: string[], message: string): RuleConfig {
   return [
     'error',
     {
+      // Keeps the ban on importing `forwardRef` and `useContext` from 'react'. That ban comes from
+      // @repo/oxlint-config/react, and setting this rule here replaces it, so it must be repeated.
       paths: reactRestrictedImportPaths,
       patterns: [
         { regex: `(^|/)(${folders.map(escapeRegex).join('|')})(/|$)`, message },
@@ -31,8 +39,8 @@ function blockImports(folders: string[], message: string): RuleConfig {
   ];
 }
 
-// Typed as OxlintConfig: the inferred type names oxlint types it doesn't export, which tsconfig.node.json's
-// declaration output can't write.
+// The type is written out because `pnpm check:type` fails without it: the type TypeScript would
+// guess uses types that oxlint doesn't export.
 const config: OxlintConfig = defineConfig({
   ...react,
   ignorePatterns: [
@@ -50,6 +58,8 @@ const config: OxlintConfig = defineConfig({
       rules: { 'react/only-export-components': 'off' },
     },
     {
+      // Shared code may not import a feature. The root files (`src/*.ts`, `src/*.tsx`) and every shared
+      // folder are listed by hand: a new shared folder must be added here, or its files may import a feature.
       files: [
         'src/*.ts',
         'src/*.tsx',
@@ -68,6 +78,8 @@ const config: OxlintConfig = defineConfig({
         ),
       },
     },
+    // One override per feature folder: it may not import any other feature.
+    // A lone feature has no others to ban, so it gets no override.
     ...features
       .map((feature) => ({
         feature,
