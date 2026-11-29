@@ -26,11 +26,7 @@ export function Card({
   };
 
   return (
-    <div
-      className={`Card ${className ?? ''}`}
-      // rel="noopener noreferrer"
-      // target="_blank"
-    >
+    <div className={`Card ${className ?? ''}`}>
       <div className="Card__image">
         {image === undefined ? <img alt="icon" src={ImageIcon} /> : image}
       </div>

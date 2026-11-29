@@ -41,7 +41,7 @@ export default defineConfig({
         code: 1000,
         comments: 80,
         ignoreUrls: true,
-        ignorePattern: 'oxlint-(disable|enable)',
+        ignorePattern: String.raw`^\s*(//|/\*|\{/\*)\s*oxlint-(disable|enable)`,
       },
     ],
     // MODE and PROD are bundler constants, not shell variables, so they stay

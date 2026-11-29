@@ -33,8 +33,8 @@ type AppTargetFixtures = {
    * The fake API. It is on in every test. If the app sends a request that it
    * doesn't support, the test fails.
    * To change one endpoint's reply, call `network.use(...)`.
-   * Every test starts with the 3 sample todos; to demo: the todos feature
-   * start with others, call `resetTodos(list)`. demo: the todos feature
+   * Every test starts with the 3 sample todos; demo: the todos feature
+   * to start with others, call `resetTodos(list)`. demo: the todos feature
    */
   network: NetworkFixture;
 };

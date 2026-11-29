@@ -14,6 +14,6 @@
     "checkJs": true
   },
 
-  "include": ["config/**/*.ts", "bin/**/*.ts", "bin/run-ts.js"],
+  "include": ["config/**/*.ts", "bin/**/*.ts", "bin/**/*.js"],
   "exclude": ["build", "node_modules"]
 }
