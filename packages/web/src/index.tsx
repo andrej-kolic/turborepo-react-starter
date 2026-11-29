@@ -3,7 +3,8 @@ import { add } from '@repo/ui/utils';
 import type { CustomType } from '@repo/commons';
 import { RouterProvider } from '@tanstack/react-router';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
-import { AppErrorThrower } from './components/AppErrorThrower';
+// oxlint-disable-next-line no-restricted-imports -- demo: the showcase feature
+import { AppErrorThrower } from './features/showcase/AppErrorThrower'; // demo: the showcase feature
 import { router } from './router';
 
 import '@repo/ui/theme.css';
@@ -31,6 +32,7 @@ export function WebApp(props: WebAppProps): React.JSX.Element {
   return (
     <AppErrorBoundary>
       <RouterProvider router={router} context={{ title: props.title }} />
+      {/* demo: the showcase feature */}
       <AppErrorThrower />
     </AppErrorBoundary>
   );

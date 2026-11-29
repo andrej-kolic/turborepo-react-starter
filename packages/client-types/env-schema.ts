@@ -36,7 +36,7 @@ export const environmentSchema = z.strictObject({
   APP_REACT_GUARD_ON: z.literal('true').optional(),
   APP_REACT_GUARD_OFF: z.literal('true').optional(),
 
-  // The todo API's base URL, or "mock" to run the mocked API in the browser (docs/template/env.md#the-mocked-api).
+  // The API's base URL, or "mock" to run the mocked API in the browser (docs/template/env.md#the-mocked-api).
   // Trailing slashes are dropped: the API functions append paths that start with one.
   APP_REACT_API_URL: z
     .union(

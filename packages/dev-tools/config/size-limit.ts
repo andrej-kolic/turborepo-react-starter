@@ -27,7 +27,7 @@ const sizeLimitConfig = [
     path: [
       'dist/**/*',
       '!dist/**/*.map',
-      '!dist/readme.txt',
+      '!dist/readme.txt', // demo: the showcase feature
       `!${SENTRY_FILES}`,
       ...MSW_FILES.map((file) => `!${file}`),
     ],

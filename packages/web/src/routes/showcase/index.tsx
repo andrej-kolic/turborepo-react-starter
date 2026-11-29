@@ -1,4 +1,4 @@
-/** Showcase page route (`/showcase`). Its component is in `index.lazy.tsx`, so it loads in its own file. */
+/** Showcase page route (`/showcase`). `index.lazy.tsx` imports its component from `src/features/`, so it loads in its own file. */
 
 import { createFileRoute } from '@tanstack/react-router';
 

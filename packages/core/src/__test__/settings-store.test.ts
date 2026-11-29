@@ -15,12 +15,12 @@ function memoryStorage(initial: Record<string, string> = {}) {
 }
 
 describe('createSettingsStore', () => {
-  it('starts with no username and completed todos shown', () => {
+  it('starts with the default settings', () => {
     const { storage } = memoryStorage();
 
     expect(createSettingsStore(storage).getState()).toMatchObject({
       username: '',
-      hideCompleted: false,
+      hideCompleted: false, // demo: the todos feature
     });
   });
 
@@ -29,10 +29,13 @@ describe('createSettingsStore', () => {
     const store = createSettingsStore(storage);
 
     store.getState().setUsername('Ana');
-    store.getState().setHideCompleted(true);
+    store.getState().setHideCompleted(true); // demo: the todos feature
 
     expect(JSON.parse(items.get('settings') ?? '{}')).toEqual({
-      state: { username: 'Ana', hideCompleted: true },
+      state: {
+        username: 'Ana',
+        hideCompleted: true, // demo: the todos feature
+      },
       version: 0,
     });
   });
@@ -47,14 +50,14 @@ describe('createSettingsStore', () => {
   it('keeps the defaults when the saved settings are not valid', () => {
     const { storage } = memoryStorage({
       settings: JSON.stringify({
-        state: { username: 'Ana', hideCompleted: 'yes' },
+        state: { username: 42 },
         version: 0,
       }),
     });
 
     expect(createSettingsStore(storage).getState()).toMatchObject({
       username: '',
-      hideCompleted: false,
+      hideCompleted: false, // demo: the todos feature
     });
   });
 

@@ -77,7 +77,7 @@ To ship code only in builds that set a value, the way error reporting needs `APP
 
 ## The mocked API
 
-`APP_REACT_API_URL` is the todo API's URL, or `"mock"`, which starts the mocked todo API (MSW) in the browser before the app renders: in the dev server and in every build, deploys included. [`packages/web/.env`](../../packages/web/.env) sets it to `"mock"`. A missing or empty value fails the build. Its `if` in [`optional-features.ts`](../../packages/web/src/optional-features.ts) follows the rules above:
+`APP_REACT_API_URL` is the API's URL, or `"mock"`, which starts the mocked API (MSW) in the browser before the app renders: in the dev server and in every build, deploys included. [`packages/web/.env`](../../packages/web/.env) sets it to `"mock"`. A missing or empty value fails the build. Its `if` in [`optional-features.ts`](../../packages/web/src/optional-features.ts) follows the rules above:
 
 ```ts
 if (import.meta.env.APP_REACT_API_URL === 'mock') {
@@ -93,12 +93,12 @@ The apps import that file, so the `await` makes them render only once the mock a
 Use a real API:
 
 1. The same one for every stage: replace `"mock"` in `.env` with the URL.
-2. One per stage: delete the line from `.env` and set the URL in each stage's file. A stage without one then fails its build; with `"mock"` left in `.env`, it would show fake todos.
+2. One per stage: delete the line from `.env` and set the URL in each stage's file. A stage without one then fails its build; with `"mock"` left in `.env`, it would show fake data.
 3. On your machine: set the URL in `.env.local`, or in the stage's twin, such as `.env.staging.local`, when the stage's file sets one.
 4. For one build: `APP_REACT_API_URL=https://api.example.com pnpm build:app`.
 5. For deploys from GitHub: set the variable `APP_REACT_API_URL` (Settings > Secrets and variables > Actions > Variables). It beats the files; unset or empty, they decide. For one stage, set it on that stage's GitHub environment (Settings > Environments); that beats the repo's variable.
 
-On AWS, the site's `Content-Security-Policy` header lets the page call only its own address and Sentry. With an API URL, add its origin to `connect-src` in [`cloudfront-site.yaml`](../../infra/aws/templates/cloudfront-site.yaml) and deploy the AWS infrastructure (`Deploy: AWS: Infrastructure`), or the browser blocks every todo request.
+On AWS, the site's `Content-Security-Policy` header lets the page call only its own address and Sentry. With an API URL, add its origin to `connect-src` in [`cloudfront-site.yaml`](../../infra/aws/templates/cloudfront-site.yaml) and deploy the AWS infrastructure (`Deploy: AWS: Infrastructure`), or the browser blocks every API request.
 
 ## Leave code out of the dev server
 

@@ -1,3 +1,4 @@
+// demo: the todos feature, whole file
 /**
  * Shared helper for the E2E tests of the todo and settings pages: finds their parts and does what a test needs
  * (open a page by its link, add, check off or delete a todo, change a setting).

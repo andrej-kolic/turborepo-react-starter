@@ -24,7 +24,7 @@ if (import.meta.env.APP_REACT_API_URL === 'mock') {
     // 'bypass' sends those with no handler to the network without MSW's default console warning.
     await createWorker(apiBaseUrl).start({ onUnhandledFrame: 'bypass' });
   } catch (error) {
-    // An error here would stop the apps from rendering; caught, only the todo page fails.
+    // An error here would stop the apps from rendering; caught, only the pages that call the API fail.
     console.error('The mocked API did not start:', error);
   }
 }

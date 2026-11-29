@@ -6,9 +6,8 @@
 
 import { expect, test } from '../fixtures/app-target';
 import { API_URL } from '../lib/api-url';
-import { TodosPage } from '../pages/todos.page';
 
-test('shows todos on a build that loads no mock and starts no service worker', async ({
+test('loads no mock and starts no service worker on a build without the mock', async ({
   page,
 }) => {
   const mockFiles: string[] = [];
@@ -18,9 +17,8 @@ test('shows todos on a build that loads no mock and starts no service worker', a
     }
   });
 
-  const todos = new TodosPage(page);
-  await todos.goto();
-  await expect(todos.titles).toHaveCount(3);
+  await page.goto('/');
+  await expect(page.getByTestId('home-page')).toBeVisible();
 
   expect(mockFiles).toEqual([]);
   expect(

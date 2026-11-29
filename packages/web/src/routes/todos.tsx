@@ -1,4 +1,4 @@
-/** Todo page route (`/todos`): loads the todos. Its component is in `todos.lazy.tsx`, so it loads in its own file. */
+/** Todo page route (`/todos`): loads the todos. `todos.lazy.tsx` imports its component from `src/features/`, so it loads in its own file. */
 
 import { createFileRoute } from '@tanstack/react-router';
 import { apiBaseUrl } from '../api';

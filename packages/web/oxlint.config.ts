@@ -1,7 +1,39 @@
+import { existsSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'oxlint';
-import react from '@repo/oxlint-config/react';
+import type { OxlintConfig } from 'oxlint';
+import react, { reactRestrictedImportPaths } from '@repo/oxlint-config/react';
 
-export default defineConfig({
+// Why: docs/template/decisions/0023-feature-folders-in-web.md
+type RuleConfig = NonNullable<OxlintConfig['rules']>['no-restricted-imports'];
+
+const featuresDir = new URL('./src/features/', import.meta.url);
+// A fork that deleted every feature has no features folder: git keeps no empty folders.
+const features = existsSync(featuresDir)
+  ? readdirSync(featuresDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+  : [];
+
+function escapeRegex(text: string): string {
+  return text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+}
+
+/** Fails an import whose path has one of `folders` as a whole segment: `../todos/x`, not `../todos-list`. */
+function blockImports(folders: string[], message: string): RuleConfig {
+  return [
+    'error',
+    {
+      paths: reactRestrictedImportPaths,
+      patterns: [
+        { regex: `(^|/)(${folders.map(escapeRegex).join('|')})(/|$)`, message },
+      ],
+    },
+  ];
+}
+
+// Typed as OxlintConfig: the inferred type names oxlint types it doesn't export, which tsconfig.node.json's
+// declaration output can't write.
+const config: OxlintConfig = defineConfig({
   ...react,
   ignorePatterns: [
     ...(react.ignorePatterns ?? []),
@@ -17,5 +49,38 @@ export default defineConfig({
       files: ['src/routes/**'],
       rules: { 'react/only-export-components': 'off' },
     },
+    {
+      files: [
+        'src/*.ts',
+        'src/*.tsx',
+        'src/components/**',
+        'src/hooks/**',
+        'src/utils/**',
+        'src/error-reporting/**',
+      ],
+      rules: {
+        'no-restricted-imports': blockImports(
+          ['features'],
+          'Shared code must not import a feature: move what both need out of src/features/.',
+        ),
+      },
+    },
+    ...features
+      .map((feature) => ({
+        feature,
+        others: features.filter((other) => other !== feature),
+      }))
+      .filter(({ others }) => others.length > 0)
+      .map(({ feature, others }) => ({
+        files: [`src/features/${feature}/**`],
+        rules: {
+          'no-restricted-imports': blockImports(
+            others,
+            'A feature must not import another feature: move what both need out of src/features/.',
+          ),
+        },
+      })),
   ],
 });
+
+export default config;

@@ -23,7 +23,7 @@ export default defineConfig({
                 name: '@playwright/test',
                 importNames: ['test'],
                 message:
-                  "Import test from '../fixtures/app-target': it answers requests to Sentry and the todo API, so the test sends to neither.",
+                  "Import test from '../fixtures/app-target': it answers requests to Sentry and the API, so the test sends to neither.",
               },
             ],
           },

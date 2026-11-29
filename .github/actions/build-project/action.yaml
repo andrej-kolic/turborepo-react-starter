@@ -56,7 +56,7 @@ inputs:
     required: true
 
   api-url:
-    description: "The todo API's URL, or 'mock' (docs/template/env.md); empty leaves it to the env files"
+    description: "The API's URL, or 'mock' (docs/template/env.md); empty leaves it to the env files"
     required: false
 
 runs:

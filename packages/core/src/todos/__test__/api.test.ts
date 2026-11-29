@@ -8,10 +8,10 @@ import {
   expect,
   it,
 } from 'vitest';
-import { resetTodos } from '../mocks/handlers';
-import { createServer } from '../mocks/msw-node';
-import { createTodo, deleteTodo, getTodos, updateTodo } from '../todos/api';
-import { toggleDone } from '../todos/todo';
+import { resetTodos } from '../mocks';
+import { createServer } from '../../mocks/msw-node';
+import { createTodo, deleteTodo, getTodos, updateTodo } from '../api';
+import { toggleDone } from '../todo';
 
 const BASE_URL = 'http://localhost/api';
 const server = createServer(BASE_URL);
