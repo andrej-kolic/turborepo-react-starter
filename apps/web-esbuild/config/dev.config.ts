@@ -60,7 +60,8 @@ async function dev() {
       '.webp': 'file',
       '.svg': 'file',
     },
-    // As in build.config.ts: without it, lazy-loaded code (each page, the mocked API) loads with the app.
+    // As in build.config.ts: without it, lazy-loaded code (each page, the
+    // mocked API) loads with the app.
     splitting: true,
     format: 'esm',
     target: browserslistToEsbuild(),
@@ -93,7 +94,8 @@ async function dev() {
 
   const { hosts, port } = await ctx.serve({
     servedir: DEV_DIR,
-    // Serve index.html for paths with no file, so deep links like /about load the app.
+    // Serve index.html for paths with no file, so deep links like /about load
+    // the app.
     fallback: path.join(DEV_DIR, 'index.html'),
     port: pkg.devPort,
   });

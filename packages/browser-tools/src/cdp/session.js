@@ -94,7 +94,8 @@ export async function withAttachedSession(url, fn, options = {}) {
 }
 
 /**
- * Navigate to a URL, run a callback with a console-aware page session, then disconnect.
+ * Navigate to a URL, run a callback with a console-aware page session, then
+ * disconnect.
  * When options.attach is true, delegates to withAttachedSession instead.
  *
  * @template T
@@ -177,7 +178,9 @@ async function waitForSelector(page, selector, timeout) {
  * @param {PageSession} session
  * @param {string} selector
  * @param {number} timeout
- * @returns {Promise<{ ok: true } | { ok: false, diagnostics: PageDiagnostics }>}
+ * @returns {Promise<
+ *   { ok: true } | { ok: false, diagnostics: PageDiagnostics }
+ * >}
  */
 export async function waitForSelectorOrDiagnostics(session, selector, timeout) {
   try {
@@ -189,12 +192,15 @@ export async function waitForSelectorOrDiagnostics(session, selector, timeout) {
 }
 
 /**
- * After navigation, wait for an optional selector or for the load event to settle.
+ * After navigation, wait for an optional selector or for the load event to
+ * settle.
  *
  * @param {PageSession} session
  * @param {string | undefined} selector
  * @param {number} timeout
- * @returns {Promise<{ ok: true } | { ok: false, diagnostics: PageDiagnostics }>}
+ * @returns {Promise<
+ *   { ok: true } | { ok: false, diagnostics: PageDiagnostics }
+ * >}
  */
 export async function settlePage(session, selector, timeout) {
   if (selector) {

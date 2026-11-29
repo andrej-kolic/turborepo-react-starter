@@ -61,7 +61,8 @@ async function recordTraceAttached(targetUrl, durationMs) {
     });
 
     try {
-      // TODO: switch to page-scoped tracing when Playwright supports it over CDP
+      // TODO: switch to page-scoped tracing when Playwright supports it over
+      // CDP
       // (https://github.com/microsoft/playwright/issues/34769). Until then,
       // context.tracing includes all tabs in the Chrome browser context.
       await context.tracing.start({ screenshots: true, snapshots: true });

@@ -2,8 +2,8 @@ import { defineConfig } from 'oxlint';
 import base from './base.ts';
 
 /**
- * The `paths` of the React config's `no-restricted-imports` rule. A package override that sets the rule's
- * own options replaces these, so it repeats them.
+ * The `paths` of the React config's `no-restricted-imports` rule. A package
+ * override that sets the rule's own options replaces these, so it repeats them.
  */
 export const reactRestrictedImportPaths = [
   {
@@ -13,7 +13,10 @@ export const reactRestrictedImportPaths = [
   },
 ];
 
-/** Shared oxlint config for React packages: the base config plus React and accessibility rules. */
+/**
+ * Shared oxlint config for React packages: the base config plus React and
+ * accessibility rules.
+ */
 export default defineConfig({
   ...base,
   plugins: [...(base.plugins ?? []), 'react', 'jsx-a11y'],

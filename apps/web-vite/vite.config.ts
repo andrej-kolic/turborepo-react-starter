@@ -19,7 +19,8 @@ import { createPaths } from '@repo/dev-tools/config/paths';
 
 const { webPublic, webEnvDir } = createPaths(import.meta.url);
 
-// NOTE on environments: Vite's mode should be set to the same as BUILD_ENVIRONMENT
+// NOTE on environments: Vite's mode should be set to the same as
+// BUILD_ENVIRONMENT
 
 if (!process.env.BUILD_ENVIRONMENT) {
   const errorMsg =
@@ -39,12 +40,14 @@ export default defineConfig((configEnv) => {
   const environmentVariables = loadEnvironmentVariables({
     envDir: webEnvDir,
     buildEnvironment,
-    // `vite preview` also runs as 'serve'; it serves a build, so it loads a build's files.
+    // `vite preview` also runs as 'serve'; it serves a build, so it loads a
+    // build's files.
     devServer: configEnv.command === 'serve' && !configEnv.isPreview,
     customEnvVars: {
       BUNDLER: 'web-vite',
       MODE: configEnv.mode,
-      // Vite's own PROD: it sets NODE_ENV (build: production, dev: development) before loading this file.
+      // Vite's own PROD: it sets NODE_ENV (build: production, dev: development)
+      // before loading this file.
       PROD: process.env.NODE_ENV === 'production',
     },
   });
@@ -52,23 +55,29 @@ export default defineConfig((configEnv) => {
   debuglog('Runtime environment Variables:', environmentVariables);
 
   return {
-    // Absolute asset URLs, so a deep link like /about/x still loads /assets/...; the app must be served from the domain root.
+    // Absolute asset URLs, so a deep link like /about/x still loads
+    // /assets/...; the app must be served from the domain root.
     base: '/',
 
-    // .env files are read by loadEnvironmentVariables, the same as in the other bundlers.
-    // It puts them into process.env, where Vite still finds them for %APP_REACT_*% in index.html.
-    // Like the other bundlers, dev does not restart on .env changes; restart it by hand.
+    // .env files are read by loadEnvironmentVariables, the same as in the other
+    // bundlers.
+    // It puts them into process.env, where Vite still finds them for
+    // %APP_REACT_*% in index.html.
+    // Like the other bundlers, dev does not restart on .env changes; restart it
+    // by hand.
     envDir: false,
     envPrefix: 'APP_REACT',
     define: defineEnvironmentVariables(environmentVariables),
 
     server: {
-      // Every address, as rspack and esbuild do; see docs/template/decisions/0014.
+      // Every address, as rspack and esbuild do; see
+      // docs/template/decisions/0014.
       host: true,
       port: pkg.devPort,
       strictPort: true,
       watch: {
-        // Re-read @repo/commons when its compiled dist/ changes (pnpm workspace link).
+        // Re-read @repo/commons when its compiled dist/ changes (pnpm workspace
+        // link).
         ignored: ['!**/node_modules/@repo/commons/**'],
       },
     },
@@ -79,7 +88,8 @@ export default defineConfig((configEnv) => {
 
     plugins: [react()],
 
-    // Exclude workspace packages from pre-bundling so Vite's transform pipeline handles them.
+    // Exclude workspace packages from pre-bundling so Vite's transform pipeline
+    // handles them.
     // JIT packages (@repo/ui, @repo/web, @repo/core): raw .ts/.tsx source.
     // Compiled package (@repo/commons): dist/ updates from tsdown watch.
     optimizeDeps: {
@@ -90,7 +100,8 @@ export default defineConfig((configEnv) => {
 
     build: {
       target: browserslistToEsbuild(),
-      // .map files without a sourceMappingURL comment: the deploy uploads them to Sentry and deletes them.
+      // .map files without a sourceMappingURL comment: the deploy uploads them
+      // to Sentry and deletes them.
       sourcemap: 'hidden',
       // TODO: remove, added for readable output
       // minify: false,

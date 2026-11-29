@@ -1,7 +1,8 @@
 import { isMcpServer } from './runtime.js';
 
 /**
- * Log to stdout in CLI mode and stderr in MCP mode so stdio transport is not corrupted.
+ * Log to stdout in CLI mode and stderr in MCP mode so stdio transport is not
+ * corrupted.
  *
  * @param {...unknown} args
  */

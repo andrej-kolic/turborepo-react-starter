@@ -40,7 +40,11 @@ export async function assertNoConsoleErrors(url, options = {}) {
  * @param {string} url
  * @param {string} selector
  * @param {SessionOptions & { noConsoleErrors?: boolean }} [options]
- * @returns {Promise<{ found: boolean, consoleOk?: boolean, diagnostics?: PageDiagnostics }>}
+ * @returns {Promise<{
+ *   found: boolean,
+ *   consoleOk?: boolean,
+ *   diagnostics?: PageDiagnostics
+ * }>}
  */
 export async function assertSelectorExists(url, selector, options = {}) {
   const timeout = selectorTimeout(options);
@@ -79,7 +83,12 @@ export async function assertSelectorExists(url, selector, options = {}) {
  * @param {string} selector
  * @param {string} text
  * @param {SessionOptions & { noConsoleErrors?: boolean }} [options]
- * @returns {Promise<{ selectorFound: boolean, textFound: boolean, consoleOk?: boolean, diagnostics?: PageDiagnostics }>}
+ * @returns {Promise<{
+ *   selectorFound: boolean,
+ *   textFound: boolean,
+ *   consoleOk?: boolean,
+ *   diagnostics?: PageDiagnostics
+ * }>}
  */
 export async function assertTextVisible(url, selector, text, options = {}) {
   const timeout = selectorTimeout(options);

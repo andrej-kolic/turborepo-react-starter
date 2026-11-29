@@ -1,4 +1,7 @@
-/** About page (`/about`): the second page, which shows navigation and per-page files working. */
+/**
+ * About page (`/about`): the second page, which shows navigation and per-page
+ * files working.
+ */
 
 import React from 'react';
 import { createLazyFileRoute } from '@tanstack/react-router';

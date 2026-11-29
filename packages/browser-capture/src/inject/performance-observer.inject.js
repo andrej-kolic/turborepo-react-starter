@@ -68,7 +68,12 @@
     (entries) => {
       const shifts = entries.filter(
         // Layout Instability entries are not in TypeScript's DOM lib.
-        /** @returns {entry is PerformanceEntry & { value: number, hadRecentInput: boolean }} */
+        /**
+         * @returns {entry is PerformanceEntry & {
+         *   value: number,
+         *   hadRecentInput: boolean
+         * }}
+         */
         (entry) =>
           'value' in entry &&
           typeof entry.value === 'number' &&

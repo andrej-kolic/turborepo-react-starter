@@ -3,7 +3,7 @@ import { defineConfig } from 'oxlint';
 /** Shared oxlint config for TypeScript packages without React. */
 export default defineConfig({
   plugins: ['typescript', 'unicorn', 'oxc', 'import'],
-  jsPlugins: ['eslint-plugin-turbo'],
+  jsPlugins: ['eslint-plugin-turbo', '@stylistic/eslint-plugin'],
   categories: {
     correctness: 'error',
     suspicious: 'warn',
@@ -32,7 +32,20 @@ export default defineConfig({
     'no-console': 'warn',
     'import/no-cycle': 'error',
     'import/no-unassigned-import': 'off',
-    // MODE and PROD are bundler constants, not shell variables, so they stay out of turbo.json globalEnv.
+    // Comment lines wrap at 80, like code. oxlint has no line-length rule:
+    // https://github.com/oxc-project/oxc/issues/479
+    // Why: docs/template/decisions/0024-comment-lines-wrap-at-80.md
+    '@stylistic/max-len': [
+      'error',
+      {
+        code: 1000,
+        comments: 80,
+        ignoreUrls: true,
+        ignorePattern: 'oxlint-(disable|enable)',
+      },
+    ],
+    // MODE and PROD are bundler constants, not shell variables, so they stay
+    // out of turbo.json globalEnv.
     'turbo/no-undeclared-env-vars': ['warn', { allowList: ['^(MODE|PROD)$'] }],
   },
   overrides: [
@@ -41,7 +54,8 @@ export default defineConfig({
       plugins: ['vitest'],
     },
     {
-      // Global type files extend existing interfaces (ImportMetaEnv, ViteTypeOptions); only an interface can do that.
+      // Global type files extend existing interfaces (ImportMetaEnv,
+      // ViteTypeOptions); only an interface can do that.
       files: ['**/*.d.ts'],
       rules: { 'typescript/consistent-type-definitions': 'off' },
     },

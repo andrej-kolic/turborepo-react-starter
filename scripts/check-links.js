@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Validates that relative file paths referenced in markdown files exist on disk.
+ * Validates that relative file paths referenced in markdown files exist on
+ * disk.
  * Covers .md and .mdc files; skips http/https URLs and anchor-only links.
  *
  * Usage:
  *   node scripts/check-links.js              # check all markdown files
- *   node scripts/check-links.js file.md ...  # check specific files (lint-staged mode)
+ *   node scripts/check-links.js file.md ...  # check specific files
+ *     (lint-staged mode)
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';

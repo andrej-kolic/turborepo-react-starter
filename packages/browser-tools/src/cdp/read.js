@@ -67,7 +67,12 @@ async function captureScreenshot(session, selector, type, fullPage, timeout) {
  * @param {string} url
  * @param {string} selector
  * @param {SessionOptions} [options]
- * @returns {Promise<{ found: boolean, text: string|null, innerHTML: string|null, outerHTML: string|null }>}
+ * @returns {Promise<{
+ *   found: boolean,
+ *   text: string|null,
+ *   innerHTML: string|null,
+ *   outerHTML: string|null
+ * }>}
  */
 export async function readSelector(url, selector, options = {}) {
   const timeout = selectorTimeout(options);
@@ -119,8 +124,15 @@ export async function evaluateScript(url, expression, options = {}) {
  * Capture a viewport or element screenshot as a PNG/JPEG buffer.
  *
  * @param {string} url
- * @param {SessionOptions & { fullPage?: boolean, type?: 'png' | 'jpeg' }} [options]
- * @returns {Promise<{ buffer: Buffer, format: 'png' | 'jpeg', pageErrors: string[] }>}
+ * @param {SessionOptions & {
+ *   fullPage?: boolean,
+ *   type?: 'png' | 'jpeg'
+ * }} [options]
+ * @returns {Promise<{
+ *   buffer: Buffer,
+ *   format: 'png' | 'jpeg',
+ *   pageErrors: string[]
+ * }>}
  */
 export async function takeScreenshot(url, options = {}) {
   const timeout = selectorTimeout(options);

@@ -1,4 +1,7 @@
-/** Settings page (`/settings`): edits the settings, which are saved in the browser as they change. */
+/**
+ * Settings page (`/settings`): edits the settings, which are saved in the
+ * browser as they change.
+ */
 
 import React from 'react';
 import { createLazyFileRoute } from '@tanstack/react-router';

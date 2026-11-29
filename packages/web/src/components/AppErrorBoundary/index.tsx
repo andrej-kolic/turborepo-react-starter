@@ -20,8 +20,9 @@ type AppErrorBoundaryProps = Readonly<{
 }>;
 
 /**
- * Catches render errors anywhere below it and shows a fallback with a "Try again" button,
- * instead of unmounting the whole app. "Try again" mounts the children again, with fresh state.
+ * Catches render errors anywhere below it and shows a fallback with a "Try
+ * again" button, instead of unmounting the whole app. "Try again" mounts the
+ * children again, with fresh state.
  * Errors inside a route are caught first by the router's `RouteError` screen.
  */
 export function AppErrorBoundary({

@@ -1,4 +1,7 @@
-/** Errors page (`/showcase/errors`): buttons that show the route error and app error screens. */
+/**
+ * Errors page (`/showcase/errors`): buttons that show the route error and app
+ * error screens.
+ */
 
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { ErrorDemos } from '../../features/showcase/ErrorDemos';

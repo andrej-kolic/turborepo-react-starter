@@ -5,7 +5,10 @@ import './styles.css';
 
 export type CardProps = {
   className?: string;
-  /** Shown in the circle at the top. Omit for the default picture icon; `null` leaves the circle empty. */
+  /**
+   * Shown in the circle at the top. Omit for the default picture icon; `null`
+   * leaves the circle empty.
+   */
   image?: React.ReactNode;
   title: string;
   children?: React.ReactNode;
@@ -25,7 +28,6 @@ export function Card({
   return (
     <div
       className={`Card ${className ?? ''}`}
-      // href={`${href}?utm_source=create-turbo&utm_medium=basic&utm_campaign=create-turbo"`}
       // rel="noopener noreferrer"
       // target="_blank"
     >

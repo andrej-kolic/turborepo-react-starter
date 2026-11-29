@@ -3,7 +3,8 @@ import { findPageAtOrigin } from './pages.js';
 
 /**
  * Open a URL in the visible Chrome window.
- * Reuses an existing tab at the same origin if one is open, otherwise opens a new tab.
+ * Reuses an existing tab at the same origin if one is open, otherwise opens a
+ * new tab.
  * Brings the tab to front after navigation.
  *
  * @param {string} url

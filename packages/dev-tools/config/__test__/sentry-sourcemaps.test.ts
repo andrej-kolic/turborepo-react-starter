@@ -26,7 +26,8 @@ const UNCONFIGURED = {
 
 let distDir: string;
 
-// Fakes the sentry-cli process: `info` prints the given status, inject and upload exit with the given codes.
+// Fakes the sentry-cli process: `info` prints the given status, inject and
+// upload exit with the given codes.
 function fakeSentryCli({
   status,
   injectExit = 0,
@@ -125,7 +126,8 @@ describe('uploadSourceMaps', () => {
 
   it('fails when a map is left after the delete', () => {
     fakeSentryCli({ status: UNCONFIGURED });
-    // A directory named like a map can't be removed by rmSync without recursive, so it is left.
+    // A directory named like a map can't be removed by rmSync without
+    // recursive, so it is left.
     mkdirSync(join(distDir, 'assets/left.map'));
 
     expect(upload()).toBe(false);

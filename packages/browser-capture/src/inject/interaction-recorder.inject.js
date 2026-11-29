@@ -8,7 +8,8 @@
    *   tag: number,
    *   type?: { name?: string, displayName?: string } | string | null,
    *   return: Fiber | null,
-   *   _debugSource?: { fileName: string, lineNumber: number, columnNumber: number },
+   *   _debugSource?: { fileName: string, lineNumber: number, columnNumber:
+   *     number },
    *   _debugStack?: string | { stack?: string },
    * }} Fiber
    */
@@ -16,7 +17,8 @@
   const recorderWindow =
     /** @type {Window & {
      *   __BROWSER_CAPTURE_INTERACTIONS__?: boolean,
-     *   __recordInteraction?: (event: import('../types.js').Interaction) => void,
+     *   __recordInteraction?: (event: import('../types.js').Interaction) =>
+     *     void,
      * }} */ (window);
   if (recorderWindow.__BROWSER_CAPTURE_INTERACTIONS__) return;
   recorderWindow.__BROWSER_CAPTURE_INTERACTIONS__ = true;

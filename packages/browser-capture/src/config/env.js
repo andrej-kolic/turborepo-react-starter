@@ -23,7 +23,10 @@ export function validateCaptureDuration(isMcpServer) {
   defaultDurationMs = valid ? raw : 10_000;
 }
 
-/** Default capture duration in milliseconds after validateCaptureDuration has run. */
+/**
+ * Default capture duration in milliseconds after validateCaptureDuration has
+ * run.
+ */
 export function getDefaultDurationMs() {
   return defaultDurationMs;
 }

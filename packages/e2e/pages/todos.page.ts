@@ -1,7 +1,8 @@
 // demo: the todos feature, whole file
 /**
- * Shared helper for the E2E tests of the todo and settings pages: finds their parts and does what a test needs
- * (open a page by its link, add, check off or delete a todo, change a setting).
+ * Shared helper for the E2E tests of the todo and settings pages: finds their
+ * parts and does what a test needs (open a page by its link, add, check off or
+ * delete a todo, change a setting).
  */
 
 import type { Locator, Page, Response } from '@playwright/test';
@@ -28,7 +29,10 @@ export class TodosPage {
     return this.page.goto('/todos');
   }
 
-  /** Follows a link in the main navigation, as a visitor would: the page doesn't reload. */
+  /**
+   * Follows a link in the main navigation, as a visitor would: the page doesn't
+   * reload.
+   */
   async openByLink(name: 'Todos' | 'Settings' | 'About'): Promise<void> {
     await this.page
       .getByRole('navigation', { name: 'Main' })
@@ -40,7 +44,10 @@ export class TodosPage {
     return this.todosPage.getByRole('checkbox', { name: title });
   }
 
-  /** Clicks a todo's checkbox. It shows the new state once the list reloads, so assert with `toBeChecked`. */
+  /**
+   * Clicks a todo's checkbox. It shows the new state once the list reloads, so
+   * assert with `toBeChecked`.
+   */
   async toggle(title: string): Promise<void> {
     await this.checkbox(title).click();
   }

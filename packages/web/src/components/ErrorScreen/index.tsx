@@ -3,8 +3,8 @@ import { getErrorMessage } from 'react-error-boundary';
 import { getEnvironmentVariables } from '../../config/environment';
 import './styles.css';
 
-// production users get plain text instead of developer messages; not a security measure,
-// since the browser console still logs the full error
+// production users get plain text instead of developer messages; not a security
+// measure, since the browser console still logs the full error
 const showErrorMessage =
   getEnvironmentVariables().BUILD_ENVIRONMENT !== 'production';
 
@@ -18,9 +18,9 @@ type ErrorScreenProps = Readonly<{
 }>;
 
 /**
- * The "Something went wrong" screen with a "Try again" button, shared by `AppErrorBoundary`
- * and the router's route error screen (`RouteError`). The error message shows in every build
- * except `BUILD_ENVIRONMENT=production`.
+ * The "Something went wrong" screen with a "Try again" button, shared by
+ * `AppErrorBoundary` and the router's route error screen (`RouteError`). The
+ * error message shows in every build except `BUILD_ENVIRONMENT=production`.
  */
 export function ErrorScreen({
   error,

@@ -2,7 +2,8 @@
 /**
  * Browser setup — ensure Chrome is running and a tab is open at the URL.
  *
- * Idempotent: safe to call when Chrome is already running or tab is already open.
+ * Idempotent: safe to call when Chrome is already running or tab is already
+ * open.
  * Detects display availability and starts Chrome in the correct mode.
  *
  * Output:

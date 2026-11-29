@@ -51,20 +51,32 @@ export async function withCdpBrowser(fn) {
  *
  * @template T
  * @overload
- * @param {(session: { browser: import('playwright-core').Browser, context: import('playwright-core').BrowserContext }) => Promise<T>} fn
+ * @param {(session: {
+ *   browser: import('playwright-core').Browser,
+ *   context: import('playwright-core').BrowserContext
+ * }) => Promise<T>} fn
  * @returns {Promise<T>}
  */
 /**
  * @template T
  * @overload
  * @param {import('playwright-core').BrowserContextOptions} contextOptions
- * @param {(session: { browser: import('playwright-core').Browser, context: import('playwright-core').BrowserContext }) => Promise<T>} fn
+ * @param {(session: {
+ *   browser: import('playwright-core').Browser,
+ *   context: import('playwright-core').BrowserContext
+ * }) => Promise<T>} fn
  * @returns {Promise<T>}
  */
 /**
  * @template T
- * @param {import('playwright-core').BrowserContextOptions | ((session: { browser: import('playwright-core').Browser, context: import('playwright-core').BrowserContext }) => Promise<T>)} contextOptionsOrFn
- * @param {(session: { browser: import('playwright-core').Browser, context: import('playwright-core').BrowserContext }) => Promise<T>} [maybeFn]
+ * @param {import('playwright-core').BrowserContextOptions | ((session: {
+ *   browser: import('playwright-core').Browser,
+ *   context: import('playwright-core').BrowserContext
+ * }) => Promise<T>)} contextOptionsOrFn
+ * @param {(session: {
+ *   browser: import('playwright-core').Browser,
+ *   context: import('playwright-core').BrowserContext
+ * }) => Promise<T>} [maybeFn]
  * @returns {Promise<T>}
  */
 export async function withIsolatedCapture(contextOptionsOrFn, maybeFn) {
@@ -101,7 +113,10 @@ export async function getPageDetails(page) {
  * Collect page details and Web Vitals/CDP metrics for artifact output.
  *
  * @param {import('playwright-core').Page} page
- * @returns {Promise<{ pageDetails: { url: string | null, title: string | null }, performancePayload: import('../types.js').PerformancePayload }>}
+ * @returns {Promise<{
+ *   pageDetails: { url: string | null, title: string | null },
+ *   performancePayload: import('../types.js').PerformancePayload
+ * }>}
  */
 export async function collectPerformancePayload(page) {
   const cdpSession = await page.context().newCDPSession(page);

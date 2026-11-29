@@ -7,7 +7,8 @@ import {
 const PREVIEW_MODE = 'preview' as const;
 
 /**
- * Resolve the E2E preview target using the same rules as `dev-tools-app-target --preview`.
+ * Resolve the E2E preview target using the same rules as
+ * `dev-tools-app-target --preview`.
  */
 export function resolvePreviewAppTarget(
   env: NodeJS.ProcessEnv = process.env,

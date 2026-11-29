@@ -1,5 +1,6 @@
 /**
- * Reads a bundler app's build output for the checks that run on it after the build:
+ * Reads a bundler app's build output for the checks that run on it after the
+ * build:
  * env-guards-check.ts and page-split-check.ts.
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -9,7 +10,8 @@ export type BuildFile = { file: string; text: string };
 
 /**
  * The build's JavaScript files, with paths relative to `distDir`.
- * Source maps are left out: they hold the original source, so searching them would find text the build dropped.
+ * Source maps are left out: they hold the original source, so searching them
+ * would find text the build dropped.
  */
 export function readBuildScripts(distDir: string) {
   return readdirSync(distDir, { recursive: true, encoding: 'utf8' })
@@ -20,15 +22,17 @@ export function readBuildScripts(distDir: string) {
     }));
 }
 
-// Each match's first group. Both patterns' groups are required, so the default never applies;
+// Each match's first group. Both patterns' groups are required, so the default
+// never applies;
 // it only satisfies noUncheckedIndexedAccess.
 function firstGroups(text: string, pattern: RegExp) {
   return [...text.matchAll(pattern)].map(([, group = '']) => group);
 }
 
 /**
- * The scripts the page runs before the app starts, as paths relative to `distDir`: the ones
- * index.html loads and, following static imports, every file they import. `import()` calls are not followed.
+ * The scripts the page runs before the app starts, as paths relative to
+ * `distDir`: the ones index.html loads and, following static imports, every
+ * file they import. `import()` calls are not followed.
  */
 export function readEagerFiles(distDir: string, files: readonly BuildFile[]) {
   const textByFile = new Map(files.map(({ file, text }) => [file, text]));
@@ -45,7 +49,8 @@ export function readEagerFiles(distDir: string, files: readonly BuildFile[]) {
       text,
       /\b(?:from|import)\s*["']([^"']+\.js)["']/g,
     )) {
-      // esbuild writes imports from the site root (its publicPath), the others relative to the file.
+      // esbuild writes imports from the site root (its publicPath), the others
+      // relative to the file.
       pending.push(
         normalize(
           specifier.startsWith('/')

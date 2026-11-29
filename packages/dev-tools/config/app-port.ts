@@ -1,36 +1,45 @@
 /**
- * App port / URL resolution from each app's package.json (devPort / previewPort).
+ * App port / URL resolution from each app's package.json (devPort /
+ * previewPort).
  *
- * SSOT: apps/<app>/package.json. Override browser target URL via TARGET_URL (ephemeral — not in `.env`).
+ * SSOT: apps/<app>/package.json. Override browser target URL via TARGET_URL
+ * (ephemeral — not in `.env`).
  *
  * Public API:
- *   loadAppEndpoints(appDirName) — read apps/<app>/package.json → ports + localhost URLs
- *   resolveAppTargets(env, mode) — TARGET_URL override else BUNDLER mode defaults; null if unset
- *   resolveAppUrl(env, mode)     — resolveAppTargets(env, mode)?.url; null if unset; throws if invalid
+ *   loadAppEndpoints(appDirName) — read apps/<app>/package.json → ports +
+ *     localhost URLs
+ *   resolveAppTargets(env, mode) — TARGET_URL override else BUNDLER mode
+ *     defaults; null if unset
+ *   resolveAppUrl(env, mode)     — resolveAppTargets(env, mode)?.url; null if
+ *     unset; throws if invalid
  *
- * Bundler configs already load their package.json — use pkg.devPort / pkg.previewPort directly.
+ * Bundler configs already load their package.json — use pkg.devPort /
+ * pkg.previewPort directly.
  */
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { workspaceRoot } from './paths';
 
-export interface AppEndpoints {
+export type AppEndpoints = {
   devPort: number;
   previewPort: number;
   devUrl: string;
   previewUrl: string;
-}
+};
 
-export interface AppTargetsFromEnv {
+export type AppTargetsFromEnv = {
   url: string;
   port: string;
   source: 'TARGET_URL' | 'BUNDLER';
-}
+};
 
 export type AppTargets = AppTargetsFromEnv & Partial<AppEndpoints>;
 
-/** Target resolution mode: dev uses devPort defaults; preview uses previewPort defaults. Override applies in both. */
+/**
+ * Target resolution mode: dev uses devPort defaults; preview uses previewPort
+ * defaults. Override applies in both.
+ */
 export type AppTargetMode = 'dev' | 'preview';
 
 type AppPortField = 'devPort' | 'previewPort';
@@ -65,7 +74,8 @@ function portFromUrl(url: string): string {
 }
 
 /**
- * Read devPort and previewPort from apps/<appDirName>/package.json and return localhost URLs.
+ * Read devPort and previewPort from apps/<appDirName>/package.json and return
+ * localhost URLs.
  * Throws if the file is missing or ports are invalid.
  *
  * @param appDirName e.g. web-vite, ui-storybook
@@ -98,12 +108,15 @@ export function loadAppEndpoints(
  *
  * Resolution order (all modes):
  *   1. TARGET_URL set → use as-is (port from URL, default 80/443 when omitted)
- *   2. mode === 'dev' and BUNDLER set → devUrl / devPort from apps/<BUNDLER>/package.json
- *   3. mode === 'preview' and BUNDLER set → previewUrl / previewPort from apps/<BUNDLER>/package.json
+ *   2. mode === 'dev' and BUNDLER set → devUrl / devPort from
+ *      apps/<BUNDLER>/package.json
+ *   3. mode === 'preview' and BUNDLER set → previewUrl / previewPort from
+ *      apps/<BUNDLER>/package.json
  *   4. else → null
  *
  * Returns null when required env is unset.
- * Throws when env is set but invalid (bad URL, unknown bundler, missing/invalid package.json).
+ * Throws when env is set but invalid (bad URL, unknown bundler, missing/invalid
+ * package.json).
  */
 export function resolveAppTargets(
   env: NodeJS.ProcessEnv = process.env,
@@ -141,8 +154,10 @@ export function resolveAppTargets(
 }
 
 /**
- * Convenience wrapper around resolveAppTargets that returns only the URL, or null when required env is unset.
- * Propagates throws from invalid TARGET_URL, unknown BUNDLER, or bad package.json.
+ * Convenience wrapper around resolveAppTargets that returns only the URL, or
+ * null when required env is unset.
+ * Propagates throws from invalid TARGET_URL, unknown BUNDLER, or bad
+ * package.json.
  */
 export function resolveAppUrl(
   env: NodeJS.ProcessEnv = process.env,
@@ -156,8 +171,10 @@ function isLocalhostHost(hostname: string): boolean {
 }
 
 /**
- * Warn when a shell-exported localhost TARGET_URL overrides the BUNDLER default for this mode.
- * Skips remote URLs (intentional deploy overrides) and when TARGET_URL already matches the default.
+ * Warn when a shell-exported localhost TARGET_URL overrides the BUNDLER default
+ * for this mode.
+ * Skips remote URLs (intentional deploy overrides) and when TARGET_URL already
+ * matches the default.
  */
 export function warnIfStaleLocalTargetUrlOverride(
   env: NodeJS.ProcessEnv = process.env,

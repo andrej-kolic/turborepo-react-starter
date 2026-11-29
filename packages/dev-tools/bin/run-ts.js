@@ -13,7 +13,8 @@ const tsxCli = join(tsxRoot, 'dist/cli.mjs');
 
 /**
  * @param {string} tsFileName  e.g. `app-target.ts` in this directory
- * @param {string[]} [argv]    forwarded args (defaults to process.argv.slice(2))
+ * @param {string[]} [argv]    forwarded args (defaults to
+ *                             process.argv.slice(2))
  */
 export function runTsBin(tsFileName, argv = process.argv.slice(2)) {
   const entry = join(dirname(fileURLToPath(import.meta.url)), tsFileName);

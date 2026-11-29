@@ -10,7 +10,8 @@ export default defineConfig({
   fixedExtension: false,
 
   /**
-   * No clean: deleting dist/ breaks dev servers that resolve @repo/commons from it (#109).
+   * No clean: deleting dist/ breaks dev servers that resolve @repo/commons from
+   * it (#109).
    * To clean, stop dev and run `pnpm --filter @repo/commons clear:output`.
    */
   clean: false,

@@ -1,9 +1,11 @@
 /**
- * Shared helper for the E2E tests that open the app's pages: the layout, the home page and the about page.
+ * Shared helper for the E2E tests that open the app's pages: the layout, the
+ * home page and the about page.
  *
- * It knows how to find the pages' parts (main, header, error screens) and how to do what a test needs
- * (open a page, follow a menu link, click "Try again", switch the tab away), so each test calls `appPage.openAboutByLink()`
- * instead of repeating how to find that link.
+ * It knows how to find the pages' parts (main, header, error screens) and how
+ * to do what a test needs (open a page, follow a menu link, click "Try again",
+ * switch the tab away), so each test calls `appPage.openAboutByLink()` instead
+ * of repeating how to find that link.
  */
 
 import {
@@ -68,8 +70,10 @@ export class AppPage {
   }
 
   /**
-   * Waits until the browser has recorded the first click or key press, and until code that waits for idle time, as web-vitals does, has seen it.
-   * The browser records it only after the next paint, so hiding the page right after a click loses it.
+   * Waits until the browser has recorded the first click or key press, and
+   * until code that waits for idle time, as web-vitals does, has seen it.
+   * The browser records it only after the next paint, so hiding the page right
+   * after a click loses it.
    */
   async waitForFirstInputRecorded(): Promise<void> {
     await this.page.evaluate(
@@ -83,7 +87,10 @@ export class AppPage {
     );
   }
 
-  /** Acts as if the visitor switched tabs; headless Chromium never hides the page by itself. */
+  /**
+   * Acts as if the visitor switched tabs; headless Chromium never hides the
+   * page by itself.
+   */
   async hide(): Promise<void> {
     await this.page.evaluate(() => {
       Object.defineProperty(document, 'visibilityState', {

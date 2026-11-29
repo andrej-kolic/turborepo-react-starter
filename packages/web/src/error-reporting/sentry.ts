@@ -11,12 +11,13 @@ Sentry.init({
     import.meta.env.GIT_COMMIT,
   ),
   integrations: [
-    // Names each page view after its route (`/`, `/about`), so Sentry's Web Vitals table has one
-    // row per page. Why: decision 0012.
+    // Names each page view after its route (`/`, `/about`), so Sentry's Web
+    // Vitals table has one row per page. Why: decision 0012.
     Sentry.tanstackRouterBrowserTracingIntegration(router),
   ],
   tracesSampleRate: import.meta.env.APP_REACT_SENTRY_TRACES_SAMPLE_RATE,
-  // Errors and Web Vitals don't need the visitor's IP, which is personal data; SDK 11 sends it by default.
+  // Errors and Web Vitals don't need the visitor's IP, which is personal data;
+  // SDK 11 sends it by default.
   dataCollection: { userInfo: false },
 });
 

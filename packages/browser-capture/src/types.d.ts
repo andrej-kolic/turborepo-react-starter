@@ -1,4 +1,5 @@
-// Shared types for capture artifacts, imported from JSDoc as `import('../types.js')`.
+// Shared types for capture artifacts, imported from JSDoc as
+// `import('../types.js')`.
 
 /** The element an interaction targeted, as read by the in-page recorder. */
 export type RecordedElement = {
@@ -12,7 +13,9 @@ export type RecordedElement = {
   name?: string | null;
 };
 
-/** React component source for an interaction target, when the page exposes it. */
+/**
+ * React component source for an interaction target, when the page exposes it.
+ */
 export type ReactInfo = {
   componentName: string | null;
   fileName?: string;

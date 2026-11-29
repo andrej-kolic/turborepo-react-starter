@@ -1,6 +1,7 @@
 /**
- * The todo API's endpoints, one function each. Every function takes the API's base URL first,
- * such as `https://api.example.com` or, in a browser only, `/api`: Node has no page address to resolve a relative one against.
+ * The todo API's endpoints, one function each. Every function takes the API's
+ * base URL first, such as `https://api.example.com` or, in a browser only,
+ * `/api`: Node has no page address to resolve a relative one against.
  */
 
 import * as z from 'zod';
@@ -53,7 +54,8 @@ export async function createTodo(
 
 /**
  * Saves a todo's title and done state.
- * @throws when the request fails, including when no todo has its id, or the response is not a todo
+ * @throws when the request fails, including when no todo has its id, or the
+ *   response is not a todo
  */
 export async function updateTodo(baseUrl: string, todo: Todo): Promise<Todo> {
   const response = await request(

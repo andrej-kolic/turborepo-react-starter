@@ -1,9 +1,13 @@
-/** The todo model: what apps hold and render, built from the API's format by `toTodo`. */
+/**
+ * The todo model: what apps hold and render, built from the API's format by
+ * `toTodo`.
+ */
 
 import * as z from 'zod';
 import type { TodoDto } from './dto';
 
-// z.coerce.date() also reads the ISO string JSON.stringify writes, so a saved query cache can be read back.
+// z.coerce.date() also reads the ISO string JSON.stringify writes, so a saved
+// query cache can be read back.
 export const todoSchema = z
   .object({
     id: z.string(),
@@ -25,7 +29,9 @@ export function toTodo(dto: TodoDto): Todo {
   });
 }
 
-/** The same todo, checked off when it was open and open when it was checked off. */
+/**
+ * The same todo, checked off when it was open and open when it was checked off.
+ */
 export function toggleDone(todo: Todo): Todo {
   return { ...todo, done: !todo.done };
 }

@@ -6,7 +6,8 @@ export type RunChildEnvOptions = {
 
 /**
  * Build child process env for `dev-tools-app-target run`.
- * Passes through an existing TARGET_URL; otherwise injects dev default from BUNDLER.
+ * Passes through an existing TARGET_URL; otherwise injects dev default from
+ * BUNDLER.
  */
 export function resolveRunChildEnv(
   parentEnv: NodeJS.ProcessEnv = process.env,

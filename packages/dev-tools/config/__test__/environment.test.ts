@@ -43,7 +43,8 @@ function load({
 beforeEach(() => {
   envDir = mkdtempSync(join(tmpdir(), 'dev-tools-env-'));
   originalEnv = process.env;
-  // dotenv-flow writes into process.env; give each test its own copy without APP_REACT_* keys or a profile.
+  // dotenv-flow writes into process.env; give each test its own copy without
+  // APP_REACT_* keys or a profile.
   process.env = Object.fromEntries(
     Object.entries(originalEnv).filter(
       ([key]) => !key.startsWith('APP_REACT') && key !== 'BUILD_PROFILE',
@@ -355,7 +356,8 @@ describe('loadEnvironmentVariables for the dev server', () => {
 
 describe('packages/web/.env.features', () => {
   const webDir = join(dirname(fileURLToPath(import.meta.url)), '../../../web');
-  // Not optional features: computed by the loader, or test switches for pnpm check:env-guards.
+  // Not optional features: computed by the loader, or test switches for pnpm
+  // check:env-guards.
   const notFeatures = new Set([
     'GIT_COMMIT',
     'APP_REACT_GUARD_ON',

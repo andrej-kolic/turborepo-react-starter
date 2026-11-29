@@ -15,7 +15,8 @@ const pkg = _require('../package.json') as {
 
 const { webPublic, webEnvDir } = createPaths(import.meta.url);
 const distPath = path.resolve('dist');
-// The mocked API's module, which @repo/web imports when APP_REACT_API_URL is "mock".
+// The mocked API's module, which @repo/web imports when APP_REACT_API_URL is
+// "mock".
 const MSW_ENTRY = /[\\/]core[\\/]src[\\/]mocks[\\/]msw-browser\.ts$/;
 
 const debuglog = util.debuglog('web-rspack');
@@ -43,11 +44,13 @@ const rspackConfig = (
   const environmentVariables = loadEnvironmentVariables({
     envDir: webEnvDir,
     buildEnvironment: process.env.BUILD_ENVIRONMENT,
-    // The Rspack CLI sets RSPACK_SERVE only for `rspack serve`; --mode can be development in a build too.
+    // The Rspack CLI sets RSPACK_SERVE only for `rspack serve`; --mode can be
+    // development in a build too.
     devServer: env.RSPACK_SERVE === true,
     customEnvVars: {
       BUNDLER: 'web-rspack',
-      // The build environment, as in Vite (--mode); options.mode is only Rspack's own build mode.
+      // The build environment, as in Vite (--mode); options.mode is only
+      // Rspack's own build mode.
       MODE: process.env.BUILD_ENVIRONMENT,
       PROD: options.mode === 'production',
     },
@@ -55,19 +58,23 @@ const rspackConfig = (
 
   debuglog('Runtime environment Variables:', environmentVariables);
 
-  // Hashes only in production: in dev they slow rebuilds and nothing caches the files.
+  // Hashes only in production: in dev they slow rebuilds and nothing caches the
+  // files.
   const hash = options.mode === 'production' ? '-[contenthash:8]' : '';
 
   return {
     entry: './src/index.tsx',
 
-    // Reads the root package.json browserslist; swc-loader and the CSS minifier inherit it.
+    // Reads the root package.json browserslist; swc-loader and the CSS minifier
+    // inherit it.
     target: 'browserslist',
 
-    // Content-hashed names under assets/ let hosts cache them for a year (see infra deploy).
+    // Content-hashed names under assets/ let hosts cache them for a year (see
+    // infra deploy).
     output: {
       path: distPath,
-      // Absolute asset URLs, so a deep link like /about/x still loads /assets/...; the app must be served from the domain root.
+      // Absolute asset URLs, so a deep link like /about/x still loads
+      // /assets/...; the app must be served from the domain root.
       publicPath: '/',
       filename: `assets/[name]${hash}.js`,
       chunkFilename: `assets/[name]${hash}.js`,
@@ -77,7 +84,8 @@ const rspackConfig = (
       clean: true,
     },
 
-    // Production: .map files without a sourceMappingURL comment; the deploy uploads them to Sentry and deletes them.
+    // Production: .map files without a sourceMappingURL comment; the deploy
+    // uploads them to Sentry and deletes them.
     // Development keeps Rspack's default.
     ...(options.mode === 'production' && { devtool: 'hidden-source-map' }),
 
@@ -85,8 +93,10 @@ const rspackConfig = (
       extensions: ['.ts', '.tsx', '.js', '.jsx'],
     },
 
-    // Names the lazy-loaded files of Sentry and of the mocked API (MSW) sentry-*.js and msw-browser-*.js,
-    // as Vite and esbuild do, so the size check can measure each on its own: see packages/dev-tools/config/size-limit.ts.
+    // Names the lazy-loaded files of Sentry and of the mocked API (MSW)
+    // sentry-*.js and msw-browser-*.js, as Vite and esbuild do, so the size
+    // check can measure each on its own: see
+    // packages/dev-tools/config/size-limit.ts.
     optimization: {
       splitChunks: {
         cacheGroups: {
@@ -96,8 +106,9 @@ const rspackConfig = (
             chunks: 'async',
             enforce: true,
           },
-          // Every module only the mocked API's file uses, so code shared with other files, such as Zod,
-          // stays out of it. Rspack drops webpackChunkName comments, so the file is found by its entry.
+          // Every module only the mocked API's file uses, so code shared with
+          // other files, such as Zod, stays out of it. Rspack drops
+          // webpackChunkName comments, so the file is found by its entry.
           mswBrowser: {
             test: (module, { chunkGraph }) =>
               chunkGraph
@@ -156,8 +167,10 @@ const rspackConfig = (
           type: 'javascript/auto',
         },
         {
-          // Compiled workspace packages (@repo/commons dist/) ship modern syntax;
-          // lower it to the browserslist target. Matches by real path, so they are not under node_modules.
+          // Compiled workspace packages (@repo/commons dist/) ship modern
+          // syntax;
+          // lower it to the browserslist target. Matches by real path, so they
+          // are not under node_modules.
           test: /\.[cm]?js$/,
           exclude: /node_modules/,
           loader: 'builtin:swc-loader',

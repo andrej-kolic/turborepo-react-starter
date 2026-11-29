@@ -10,7 +10,8 @@ export const Wrapper = () => {
   // console.log("@ process.env.API_URL:", process.env.API_URL);
 
   // console.log("@ import.meta.env:", import.meta.env);
-  // console.log("@ import.meta.env.APP_REACT_TITLE:", import.meta.env.APP_REACT_TITLE);
+  // console.log("@ import.meta.env.APP_REACT_TITLE:",
+  //   import.meta.env.APP_REACT_TITLE);
 
   return (
     <WebApp title="web-vite" href="#">

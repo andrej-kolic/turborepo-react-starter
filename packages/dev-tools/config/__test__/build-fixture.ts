@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 /**
- * Creates `<temp>/app-test/dist` holding `files` (path relative to dist → content),
- * plus an index.html that loads `entry` with a script tag.
+ * Creates `<temp>/app-test/dist` holding `files` (path relative to dist →
+ * content), plus an index.html that loads `entry` with a script tag.
  *
  * @returns the app folder and its temp parent, for cleanup
  */

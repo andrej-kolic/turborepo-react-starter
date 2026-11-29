@@ -19,7 +19,8 @@ export function resolveCdpEndpoint(port, host) {
 }
 
 /**
- * Fetch JSON from the Chrome DevTools HTTP API (e.g. /json/version, /json/list).
+ * Fetch JSON from the Chrome DevTools HTTP API (e.g. /json/version,
+ * /json/list).
  *
  * @param {string} path
  * @param {number} [port]

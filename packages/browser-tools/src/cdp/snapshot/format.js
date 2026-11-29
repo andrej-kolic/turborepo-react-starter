@@ -36,7 +36,12 @@ export function formatTestIdRegions(testIds) {
 /**
  * Format a page snapshot object as markdown for CLI output.
  *
- * @param {{ title: string, url: string, testIds: TestIdRegion[], ariaYaml: string }} snapshot
+ * @param {{
+ *   title: string,
+ *   url: string,
+ *   testIds: TestIdRegion[],
+ *   ariaYaml: string
+ * }} snapshot
  * @returns {string}
  */
 export function formatPageSnapshot(snapshot) {

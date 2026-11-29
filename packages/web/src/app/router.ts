@@ -1,6 +1,8 @@
 /**
- * The app's single router, built from the generated route tree. `WebApp` renders it;
- * `Register` makes every `Link`, `navigate` and hook type-check against these routes.
+ * The app's single router, built from the generated route tree. `WebApp`
+ * renders it;
+ * `Register` makes every `Link`, `navigate` and hook type-check against these
+ * routes.
  */
 
 import { createRouter, type RouterHistory } from '@tanstack/react-router';
@@ -8,7 +10,8 @@ import { routeTree } from '../routeTree.gen';
 import { RouteError } from '../components/RouteError';
 
 /**
- * Builds a router with the app's routes and settings. Tests pass a memory history;
+ * Builds a router with the app's routes and settings. Tests pass a memory
+ * history;
  * the app uses `router`, on the browser's history.
  */
 export function createAppRouter(history?: RouterHistory) {
