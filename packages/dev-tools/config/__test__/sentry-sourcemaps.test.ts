@@ -12,7 +12,7 @@ import { SentryCli } from '@sentry/cli';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uploadSourceMaps } from '../sentry-sourcemaps';
 
-vi.mock('node:child_process', () => ({ spawnSync: vi.fn() }));
+vi.mock('node:child_process', () => ({ spawnSync: vi.fn<typeof spawnSync>() }));
 const spawnSyncMock = vi.mocked(spawnSync);
 
 const CONFIGURED = {
