@@ -1,21 +1,5 @@
-import React from 'react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { createMemoryHistory, RouterProvider } from '@tanstack/react-router';
-import { AppErrorBoundary } from '../components/AppErrorBoundary';
-import { createAppRouter } from '../router';
-
-function renderAt(path: string) {
-  const router = createAppRouter(
-    createMemoryHistory({ initialEntries: [path] }),
-  );
-  // as in WebApp, so a test can tell the route error screen from the app error screen
-  render(
-    <AppErrorBoundary>
-      <RouterProvider router={router} context={{ title: 'Test app' }} />
-    </AppErrorBoundary>,
-  );
-  return router;
-}
+import { fireEvent, screen, within } from '@testing-library/react';
+import { renderAt } from '../../../app/__test__/render-at';
 
 function todosAndShowcaseHrefs(container: HTMLElement) {
   return within(container)
@@ -24,34 +8,7 @@ function todosAndShowcaseHrefs(container: HTMLElement) {
     .filter((href) => href === '/todos' || href === '/showcase');
 }
 
-describe('router', () => {
-  it('rendersPageInLayoutWithContextTitle_whenOpenedAtItsPath', async () => {
-    renderAt('/about');
-
-    expect(
-      await screen.findByRole('heading', { name: 'About' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('banner')).toHaveTextContent('Test app');
-    expect(
-      screen.getByRole('navigation', { name: 'Main' }),
-    ).toBeInTheDocument();
-  });
-
-  it('showsLinkedPage_whenNavLinkClicked', async () => {
-    const router = renderAt('/about');
-    await screen.findByRole('heading', { name: 'About' });
-
-    fireEvent.click(screen.getByRole('link', { name: 'Showcase' }));
-
-    expect(
-      await screen.findByRole('heading', { name: 'Showcase' }),
-    ).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe('/showcase');
-    expect(
-      screen.queryByRole('heading', { name: 'About' }),
-    ).not.toBeInTheDocument();
-  });
-
+describe('showcase routes', () => {
   it('linksToTodosBeforeShowcase_onHomePageAndInNav', async () => {
     renderAt('/');
     const home = await screen.findByRole('region', { name: 'Home' });
@@ -96,15 +53,6 @@ describe('router', () => {
       await screen.findByRole('region', { name: 'Resources' }),
     ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/showcase/asset-imports');
-  });
-
-  it('showsNotFoundInLayout_whenNoRouteMatches', async () => {
-    renderAt('/no-such-page');
-
-    expect(
-      await screen.findByRole('region', { name: 'Page not found' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('banner')).toBeInTheDocument();
   });
 
   describe('on the errors page', () => {

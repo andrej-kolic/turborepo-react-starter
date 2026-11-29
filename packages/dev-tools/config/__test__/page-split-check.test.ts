@@ -50,7 +50,7 @@ describe('checkPageSplit', () => {
         'assets/about.js': '{"data-testid":"about-page"}',
       }),
     ).toEqual([
-      "app-test: /about's component is in assets/about.js, which loads before the app starts: keep it in a .lazy.tsx route file and import it only from there.",
+      "app-test: /about's component is in assets/about.js, which loads before the app starts: import it only from its .lazy.tsx route file.",
     ]);
   });
 

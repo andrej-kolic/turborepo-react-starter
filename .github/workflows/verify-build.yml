@@ -1,6 +1,6 @@
 # Every production build, checked and opened in a browser: 3 bundlers × 2 build profiles, plus Storybook.
 # Each app job builds the app and checks env guards and bundle size. Then it runs the E2E tests twice:
-# all tests with Playwright's fake API, then one test of the fake API built into the app.
+# all tests with Playwright's fake API, then the tests of the fake API built into the app.
 # Profiles: docs/template/build-profiles.md.
 # No Sentry DSN from the repo: features has its own fake one, and an empty value would override it.
 

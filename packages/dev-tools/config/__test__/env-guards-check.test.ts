@@ -54,7 +54,7 @@ describe('checkEnvGuards', () => {
     );
 
     expect(errors).toEqual([
-      "packages/web/src/env-guards.ts no longer has: if (import.meta.env.APP_REACT_GUARD_ON) console.debug('env-guard:on');",
+      "packages/web/src/app/env-guards.ts no longer has: if (import.meta.env.APP_REACT_GUARD_ON) console.debug('env-guard:on');",
     ]);
   });
 

@@ -3,14 +3,9 @@
  * levels deep, so opening it directly also checks that asset URLs don't depend on the page's path.
  */
 
-import React from 'react';
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { ResourceCards } from '../../components/ResourceCards';
+import { ResourceCards } from '../../features/showcase/ResourceCards';
 
 export const Route = createLazyFileRoute('/showcase/asset-imports')({
-  component: AssetImportsPage,
+  component: ResourceCards,
 });
-
-function AssetImportsPage(): React.JSX.Element {
-  return <ResourceCards />;
-}

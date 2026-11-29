@@ -32,7 +32,7 @@ describe('rootOptions', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
-    vi.doUnmock('../error-reporting/sentry');
+    vi.doUnmock('../../error-reporting/sentry');
   });
 
   it('hasNoHandlers_whenDsnIsUnset', async () => {
@@ -120,7 +120,7 @@ describe('rootOptions', () => {
   it('logsErrorWithoutReporting_whenSentryFileFailsToLoad', async () => {
     vi.stubEnv('PROD', true);
     vi.stubEnv('APP_REACT_SENTRY_DSN', DSN);
-    vi.doMock('../error-reporting/sentry', () => {
+    vi.doMock('../../error-reporting/sentry', () => {
       throw new Error('Failed to fetch dynamically imported module');
     });
     const error = new Error('render failed');

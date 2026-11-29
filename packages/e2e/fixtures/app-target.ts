@@ -3,12 +3,13 @@
  * This file adds three things to each test:
  * 1. `appTarget`: the URL of the app being tested.
  * 2. `blockSentry`: it stops requests to Sentry, so tests never send anything to a real Sentry project.
- * 3. `network`: a fake todo API, so tests don't need a real one.
+ * 3. `network`: a fake API, so tests don't need a real one.
  */
 
 import { defineNetworkFixture, type NetworkFixture } from '@msw/playwright';
 import { expect, test as base } from '@playwright/test';
-import { createHandlers, resetTodos } from '@repo/core/mocks/handlers';
+import { createHandlers } from '@repo/core/mocks/handlers';
+import { resetTodos } from '@repo/core/mocks/handlers'; // demo: the todos feature
 import type { AppTargets } from '@repo/dev-tools/config/app-port';
 import { http, HttpResponse } from 'msw';
 import { API_URL, IN_APP_MOCK } from '../lib/api-url';
@@ -21,9 +22,9 @@ type AppTargetFixtures = {
   /** Runs in every test without being asked for: answers each request to Sentry with HTTP 200 in the browser. */
   blockSentry: void;
   /**
-   * The fake todo API. It is on in every test, and every test starts with the 3 sample todos.
-   * If the app sends a request that the fake API doesn't support, the test fails.
-   * To start with other todos, call `resetTodos(list)`. To change one endpoint's reply, call `network.use(...)`.
+   * The fake API. It is on in every test. If the app sends a request that it doesn't support, the test fails.
+   * To change one endpoint's reply, call `network.use(...)`.
+   * Every test starts with the 3 sample todos; to start with others, call `resetTodos(list)`. demo: the todos feature
    */
   network: NetworkFixture;
 };
@@ -48,8 +49,8 @@ export const test = base.extend<AppTargetFixtures>({
   ],
   network: [
     async ({ context }, use) => {
-      // Tests share these todos, so reset them. Otherwise one test's changes would show up in the next test.
-      await resetTodos();
+      // Tests share these todos, so reset them. Otherwise one test's changes would show up in the next test. // demo: the todos feature
+      await resetTodos(); // demo: the todos feature
 
       const unknownRequests: string[] = [];
       const network = defineNetworkFixture({

@@ -2,7 +2,7 @@
 
 A build with `APP_REACT_SENTRY_DSN` set sends React's errors to [Sentry](https://sentry.io): render errors the error boundary catches, the ones it doesn't, and the ones React recovers from. Each event is tagged with its `BUILD_ENVIRONMENT` (`development`, `staging` or `production`), so one Sentry project serves every environment.
 
-Sentry's code loads after the app, in its own file. The switch is in [`packages/web/src/optional-features.ts`](../../packages/web/src/optional-features.ts); the handlers it adds are in [`packages/web/src/error-reporting`](../../packages/web/src/error-reporting/index.ts). Why it works this way: [0009](decisions/0009-optional-features-gate.md).
+Sentry's code loads after the app, in its own file. The switch is in [`packages/web/src/app/optional-features.ts`](../../packages/web/src/app/optional-features.ts); the handlers it adds are in [`packages/web/src/error-reporting`](../../packages/web/src/error-reporting/index.ts). Why it works this way: [0009](decisions/0009-optional-features-gate.md).
 
 ## Which builds include Sentry's code
 

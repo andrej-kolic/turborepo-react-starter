@@ -1,5 +1,10 @@
 {
   "extends": "@repo/typescript-config/react-jit.json",
   "include": ["src/**/*", "test/**/*"],
-  "exclude": ["node_modules", "src/**/*/assets"]
+  "exclude": ["node_modules", "src/**/*/assets"],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
 }

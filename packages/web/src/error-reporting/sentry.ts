@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/react';
-import { router } from '../router';
+import { router } from '../app/router';
 import { sentryRelease } from './release';
 
 Sentry.init({

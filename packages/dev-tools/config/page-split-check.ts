@@ -15,29 +15,34 @@ export const PAGES: readonly Page[] = [
     source: 'packages/web/src/routes/index.lazy.tsx',
     testId: 'home-page',
   },
+  // demo: the todos feature
   {
     path: '/todos',
-    source: 'packages/web/src/routes/todos.lazy.tsx',
+    source: 'packages/web/src/features/todos/TodosPage.tsx',
     testId: 'todos-page',
   },
+  // demo: the showcase feature
   {
     path: '/showcase',
-    source: 'packages/web/src/routes/showcase/index.lazy.tsx',
+    source: 'packages/web/src/features/showcase/ShowcasePage.tsx',
     testId: 'showcase-page',
   },
+  // demo: the showcase feature
   {
     path: '/showcase/asset-imports',
-    source: 'packages/web/src/components/ResourceCards/index.tsx',
+    source: 'packages/web/src/features/showcase/ResourceCards/index.tsx',
     testId: 'resource-cards',
   },
+  // demo: the showcase feature
   {
     path: '/showcase/errors',
-    source: 'packages/web/src/components/ErrorDemos/index.tsx',
+    source: 'packages/web/src/features/showcase/ErrorDemos/index.tsx',
     testId: 'error-demos',
   },
+  // demo: the showcase feature
   {
     path: '/showcase/scroller',
-    source: 'packages/web/src/components/Scroller/index.tsx',
+    source: 'packages/web/src/features/showcase/Scroller/index.tsx',
     testId: 'scroller',
   },
   {
@@ -91,7 +96,7 @@ export function checkPageSplit({
     const eagerPageFiles = pageFiles.filter((file) => eagerFiles.has(file));
     if (eagerPageFiles.length > 0) {
       errors.push(
-        `${path}'s component is in ${eagerPageFiles.join(', ')}, which loads before the app starts: keep it in a .lazy.tsx route file and import it only from there.`,
+        `${path}'s component is in ${eagerPageFiles.join(', ')}, which loads before the app starts: import it only from its .lazy.tsx route file.`,
       );
     }
   }

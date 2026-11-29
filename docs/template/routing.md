@@ -4,7 +4,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
 ## Add a page
 
-1. Create two files in `src/routes/`. The file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
+1. Create two files in `src/routes/`, and the page component in its feature's folder, `src/features/<feature>/`. Why: [0023](decisions/0023-feature-folders-in-web.md). The route file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
 
    ```tsx
    // contact.tsx: in the main bundle; route options only, no component
@@ -15,14 +15,19 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
    ```tsx
    // contact.lazy.tsx: loads in its own file when the page opens
-   import React from 'react';
    import { createLazyFileRoute } from '@tanstack/react-router';
+   import { ContactPage } from '../features/contact/ContactPage';
 
    export const Route = createLazyFileRoute('/contact')({
      component: ContactPage,
    });
+   ```
 
-   function ContactPage(): React.JSX.Element {
+   ```tsx
+   // features/contact/ContactPage.tsx: imported only by contact.lazy.tsx
+   import React from 'react';
+
+   export function ContactPage(): React.JSX.Element {
      return (
        <section aria-label="Contact" data-testid="contact-page">
          <h1>Contact</h1>
@@ -39,7 +44,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
    Commit `routeTree.gen.ts` with the route. `Verify: Code` fails when the committed file differs from a fresh one.
 
-3. Link to it with `<Link to="/contact">`; the menu is [`components/MainNav`](../../packages/web/src/components/MainNav/index.tsx). A demo page under `showcase/` goes in the showcase list instead, [`routes/showcase/index.lazy.tsx`](../../packages/web/src/routes/showcase/index.lazy.tsx). A link to a path that doesn't exist fails `pnpm check:type`.
+3. Link to it with `<Link to="/contact">`; the menu is [`components/MainNav`](../../packages/web/src/components/MainNav/index.tsx). A demo page under `showcase/` goes in the showcase list instead, [`features/showcase/ShowcasePage.tsx`](../../packages/web/src/features/showcase/ShowcasePage.tsx). A link to a path that doesn't exist fails `pnpm check:type`.
 
 4. Add the page's `data-testid` to `PAGES` in [`packages/dev-tools/config/page-split-check.ts`](../../packages/dev-tools/config/page-split-check.ts) and to the [test ID registry](component-validation-contract.md#registry). `pnpm check:page-split` then fails if the page's component ever lands in the main bundle.
 
@@ -47,12 +52,12 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
 Automatic code splitting needs TanStack's bundler plugin, which this repo doesn't use, so each page is split by hand:
 
-| File               | Holds                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| `contact.tsx`      | Anything needed before the page renders: `loader`, `beforeLoad`, `validateSearch`           |
-| `contact.lazy.tsx` | Everything rendered: `component`, `errorComponent`, `pendingComponent`, `notFoundComponent` |
+| File               | Holds                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `contact.tsx`      | Anything needed before the page renders: `loader`, `beforeLoad`, `validateSearch`                                      |
+| `contact.lazy.tsx` | Everything rendered: `component`, `errorComponent`, `pendingComponent`, `notFoundComponent`, imported from the feature |
 
-Never import from a `.lazy.tsx` file: that pulls the page into the main bundle. In the lazy file, read the route's typed data with `getRouteApi`, not by importing `Route` from `contact.tsx`:
+Never import from a `.lazy.tsx` file, or import a page component anywhere but its `.lazy.tsx` file: that pulls the page into the main bundle. In the page component, read the route's typed data with `getRouteApi`, not by importing `Route` from `contact.tsx`:
 
 ```tsx
 import { getRouteApi } from '@tanstack/react-router';

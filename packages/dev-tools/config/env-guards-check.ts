@@ -1,6 +1,6 @@
 /**
  * The check behind `dev-tools-check-env-guards`: a bundler app's build output against the env guard
- * lines in packages/web/src/env-guards.ts, the Sentry and mocked API guards in packages/web/src/optional-features.ts,
+ * lines in packages/web/src/app/env-guards.ts, the Sentry and mocked API guards in packages/web/src/app/optional-features.ts,
  * and the rule that no script links a source map (docs/template/error-reporting.md).
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ const MSW_TEXT = 'MOCKING_ENABLED';
 // The comment that tells the browser where a script's source map is.
 const SOURCE_MAP_COMMENT = /^\/\/[#@] sourceMappingURL=/m;
 
-const GUARD_SOURCE = 'packages/web/src/env-guards.ts';
+const GUARD_SOURCE = 'packages/web/src/app/env-guards.ts';
 
 // The lines env-guards.ts must have, so a build that drops or keeps them proves the guards work.
 const GUARD_LINES = [

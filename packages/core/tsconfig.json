@@ -8,5 +8,5 @@
   },
   "include": ["src/**/*"],
   // Node only: their imports (vitest, msw/node) bring in Node's types, so tsconfig.test.json checks them.
-  "exclude": ["src/__test__", "src/mocks/msw-node.ts"]
+  "exclude": ["src/**/__test__", "src/mocks/msw-node.ts"]
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import LogoIcon from './assets/idea.svg'; // TODO: report for bad path
 import './styles.css';
-import { getEnvironmentVariables } from '../../utils/environment';
+import { getEnvironmentVariables } from '../../config/environment';
 
 export function Header({ title }: { title: string }): React.ReactNode {
   const handleClick: React.MouseEventHandler<HTMLHeadingElement> = (event) => {

@@ -9,22 +9,22 @@ import {
 } from 'zustand/middleware';
 
 const settingsSchema = z.object({
-  /** Shown in the todo page's heading; empty shows "My todos". */
+  /** The user's name; empty when not set. */
   username: z.string(),
-  hideCompleted: z.boolean(),
+  hideCompleted: z.boolean(), // demo: the todos feature
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
 
 export type SettingsState = Settings & {
   setUsername: (username: string) => void;
-  setHideCompleted: (hideCompleted: boolean) => void;
+  setHideCompleted: (hideCompleted: boolean) => void; // demo: the todos feature
 };
 
 /**
  * A settings store saved to `storage` under the key `settings`: `localStorage` on the web,
  * AsyncStorage on React Native, a file for a CLI. With async storage, saved settings load after the store is made.
- * Saved settings with a wrong type, such as `hideCompleted: "yes"`, are ignored and the defaults kept; a missing one keeps its default.
+ * Saved settings with a wrong type, such as `username: 42`, are ignored and the defaults kept; a missing one keeps its default.
  * React reads it with Zustand's `useStore`, other code with `getState()`.
  */
 export function createSettingsStore(storage: StateStorage) {
@@ -32,16 +32,16 @@ export function createSettingsStore(storage: StateStorage) {
     persist(
       (set) => ({
         username: '',
-        hideCompleted: false,
+        hideCompleted: false, // demo: the todos feature
         setUsername: (username) => set({ username }),
-        setHideCompleted: (hideCompleted) => set({ hideCompleted }),
+        setHideCompleted: (hideCompleted) => set({ hideCompleted }), // demo: the todos feature
       }),
       {
         name: 'settings',
         storage: createJSONStorage(() => storage),
-        partialize: ({ username, hideCompleted }): Settings => ({
-          username,
-          hideCompleted,
+        partialize: (state): Settings => ({
+          username: state.username,
+          hideCompleted: state.hideCompleted, // demo: the todos feature
         }),
         merge: (saved, current) => {
           const result = settingsSchema.partial().safeParse(saved);

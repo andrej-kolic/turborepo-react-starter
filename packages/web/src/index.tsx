@@ -3,12 +3,13 @@ import { add } from '@repo/ui/utils';
 import type { CustomType } from '@repo/commons';
 import { RouterProvider } from '@tanstack/react-router';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
-import { AppErrorThrower } from './components/AppErrorThrower';
-import { router } from './router';
+// oxlint-disable-next-line no-restricted-imports -- demo: the showcase feature
+import { AppErrorThrower } from './features/showcase/AppErrorThrower'; // demo: the showcase feature
+import { router } from './app/router';
 
 import '@repo/ui/theme.css';
 import './styles.css';
-import './env-guards';
+import './app/env-guards';
 
 // demo: keeps a type import from @repo/commons
 const ct: CustomType = { _type: 'test' };
@@ -31,6 +32,7 @@ export function WebApp(props: WebAppProps): React.JSX.Element {
   return (
     <AppErrorBoundary>
       <RouterProvider router={router} context={{ title: props.title }} />
+      {/* demo: the showcase feature */}
       <AppErrorThrower />
     </AppErrorBoundary>
   );

@@ -9,9 +9,11 @@ export function MainNav(): React.ReactNode {
       <Link to="/" className="MainNav__link" activeOptions={{ exact: true }}>
         Home
       </Link>
+      {/* demo: the todos feature */}
       <Link to="/todos" className="MainNav__link">
         Todos
       </Link>
+      {/* demo: the showcase feature */}
       <Link to="/showcase" className="MainNav__link">
         Showcase
       </Link>

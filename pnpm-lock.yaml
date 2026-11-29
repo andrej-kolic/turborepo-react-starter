@@ -806,6 +806,9 @@ importers:
       '@turbo/gen':
         specifier: 'catalog:'
         version: 2.11.13(@types/node@26.6.6)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0

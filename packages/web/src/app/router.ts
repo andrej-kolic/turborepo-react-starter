@@ -4,8 +4,8 @@
  */
 
 import { createRouter, type RouterHistory } from '@tanstack/react-router';
-import { routeTree } from './routeTree.gen';
-import { RouteError } from './components/RouteError';
+import { routeTree } from '../routeTree.gen';
+import { RouteError } from '../components/RouteError';
 
 /**
  * Builds a router with the app's routes and settings. Tests pass a memory history;

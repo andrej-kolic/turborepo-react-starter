@@ -2,15 +2,17 @@
 
 import React from 'react';
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useSettings } from '../settings';
+import { useSettings } from '../stores/settings';
 
 export const Route = createLazyFileRoute('/settings')({
   component: SettingsPage,
 });
 
 function SettingsPage(): React.JSX.Element {
-  const { username, hideCompleted, setUsername, setHideCompleted } =
-    useSettings((state) => state);
+  const username = useSettings((state) => state.username);
+  const setUsername = useSettings((state) => state.setUsername);
+  const hideCompleted = useSettings((state) => state.hideCompleted); // demo: the todos feature
+  const setHideCompleted = useSettings((state) => state.setHideCompleted); // demo: the todos feature
 
   return (
     <section
@@ -26,6 +28,7 @@ function SettingsPage(): React.JSX.Element {
           onChange={(event) => setUsername(event.target.value)}
         />
       </label>
+      {/* demo: the todos feature */}
       <label>
         <input
           type="checkbox"

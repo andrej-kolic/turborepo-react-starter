@@ -13,10 +13,10 @@ BUILD_PROFILE=features pnpm e2e             # the features profile
 
 `pnpm e2e` builds the app named by `BUNDLER` in `.env` with a placeholder API address, starts its preview, runs the tests and stops the preview. `BUILD_PROFILE` sets the [build profile](build-profiles.md) for both the build and the tests; without it, the profile is `bare`. It fails if a preview of that app is already running: that one may be another profile's build. Extra flags go to Playwright.
 
-The tests answer the app's requests to the todo API themselves, with the mock from `@repo/core`: [0021](decisions/0021-e2e-mocks-the-api.md). The app's own mock, which the dev server and demo site use, has one test, on a build of its own:
+The tests answer the app's API requests themselves, with the mock from `@repo/core`: [0021](decisions/0021-e2e-mocks-the-api.md). The app's own mock, which the dev server and demo site use, has its own tests, on a build of its own:
 
 ```bash
-APP_REACT_API_URL=mock pnpm e2e             # runs only the @in-app-mock test
+APP_REACT_API_URL=mock pnpm e2e             # runs only the @in-app-mock tests
 ```
 
 No test sends anything to Sentry: `features` builds with a fake DSN, and `packages/e2e/fixtures/app-target.ts` answers every request to Sentry inside the test browser, also on a preview built with your DSN.
@@ -44,24 +44,22 @@ With `TARGET_URL`, E2E builds and starts nothing, and tests whatever runs there:
 1. Assert page regions with `getByTestId`, using values from the [registry](component-validation-contract.md#registry). Use `getByRole` and `getByText` for user flows (clicks, forms, navigation).
 2. Put page selectors and actions in a page class under `packages/e2e/pages/` (like `app.page.ts`).
 3. Write the spec in `packages/e2e/tests/`, using the `test` fixture from `packages/e2e/fixtures/app-target.ts`; `pnpm lint` fails on a test that imports `test` from Playwright instead, since that test could send to Sentry or the API. A test that needs an optional feature, such as Sentry, gets `{ tag: '@features' }`, as `tests/web-vitals.spec.ts` does; it then runs only on the `features` build.
-4. Every test starts from the 3 sample todos, and fails if the app asks the API for something the mock doesn't know. To set other data, before the page opens:
+4. Every test fails if the app asks the API for something the mock doesn't know. To change an address's replies, before the page opens:
 
    ```ts
-   import { resetTodos } from '@repo/core/mocks/handlers';
-
-   await resetTodos([]); // no todos; or a list of them, in the API's format
-
    // Replaces this address's replies for the whole test; add `{ once: true }` as the third
    // argument to replace only the first (`network` is a fixture).
    network.use(
      http.get(
-       `${API_URL}/todos`,
+       `${API_URL}/some-path`,
        () => new HttpResponse(null, { status: 500 }),
      ),
    );
    ```
 
-   [`tests/todos.spec.ts`](../../packages/e2e/tests/todos.spec.ts) does both.
+   <!-- demo: the todos feature -->
+
+   Every test starts from the 3 sample todos. `await resetTodos([])`, from `@repo/core/mocks/handlers`, starts with none, or with a list in the API's format. [`tests/todos.spec.ts`](../../packages/e2e/tests/todos.spec.ts) does both.
 
 ## Test on a real API
 
@@ -77,6 +75,6 @@ The API functions in `@repo/core` check every todo they receive, so a renamed fi
 
 ## What CI runs
 
-[`.github/workflows/verify-build.yml`](../../.github/workflows/verify-build.yml) runs the full suite and the `@in-app-mock` test on every bundler, once per build profile, in jobs named `Build + E2E (<bundler>, <profile>)`. [`.github/workflows/verify-dev.yml`](../../.github/workflows/verify-dev.yml) runs the `@smoke` test on every bundler's dev server, in jobs named `E2E smoke test (<bundler>)`. Both use the Playwright container that matches the catalog version, and upload the report and traces on failure.
+[`.github/workflows/verify-build.yml`](../../.github/workflows/verify-build.yml) runs the full suite and the `@in-app-mock` tests on every bundler, once per build profile, in jobs named `Build + E2E (<bundler>, <profile>)`. [`.github/workflows/verify-dev.yml`](../../.github/workflows/verify-dev.yml) runs the `@smoke` test on every bundler's dev server, in jobs named `E2E smoke test (<bundler>)`. Both use the Playwright container that matches the catalog version, and upload the report and traces on failure.
 
 The GitHub repo variable `DEFAULT_BUNDLER` (`web-vite`, `web-rspack` or `web-esbuild`) doesn't affect E2E: it picks the app that the deploy and trace workflows use by default.

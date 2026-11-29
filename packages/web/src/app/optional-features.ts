@@ -1,6 +1,6 @@
 import type { RootOptions } from 'react-dom/client';
-import { apiBaseUrl } from './api';
-import { errorReportingHandlers } from './error-reporting';
+import { apiBaseUrl } from '../config/api';
+import { errorReportingHandlers } from '../error-reporting';
 
 /**
  * `createRoot` options that report React's caught, uncaught and recoverable errors to Sentry.
@@ -11,7 +11,7 @@ export const rootOptions: RootOptions = {};
 if (import.meta.env.PROD && import.meta.env.APP_REACT_SENTRY_DSN) {
   Object.assign(
     rootOptions,
-    errorReportingHandlers(import('./error-reporting/sentry')),
+    errorReportingHandlers(import('../error-reporting/sentry')),
   );
 }
 
@@ -24,7 +24,7 @@ if (import.meta.env.APP_REACT_API_URL === 'mock') {
     // 'bypass' sends those with no handler to the network without MSW's default console warning.
     await createWorker(apiBaseUrl).start({ onUnhandledFrame: 'bypass' });
   } catch (error) {
-    // An error here would stop the apps from rendering; caught, only the todo page fails.
+    // An error here would stop the apps from rendering; caught, only the pages that call the API fail.
     console.error('The mocked API did not start:', error);
   }
 }

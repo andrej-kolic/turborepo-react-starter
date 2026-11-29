@@ -1,6 +1,18 @@
 import { defineConfig } from 'oxlint';
 import base from './base.ts';
 
+/**
+ * The `paths` of the React config's `no-restricted-imports` rule. A package override that sets the rule's
+ * own options replaces these, so it repeats them.
+ */
+export const reactRestrictedImportPaths = [
+  {
+    name: 'react',
+    importNames: ['forwardRef', 'useContext'],
+    message: 'React 19: pass ref as a prop; read context with use().',
+  },
+];
+
 /** Shared oxlint config for React packages: the base config plus React and accessibility rules. */
 export default defineConfig({
   ...base,
@@ -10,17 +22,6 @@ export default defineConfig({
     'react/react-in-jsx-scope': 'off',
     'react/rules-of-hooks': 'error',
     'react/only-export-components': ['warn', { allowConstantExport: true }],
-    'no-restricted-imports': [
-      'error',
-      {
-        paths: [
-          {
-            name: 'react',
-            importNames: ['forwardRef', 'useContext'],
-            message: 'React 19: pass ref as a prop; read context with use().',
-          },
-        ],
-      },
-    ],
+    'no-restricted-imports': ['error', { paths: reactRestrictedImportPaths }],
   },
 });
