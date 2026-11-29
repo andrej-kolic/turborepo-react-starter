@@ -1,6 +1,6 @@
 import React from 'react';
 import { getErrorMessage } from 'react-error-boundary';
-import { getEnvironmentVariables } from '../../utils/environment';
+import { getEnvironmentVariables } from '../../config/environment';
 import './styles.css';
 
 // production users get plain text instead of developer messages; not a security measure,

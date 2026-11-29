@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useSettings } from '../settings';
+import { useSettings } from '../stores/settings';
 
 export const Route = createLazyFileRoute('/settings')({
   component: SettingsPage,

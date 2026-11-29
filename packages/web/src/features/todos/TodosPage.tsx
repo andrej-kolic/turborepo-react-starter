@@ -12,8 +12,8 @@ import {
   updateTodo,
   type Todo,
 } from '@repo/core';
-import { apiBaseUrl } from '../../api';
-import { useSettings } from '../../settings';
+import { apiBaseUrl } from '../../config/api';
+import { useSettings } from '../../stores/settings';
 
 const route = getRouteApi('/todos');
 

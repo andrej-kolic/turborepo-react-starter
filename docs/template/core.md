@@ -35,10 +35,10 @@
 
 ## Add a store
 
-Make it with `createStore` from `zustand/vanilla`, taking its storage as an argument, typed as Zustand's `StateStorage`. Check saved values with a Zod schema in `persist`'s `merge`, so a wrong type keeps the default. Example: [`settings/store.ts`](../../packages/core/src/settings/store.ts). The app creates it once with its storage, as [`packages/web/src/settings.ts`](../../packages/web/src/settings.ts) does with `localStorage`.
+Make it with `createStore` from `zustand/vanilla`, taking its storage as an argument, typed as Zustand's `StateStorage`. Check saved values with a Zod schema in `persist`'s `merge`, so a wrong type keeps the default. Example: [`settings/store.ts`](../../packages/core/src/settings/store.ts). The app creates it once with its storage, as [`packages/web/src/stores/settings.ts`](../../packages/web/src/stores/settings.ts) does with `localStorage`.
 
 ## Use it in the web app
 
-1. Pass `apiBaseUrl` from [`packages/web/src/api.ts`](../../packages/web/src/api.ts) to every API function.
+1. Pass `apiBaseUrl` from [`packages/web/src/config/api.ts`](../../packages/web/src/config/api.ts) to every API function.
 2. In the page's route loader (`routes/<page>.tsx`), as [`routes/todos.tsx`](../../packages/web/src/routes/todos.tsx) does, load `core` with `import('@repo/core')` inside the loader, never an import at the top of the file. The route file is in the main bundle, which every visitor downloads before any page shows; `import()` puts `core` and Zod in a separate file, downloaded only when the page opens.
 3. In the page component, in `packages/web/src/features/<feature>/`, import from `@repo/core` normally. Adding the page itself: [routing.md](routing.md).

@@ -4,7 +4,7 @@ Every value ends up in the JavaScript the browser downloads, so never put a secr
 
 1. Set `APP_REACT_<NAME>` in [`packages/web/.env`](../../packages/web/.env). For one environment only, use `.env.development`, `.env.staging` or `.env.production` instead; for the dev server only, `.env.dev-server`. In CI, set it in the pipeline.
 2. Add it to [`packages/client-types/env-schema.ts`](../../packages/client-types/env-schema.ts), for example `APP_REACT_HELP_URL: z.url()`.
-3. Add it to [`packages/web/src/utils/environment.ts`](../../packages/web/src/utils/environment.ts) as `APP_REACT_HELP_URL: import.meta.env.APP_REACT_HELP_URL`. Write the whole name each time: the bundlers replace `import.meta.env.APP_REACT_HELP_URL` with its value, but `import.meta.env` on its own is `undefined` on esbuild and Rspack.
+3. Add it to [`packages/web/src/config/environment.ts`](../../packages/web/src/config/environment.ts) as `APP_REACT_HELP_URL: import.meta.env.APP_REACT_HELP_URL`. Write the whole name each time: the bundlers replace `import.meta.env.APP_REACT_HELP_URL` with its value, but `import.meta.env` on its own is `undefined` on esbuild and Rspack.
 4. Restart the dev server.
 
 If you miss a step, the build fails (`✖ Unrecognized key: "APP_REACT_HELP_URL"`) or the type check does.
@@ -46,11 +46,11 @@ Why it works this way: [0020](decisions/0020-env-file-layers.md).
 To ship code only in builds that set a value, the way error reporting needs `APP_REACT_SENTRY_DSN` ([error-reporting.md](error-reporting.md)):
 
 1. Make the value optional in the schema: `APP_REACT_SENTRY_DSN: z.url().optional()`. The real one also accepts an empty value, which CI passes when the repository variable doesn't exist.
-2. Load the code with a dynamic `import()` inside an `if` on the value, as [`packages/web/src/optional-features.ts`](../../packages/web/src/optional-features.ts) does:
+2. Load the code with a dynamic `import()` inside an `if` on the value, as [`packages/web/src/app/optional-features.ts`](../../packages/web/src/app/optional-features.ts) does:
 
    ```ts
    if (import.meta.env.APP_REACT_SENTRY_DSN) {
-     const sentry = import('./error-reporting/sentry');
+     const sentry = import('../error-reporting/sentry');
      …
    }
    ```
@@ -77,7 +77,7 @@ To ship code only in builds that set a value, the way error reporting needs `APP
 
 ## The mocked API
 
-`APP_REACT_API_URL` is the API's URL, or `"mock"`, which starts the mocked API (MSW) in the browser before the app renders: in the dev server and in every build, deploys included. [`packages/web/.env`](../../packages/web/.env) sets it to `"mock"`. A missing or empty value fails the build. Its `if` in [`optional-features.ts`](../../packages/web/src/optional-features.ts) follows the rules above:
+`APP_REACT_API_URL` is the API's URL, or `"mock"`, which starts the mocked API (MSW) in the browser before the app renders: in the dev server and in every build, deploys included. [`packages/web/.env`](../../packages/web/.env) sets it to `"mock"`. A missing or empty value fails the build. Its `if` in [`optional-features.ts`](../../packages/web/src/app/optional-features.ts) follows the rules above:
 
 ```ts
 if (import.meta.env.APP_REACT_API_URL === 'mock') {
@@ -114,7 +114,7 @@ if (import.meta.env.PROD && import.meta.env.APP_REACT_SENTRY_DSN) { … }
 
 Every workflow that builds through the build action, [`.github/actions/build-project`](../../.github/actions/build-project/action.yaml), runs the Turbo task `check:env-guards` on each app it builds; locally `pnpm check:env-guards` builds every bundler app first, on the `bare` [build profile](build-profiles.md), or on `features` with `BUILD_PROFILE=features`. It checks:
 
-1. **The `if` itself**, with three test lines in [`packages/web/src/env-guards.ts`](../../packages/web/src/env-guards.ts): the build must keep the ones behind `PROD` and `APP_REACT_GUARD_ON`, which are set, and leave out the one behind `APP_REACT_GUARD_OFF`, which never is.
+1. **The `if` itself**, with three test lines in [`packages/web/src/app/env-guards.ts`](../../packages/web/src/app/env-guards.ts): the build must keep the ones behind `PROD` and `APP_REACT_GUARD_ON`, which are set, and leave out the one behind `APP_REACT_GUARD_OFF`, which never is.
 2. **The whole module, for Sentry:** a build ships Sentry's code only with a DSN, and only in a file the app loads through `import()`. A `features` build must ship it.
 3. **The whole module, for the mocked API:** MSW's code ships only in a file the app loads through `import()`.
 

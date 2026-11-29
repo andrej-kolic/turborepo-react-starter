@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router';
-import { AppErrorBoundary } from '../components/AppErrorBoundary';
+import { AppErrorBoundary } from '../../components/AppErrorBoundary';
 import { createAppRouter } from '../router';
 
 /** Renders the whole app's router at `path`, inside `AppErrorBoundary` as in `WebApp`; returns the router. */

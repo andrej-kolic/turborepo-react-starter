@@ -5,7 +5,7 @@ type SentryModule = typeof import('./sentry');
 
 /**
  * `createRoot` error handlers that log each error and report it once `sentry` loads.
- * Call it only behind the gate in `optional-features.ts`, which passes `import('./error-reporting/sentry')`.
+ * Call it only behind the gate in `app/optional-features.ts`, which passes `import('../error-reporting/sentry')`.
  */
 export function errorReportingHandlers(
   sentryModule: Promise<SentryModule>,

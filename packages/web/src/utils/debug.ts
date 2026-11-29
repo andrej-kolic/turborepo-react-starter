@@ -1,4 +1,4 @@
-import { getEnvironmentVariables } from './environment';
+import { getEnvironmentVariables } from '../config/environment';
 
 export function debugLog() {
   // console.log("* process.env:", process.env);

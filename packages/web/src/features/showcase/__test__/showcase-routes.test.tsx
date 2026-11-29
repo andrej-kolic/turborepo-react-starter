@@ -1,5 +1,5 @@
 import { fireEvent, screen, within } from '@testing-library/react';
-import { renderAt } from '../../../__test__/render-at';
+import { renderAt } from '../../../app/__test__/render-at';
 
 function todosAndShowcaseHrefs(container: HTMLElement) {
   return within(container)

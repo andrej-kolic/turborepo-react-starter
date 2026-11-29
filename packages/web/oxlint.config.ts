@@ -53,6 +53,9 @@ const config: OxlintConfig = defineConfig({
       files: [
         'src/*.ts',
         'src/*.tsx',
+        'src/app/**',
+        'src/config/**',
+        'src/stores/**',
         'src/components/**',
         'src/hooks/**',
         'src/utils/**',

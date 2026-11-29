@@ -1,6 +1,6 @@
 import type { RootOptions } from 'react-dom/client';
-import { apiBaseUrl } from './api';
-import { errorReportingHandlers } from './error-reporting';
+import { apiBaseUrl } from '../config/api';
+import { errorReportingHandlers } from '../error-reporting';
 
 /**
  * `createRoot` options that report React's caught, uncaught and recoverable errors to Sentry.
@@ -11,7 +11,7 @@ export const rootOptions: RootOptions = {};
 if (import.meta.env.PROD && import.meta.env.APP_REACT_SENTRY_DSN) {
   Object.assign(
     rootOptions,
-    errorReportingHandlers(import('./error-reporting/sentry')),
+    errorReportingHandlers(import('../error-reporting/sentry')),
   );
 }
 

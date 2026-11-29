@@ -5,11 +5,11 @@ import { RouterProvider } from '@tanstack/react-router';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 // oxlint-disable-next-line no-restricted-imports -- demo: the showcase feature
 import { AppErrorThrower } from './features/showcase/AppErrorThrower'; // demo: the showcase feature
-import { router } from './router';
+import { router } from './app/router';
 
 import '@repo/ui/theme.css';
 import './styles.css';
-import './env-guards';
+import './app/env-guards';
 
 // demo: keeps a type import from @repo/commons
 const ct: CustomType = { _type: 'test' };
