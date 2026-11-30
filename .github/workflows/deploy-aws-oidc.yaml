@@ -34,10 +34,10 @@ jobs:
           echo ""
 
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Configure AWS credentials (Admin access required for OIDC setup)
-        uses: aws-actions/configure-aws-credentials@v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           # Note: For initial OIDC setup, you need to use AWS access keys with admin permissions
           # After setup is complete, you can use the OIDC role for subsequent deployments
