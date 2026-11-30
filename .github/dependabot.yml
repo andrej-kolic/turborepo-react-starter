@@ -6,6 +6,7 @@ updates:
       - /
       - /.github/actions/build-project
       - /.github/actions/setup
+      - /infra/aws/.github/actions/deploy
     schedule:
       interval: weekly
     groups:
