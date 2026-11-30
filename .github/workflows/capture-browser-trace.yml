@@ -55,6 +55,9 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
+        # A comment run uses main's cache, which the PR's code must not write to.
+        with:
+          cache: ${{ github.event_name != 'issue_comment' }}
 
       - name: Resolve trace URL
         id: trace-url

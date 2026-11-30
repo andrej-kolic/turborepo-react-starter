@@ -184,7 +184,8 @@ collaborator comments `/capture-trace` or when manually dispatched. It records a
 `record-trace` (5s): starts the local dev app when no URL is given, bootstraps Chrome via
 `pnpm browser:setup`, uploads `metadata.json`, `har.json`, `trace.zip`, `console.json`, and
 `performance.json` to the Actions run, and posts a PR comment with a link. Pass a URL in the
-dispatch input or in the comment body to trace a remote/preview deploy instead.
+dispatch input or in the comment body to trace a remote/preview deploy instead. A comment run
+installs dependencies without the cache, so the PR's code cannot change the cache other runs use.
 
 ## Security
 
