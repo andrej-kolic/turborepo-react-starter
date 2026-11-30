@@ -11,7 +11,7 @@ Everything below works out of the box.
 - **Built for coding agents**\
   Eyes on the running app in any environment: local, cloud, SSH or headless, with or without MCP; rules, skills and tools shared across agents. [Guide](.claude/skills/x-browser-validation/SKILL.md)
 - **Ready-made stack**\
-  React 19, TanStack Router, Zustand, Zod, MSW for a mocked API, Sentry. [What's inside](#whats-inside)
+  React 19, TanStack Router, TanStack Query, Zustand, Zod, MSW for a mocked API, Sentry. [What's inside](#whats-inside)
 - **Shared business logic**\
   API calls, models and stores in `@repo/core`, reusable by mobile, CLI or MCP clients. [Guide](docs/template/core.md)
 - **Web UI library**\

@@ -67,6 +67,8 @@ const route = getRouteApi('/contact');
 const search = route.useSearch();
 ```
 
+Server data is the exception: the loader fills TanStack Query's cache, and the page reads it with `useSuspenseQuery`, not `route.useLoaderData()`: [core.md](core.md#use-it-in-the-web-app).
+
 ## Errors and unknown paths
 
 A page that throws shows [`RouteError`](../../packages/web/src/components/RouteError/index.tsx) in its place, with the header and menu still there; a route's own `errorComponent` replaces it. A path no route matches shows [`NotFound`](../../packages/web/src/components/NotFound/index.tsx). Only errors outside the router reach `AppErrorBoundary`.

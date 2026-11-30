@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
+import type { QueryClient } from '@tanstack/react-query';
 import { Header } from '../components/Header';
 import { MainNav } from '../components/MainNav';
 import { NotFound } from '../components/NotFound';
@@ -12,6 +13,8 @@ import { debugLog } from '../utils/debug';
 
 type RouterContext = {
   title: string;
+  // Loaders fill its cache before a page renders.
+  queryClient: QueryClient;
 };
 
 export const Route = createRootRouteWithContext<RouterContext>()({
