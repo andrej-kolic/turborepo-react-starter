@@ -1,13 +1,11 @@
 /**
  * The check behind `dev-tools-check-env-guards`: a bundler app's build output
- * against the env guard lines in packages/web/src/app/env-guards.ts, the Sentry
- * and mocked API guards in packages/web/src/app/optional-features.ts, and the
- * rule that no script links a source map (docs/template/error-reporting.md).
+ * against the env guard lines in the app's guard file, the Sentry and mocked
+ * API guards, and the rule that no script links a source map
+ * (docs/template/error-reporting.md).
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
 import { readBuildScripts, readEagerFiles } from './build-output';
-import { workspaceRoot } from './paths';
 
 const PROD_TEXT = 'env-guard:prod';
 const ON_TEXT = 'env-guard:on';
@@ -24,10 +22,8 @@ const MSW_TEXT = 'MOCKING_ENABLED';
 // The comment that tells the browser where a script's source map is.
 const SOURCE_MAP_COMMENT = /^\/\/[#@] sourceMappingURL=/m;
 
-const GUARD_SOURCE = 'packages/web/src/app/env-guards.ts';
-
-// The lines env-guards.ts must have, so a build that drops or keeps them proves
-// the guards work.
+// The lines the guard file must have, so a build that drops or keeps them
+// proves the guards work.
 const GUARD_LINES = [
   `if (import.meta.env.PROD) console.debug('${PROD_TEXT}');`,
   `if (import.meta.env.APP_REACT_GUARD_ON) console.debug('${ON_TEXT}');`,
@@ -35,7 +31,7 @@ const GUARD_LINES = [
 ];
 
 /**
- * Checks the build in `<appDir>/dist`: code behind PROD (true in every build)
+ * Checks the build in `distDir`: code behind PROD (true in every build)
  * and APP_REACT_GUARD_ON (set) must ship, code behind APP_REACT_GUARD_OFF
  * (unset) must be gone. Sentry's code ships only with APP_REACT_SENTRY_DSN set,
  * must ship on a features build (docs/template/build-profiles.md), and never
@@ -43,20 +39,24 @@ const GUARD_LINES = [
  * through import().
  * No script may link a source map.
  *
- * Also fails when env-guards.ts no longer has all of `GUARD_LINES`, or when
- * there is no dist folder, since the build check would then prove nothing.
+ * Also fails when the guard file no longer has all of `GUARD_LINES`, or when
+ * there is no build folder, since the build check would then prove nothing.
  *
  * @returns one message per failure; empty when the build passes
  */
 export function checkEnvGuards({
-  appDir,
+  app,
+  distDir,
   isFeaturesBuild,
-  guardSourcePath = join(workspaceRoot, GUARD_SOURCE),
+  guardSourcePath,
 }: {
-  appDir: string;
+  /** The app's name, which starts each message. */
+  app: string;
+  /** The app's build output folder. */
+  distDir: string;
   isFeaturesBuild: boolean;
-  /** env-guards.ts; defaults to web's. */
-  guardSourcePath?: string;
+  /** The file in the app's source that holds `GUARD_LINES`. */
+  guardSourcePath: string;
 }) {
   // Whole lines only: a commented-out guard line must not count.
   const sourceLines = new Set(
@@ -69,14 +69,12 @@ export function checkEnvGuards({
   );
   if (missingLines.length > 0) {
     return missingLines.map(
-      (guardLine) => `${GUARD_SOURCE} no longer has: ${guardLine}`,
+      (guardLine) => `${guardSourcePath} no longer has: ${guardLine}`,
     );
   }
 
-  const app = basename(appDir);
-  const distDir = join(appDir, 'dist');
   if (!existsSync(distDir)) {
-    return [`${app}: no dist folder: build the app first.`];
+    return [`${app}: no build folder at ${distDir}: build the app first.`];
   }
 
   const errors: string[] = [];
@@ -89,7 +87,7 @@ export function checkEnvGuards({
   }
   if (!scripts.includes(ON_TEXT)) {
     errors.push(
-      `'${ON_TEXT}' is missing: the build dropped code behind APP_REACT_GUARD_ON, which packages/web/.env sets to "true".`,
+      `'${ON_TEXT}' is missing: the build dropped code behind APP_REACT_GUARD_ON, which the app's .env sets to "true". See docs/template/env.md.`,
     );
   }
   if (scripts.includes(OFF_TEXT)) {
@@ -117,7 +115,7 @@ export function checkEnvGuards({
   }
   if (isFeaturesBuild && sentryFiles.length === 0) {
     errors.push(
-      `Sentry's code is missing from a BUILD_PROFILE=features build: packages/web/.env.features sets APP_REACT_SENTRY_DSN, so the build should load Sentry. See docs/template/build-profiles.md.`,
+      `Sentry's code is missing from a BUILD_PROFILE=features build: the app's .env.features sets APP_REACT_SENTRY_DSN, so the build should load Sentry. See docs/template/build-profiles.md.`,
     );
   }
   const eagerFiles = readEagerFiles(distDir, files);

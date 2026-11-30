@@ -6,14 +6,19 @@ import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
 } from '@repo/dev-tools/config/environment';
-import { createPaths } from '@repo/dev-tools/config/paths';
+import { packageDir } from '@repo/dev-tools/config/package-dir';
+import * as webTooling from '@repo/web/tooling';
 
 const _require = createRequire(import.meta.url);
 const pkg = _require('../package.json') as {
   devPort: number;
 };
 
-const { webPublic, webEnvDir } = createPaths(import.meta.url);
+// web lists its folders relative to its own package folder.
+const webDir = packageDir('@repo/web/tooling', import.meta.url);
+const webEnvDir = path.join(webDir, webTooling.envDir);
+const webPublic = path.join(webDir, webTooling.publicDir);
+
 const distPath = path.resolve('dist');
 // The mocked API's module, which @repo/web imports when APP_REACT_API_URL is
 // "mock".

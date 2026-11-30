@@ -15,9 +15,14 @@ import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
 } from '@repo/dev-tools/config/environment';
-import { createPaths } from '@repo/dev-tools/config/paths';
+import path from 'node:path';
+import { packageDir } from '@repo/dev-tools/config/package-dir';
+import * as webTooling from '@repo/web/tooling';
 
-const { webPublic, webEnvDir } = createPaths(import.meta.url);
+// web lists its folders relative to its own package folder.
+const webDir = packageDir('@repo/web/tooling', import.meta.url);
+const webEnvDir = path.join(webDir, webTooling.envDir);
+const webPublic = path.join(webDir, webTooling.publicDir);
 
 // NOTE on environments: Vite's mode should be set to the same as
 // BUILD_ENVIRONMENT

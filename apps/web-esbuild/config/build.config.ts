@@ -2,7 +2,8 @@ import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
 } from '@repo/dev-tools/config/environment';
-import { createPaths } from '@repo/dev-tools/config/paths';
+import { packageDir } from '@repo/dev-tools/config/package-dir';
+import * as webTooling from '@repo/web/tooling';
 import * as esbuild from 'esbuild';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
 import util from 'util';
@@ -22,7 +23,11 @@ if (!process.env.BUILD_ENVIRONMENT) {
 }
 
 const BUILD_DIR = 'dist';
-const { webPublic, webEnvDir } = createPaths(import.meta.url);
+// web lists its folders relative to its own package folder.
+const webDir = packageDir('@repo/web/tooling', import.meta.url);
+const webEnvDir = path.join(webDir, webTooling.envDir);
+const webPublic = path.join(webDir, webTooling.publicDir);
+
 const publicDir = path.join(webPublic, '**', '*');
 
 // The build environment, as in Vite (--mode); esbuild has no modes of its own.

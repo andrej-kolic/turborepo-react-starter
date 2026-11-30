@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.tsx",
     "./optional-features": "./src/app/optional-features.ts",
+    "./tooling": "./src/tooling.ts",
     "./*": "./src/*"
   },
   "private": true,
