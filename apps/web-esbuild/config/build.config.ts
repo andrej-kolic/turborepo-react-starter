@@ -47,6 +47,9 @@ fs.rmSync(BUILD_DIR, { recursive: true, force: true });
 const buildResult = await esbuild.build({
   entryPoints: ['src/index.tsx'],
   bundle: true,
+  // Set here: esbuild would read it from each file's nearest tsconfig.json, and
+  // @repo/web's has no compiler options of its own.
+  jsx: 'automatic',
   outdir: BUILD_DIR,
   // Content-hashed names under assets/ let hosts cache them for a year (see
   // infra deploy).

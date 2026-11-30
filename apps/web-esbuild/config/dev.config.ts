@@ -51,6 +51,9 @@ async function dev() {
   const ctx = await esbuild.context({
     entryPoints: ['src/index.tsx'],
     bundle: true,
+    // Set here: esbuild would read it from each file's nearest tsconfig.json,
+    // and @repo/web's has no compiler options of its own.
+    jsx: 'automatic',
     outdir: DEV_DIR,
     publicPath: '/',
     metafile: true,
