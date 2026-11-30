@@ -14,8 +14,8 @@
     "lint": "oxlint --type-aware",
     "check:type": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "check:size": "size-limit",
-    "check:env-guards": "dev-tools-check-env-guards",
-    "check:page-split": "dev-tools-check-page-split",
+    "check:env-guards": "dev-tools-check-env-guards dist @repo/web/tooling",
+    "check:page-split": "dev-tools-check-page-split dist @repo/web/tooling",
     "clear:dist": "rm -rf ./dist"
   },
   "dependencies": {

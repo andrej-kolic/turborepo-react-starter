@@ -7,7 +7,7 @@
   "exports": {
     "./config/app-port": "./config/app-port.ts",
     "./config/environment": "./config/environment.ts",
-    "./config/paths": "./config/paths.ts",
+    "./config/package-dir": "./config/package-dir.ts",
     "./config/size-limit": "./config/size-limit.ts"
   },
   "bin": {

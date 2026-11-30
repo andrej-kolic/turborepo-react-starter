@@ -6,7 +6,7 @@ import { createApp } from './build-fixture';
 const PAGES = [
   {
     path: '/about',
-    source: 'packages/web/src/routes/about.lazy.tsx',
+    source: 'src/routes/about.lazy.tsx',
     testId: 'about-page',
   },
 ];
@@ -16,7 +16,12 @@ let tempDir: string | undefined;
 function check(files: Record<string, string>) {
   const app = createApp({ files });
   tempDir = app.tempDir;
-  return checkPageSplit({ appDir: app.appDir, pages: PAGES });
+  return checkPageSplit({
+    app: 'app-test',
+    distDir: app.distDir,
+    pages: PAGES,
+    pagesFile: 'pages.ts',
+  });
 }
 
 afterEach(() => {
@@ -56,17 +61,24 @@ describe('checkPageSplit', () => {
 
   it('fails when no script has the page data-testid', () => {
     expect(check({ 'assets/index.js': 'main' })).toEqual([
-      "app-test: no script has 'about-page', the data-testid of /about in packages/web/src/routes/about.lazy.tsx: update PAGES in packages/dev-tools/config/page-split-check.ts.",
+      "app-test: no script has 'about-page', the data-testid of /about in src/routes/about.lazy.tsx: update the page list in pages.ts.",
     ]);
   });
 
-  it('fails when the app has no dist folder', () => {
+  it('fails when the build folder is missing', () => {
     const app = createApp({ files: {} });
     tempDir = app.tempDir;
     rmSync(app.distDir, { recursive: true });
 
-    expect(checkPageSplit({ appDir: app.appDir, pages: PAGES })).toEqual([
-      'app-test: no dist folder: build the app first.',
+    expect(
+      checkPageSplit({
+        app: 'app-test',
+        distDir: app.distDir,
+        pages: PAGES,
+        pagesFile: 'pages.ts',
+      }),
+    ).toEqual([
+      `app-test: no build folder at ${app.distDir}: build the app first.`,
     ]);
   });
 });

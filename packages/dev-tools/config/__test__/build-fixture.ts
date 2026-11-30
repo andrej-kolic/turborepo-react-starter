@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
  * Creates `<temp>/app-test/dist` holding `files` (path relative to dist →
  * content), plus an index.html that loads `entry` with a script tag.
  *
- * @returns the app folder and its temp parent, for cleanup
+ * @returns the build folder and its temp parent, for cleanup
  */
 export function createApp({
   entry = '/assets/index.js',
@@ -19,8 +19,7 @@ export function createApp({
   files: Readonly<Record<string, string>>;
 }) {
   const tempDir = mkdtempSync(join(tmpdir(), 'dev-tools-build-'));
-  const appDir = join(tempDir, 'app-test');
-  const distDir = join(appDir, 'dist');
+  const distDir = join(tempDir, 'app-test', 'dist');
   mkdirSync(distDir, { recursive: true });
   writeFileSync(
     join(distDir, 'index.html'),
@@ -30,5 +29,5 @@ export function createApp({
     mkdirSync(dirname(join(distDir, file)), { recursive: true });
     writeFileSync(join(distDir, file), text);
   }
-  return { tempDir, appDir, distDir };
+  return { tempDir, distDir };
 }

@@ -7,6 +7,12 @@ import { createApp } from './build-fixture';
 const GUARDED =
   "console.debug('env-guard:prod');console.debug('env-guard:on');";
 const DSN = 'https://0123456789abcdef0123456789abcdef@o1.ingest.sentry.io/42';
+const GUARD_SOURCE = [
+  '/* oxlint-disable no-console */',
+  "if (import.meta.env.PROD) console.debug('env-guard:prod');",
+  "if (import.meta.env.APP_REACT_GUARD_ON) console.debug('env-guard:on');",
+  "if (import.meta.env.APP_REACT_GUARD_OFF) console.debug('env-guard:off');",
+].join('\n');
 
 let tempDir: string | undefined;
 
@@ -14,18 +20,16 @@ function check(
   files: Record<string, string>,
   {
     isFeaturesBuild = false,
-    guardSource,
+    guardSource = GUARD_SOURCE,
   }: { isFeaturesBuild?: boolean; guardSource?: string } = {},
 ) {
   const app = createApp({ files });
   tempDir = app.tempDir;
-  let guardSourcePath: string | undefined;
-  if (guardSource !== undefined) {
-    guardSourcePath = join(app.tempDir, 'env-guards.ts');
-    writeFileSync(guardSourcePath, guardSource);
-  }
+  const guardSourcePath = join(app.tempDir, 'env-guards.ts');
+  writeFileSync(guardSourcePath, guardSource);
   return checkEnvGuards({
-    appDir: app.appDir,
+    app: 'app-test',
+    distDir: app.distDir,
     isFeaturesBuild,
     guardSourcePath,
   });
@@ -37,11 +41,11 @@ afterEach(() => {
 });
 
 describe('checkEnvGuards', () => {
-  it('passes a build that keeps the set guards and has no Sentry, reading web env-guards.ts', () => {
+  it('passes a build that keeps the set guards and has no Sentry', () => {
     expect(check({ 'assets/index.js': GUARDED })).toEqual([]);
   });
 
-  it('fails when env-guards.ts no longer has a guard line', () => {
+  it('fails when the guard file no longer has a guard line', () => {
     const errors = check(
       { 'assets/index.js': GUARDED },
       {
@@ -54,18 +58,27 @@ describe('checkEnvGuards', () => {
     );
 
     expect(errors).toEqual([
-      "packages/web/src/app/env-guards.ts no longer has: if (import.meta.env.APP_REACT_GUARD_ON) console.debug('env-guard:on');",
+      `${join(tempDir ?? '', 'env-guards.ts')} no longer has: if (import.meta.env.APP_REACT_GUARD_ON) console.debug('env-guard:on');`,
     ]);
   });
 
-  it('fails when the app has no dist folder', () => {
+  it('fails when the build folder is missing', () => {
     const app = createApp({ files: {} });
     tempDir = app.tempDir;
     rmSync(app.distDir, { recursive: true });
+    const guardSourcePath = join(app.tempDir, 'env-guards.ts');
+    writeFileSync(guardSourcePath, GUARD_SOURCE);
 
     expect(
-      checkEnvGuards({ appDir: app.appDir, isFeaturesBuild: false }),
-    ).toEqual(['app-test: no dist folder: build the app first.']);
+      checkEnvGuards({
+        app: 'app-test',
+        distDir: app.distDir,
+        isFeaturesBuild: false,
+        guardSourcePath,
+      }),
+    ).toEqual([
+      `app-test: no build folder at ${app.distDir}: build the app first.`,
+    ]);
   });
 
   it('fails when code behind PROD or a set value was dropped', () => {
