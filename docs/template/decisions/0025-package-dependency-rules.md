@@ -34,4 +34,4 @@
 - Editing a product package's file reruns the cached tasks of that package and of every package that declares it, and nothing else.
 - A fact the tooling needs is one more export in the product package and one more argument in each app's script.
 - Tests of a product package's own files run in that package, in Node (`*.node.test.ts`), not in dev-tools.
-- Nothing enforces these rules yet; issue #243 adds `turbo boundaries` for that.
+- Nothing enforces these rules yet. Issue #243 adds `turbo boundaries`, which will fail an undeclared import and tooling using a product package; the rest of the layer order is checked only in review.
