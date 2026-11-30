@@ -1,26 +1,19 @@
 /**
  * Todo page (`/todos`): adds, checks off and deletes todos through the todo
- * API, and reloads the list after each change. Hides completed todos while that
- * setting is on.
+ * API, and refetches the list after each change. Hides completed todos while
+ * that setting is on.
  */
 
 import React, { useActionState, useTransition } from 'react';
-import { getRouteApi, useRouter } from '@tanstack/react-router';
-import {
-  createTodo,
-  deleteTodo,
-  toggleDone,
-  updateTodo,
-  type Todo,
-} from '@repo/core';
-import { apiBaseUrl } from '../../config/api';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import type { Todo } from '@repo/core';
 import { useSettings } from '../../stores/settings';
-
-const route = getRouteApi('/todos');
+import { todosQueryOptions } from './queries';
+import { useTodoMutations } from './hooks/use-todo-mutations';
 
 export function TodosPage(): React.JSX.Element {
-  const todos = route.useLoaderData();
-  const router = useRouter();
+  const { data: todos } = useSuspenseQuery(todosQueryOptions);
+  const { add, toggle, remove } = useTodoMutations();
   const username = useSettings((state) => state.username);
   const hideCompleted = useSettings((state) => state.hideCompleted);
   const [isSaving, startSaving] = useTransition();
@@ -29,18 +22,18 @@ export function TodosPage(): React.JSX.Element {
     async (_previous: null, formData: FormData) => {
       const title = formData.get('title');
       if (typeof title === 'string' && title.trim()) {
-        await createTodo(apiBaseUrl, title.trim());
-        await router.invalidate();
+        await add.mutateAsync(title.trim());
       }
       return null;
     },
     null,
   );
 
+  // The buttons stay disabled until the refetched list arrives. A rejected
+  // change throws inside the transition, so the route's error screen shows.
   function save(change: () => Promise<unknown>) {
     startSaving(async () => {
       await change();
-      await router.invalidate();
     });
   }
 
@@ -62,10 +55,8 @@ export function TodosPage(): React.JSX.Element {
             key={todo.id}
             todo={todo}
             disabled={isSaving}
-            onToggle={() =>
-              save(() => updateTodo(apiBaseUrl, toggleDone(todo)))
-            }
-            onDelete={() => save(() => deleteTodo(apiBaseUrl, todo.id))}
+            onToggle={() => save(() => toggle.mutateAsync(todo))}
+            onDelete={() => save(() => remove.mutateAsync(todo.id))}
           />
         ))}
       </ul>
