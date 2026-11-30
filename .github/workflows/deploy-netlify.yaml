@@ -38,6 +38,9 @@ env:
       || vars.DEFAULT_BUNDLER
     }}
 
+permissions:
+  contents: read
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest

@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 env:
   HUSKY: 0
@@ -27,6 +25,10 @@ jobs:
 
     timeout-minutes: 15
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
 
     # To use Remote Caching, uncomment the next lines and follow the steps below.
     # env:
