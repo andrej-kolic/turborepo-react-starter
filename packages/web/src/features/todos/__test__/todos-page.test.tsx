@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { resetTodos } from '@repo/core/mocks/handlers';
 import { createServer } from '@repo/core/mocks/node';
@@ -47,7 +47,8 @@ describe('/todos', () => {
     expect(
       await screen.findByRole('checkbox', { name: 'Pay rent' }),
     ).toBeInTheDocument();
-    expect(input).toHaveValue('');
+    // the form resets when the add finishes, a moment after the new list shows
+    await waitFor(() => expect(input).toHaveValue(''));
   });
 
   it('showsErrorScreen_whenAddFails', async () => {
