@@ -131,18 +131,21 @@ runs:
 
     - name: Create GitHub release
       if: steps.calculate-vars.outputs.create-release == 'true'
-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
-      with:
-        tag_name: release-${{ github.run_number }}
-        name: Production Release ${{ github.run_number }}
-        body: |
-          🚀 **Production Deployment**
-
-          **Commit:** ${{ github.sha }}
-          **Deployed by:** ${{ github.actor }}
-          **Workflow:** ${{ github.workflow }}
-          **Website URL:** ${{ steps.get-outputs.outputs.website-url }}
-        draft: false
-        prerelease: false
+      shell: bash
       env:
-        GITHUB_TOKEN: ${{ inputs.github-token }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        WEBSITE_URL: ${{ steps.get-outputs.outputs.website-url }}
+      run: |
+        gh release create "release-$GITHUB_RUN_NUMBER" \
+          --repo "$GITHUB_REPOSITORY" \
+          --target "$GITHUB_SHA" \
+          --title "Production Release $GITHUB_RUN_NUMBER" \
+          --notes "$(cat <<EOF
+        🚀 **Production Deployment**
+
+        **Commit:** $GITHUB_SHA
+        **Deployed by:** $GITHUB_ACTOR
+        **Workflow:** $GITHUB_WORKFLOW
+        **Website URL:** $WEBSITE_URL
+        EOF
+        )"
