@@ -21,7 +21,7 @@ pnpm dev:app
 1. Branch from `main`.
 2. Put the code in the package it belongs to: see [What's inside](README.md#whats-inside).
 3. Add a test for new or changed behavior, and update the docs that describe it.
-4. Run `pnpm quality-checks`: dependencies, security audit, unused code, agent files, links, format, types, lint and unit tests.
+4. Run `pnpm quality-checks`: dependencies, unused code, agent files, links, format, types, lint and unit tests.
 5. If the change affects the running app, also run the E2E tests: [`docs/template/e2e.md`](docs/template/e2e.md).
 
 Guides for common changes: [a route](docs/template/routing.md), [a feature in `@repo/core`](docs/template/core.md), [an env variable](docs/template/env.md), [agent rules and skills](AGENTS.md#agent-config-rulesync).
