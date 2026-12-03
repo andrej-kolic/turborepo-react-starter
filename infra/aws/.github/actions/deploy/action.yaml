@@ -103,17 +103,17 @@ runs:
           COMMENT_PR=true
         fi
         echo "COMMENT_PR=$COMMENT_PR"
-        echo "COMMENT_PR=$COMMENT_PR" >> $GITHUB_ENV
+        echo "comment-pr=$COMMENT_PR" >> "$GITHUB_OUTPUT"
 
         CREATE_RELEASE=false
         if [[ "$INPUT_CREATE_RELEASE" == "true" && "$ENVIRONMENT" == "production" && "$ACTION" == "content" ]]; then
           CREATE_RELEASE=true
         fi
         echo "CREATE_RELEASE=$CREATE_RELEASE"
-        echo "CREATE_RELEASE=$CREATE_RELEASE" >> $GITHUB_ENV
+        echo "create-release=$CREATE_RELEASE" >> "$GITHUB_OUTPUT"
 
     - name: Comment PR with deployment info
-      if: env.COMMENT_PR == 'true'
+      if: steps.calculate-vars.outputs.comment-pr == 'true'
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         WEBSITE_URL: ${{ steps.get-outputs.outputs.website-url }}
@@ -130,7 +130,7 @@ runs:
           });
 
     - name: Create GitHub release
-      if: env.CREATE_RELEASE == 'true'
+      if: steps.calculate-vars.outputs.create-release == 'true'
       uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
       with:
         tag_name: release-${{ github.run_number }}
