@@ -169,7 +169,7 @@ This method uses OpenID Connect (OIDC) for secure authentication without storing
 
    **For Content Deployment:**
    - Use the "AWS: Deploy: Content" workflow
-   - Automatically triggered on branch pushes or manual workflow_dispatch
+   - Runs on every push to `main` (deploys staging) or manually (workflow_dispatch)
    - Builds the project and deploys website content
    - Select bundler (web-vite/web-rspack/web-esbuild) and environment when running manually
 
