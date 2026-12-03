@@ -15,10 +15,14 @@ export type ItemDto = {
  * Honors AbortSignal and rejects every third request it makes to exercise
  * error handling; each fetcher counts its own requests.
  */
-function createFakeFetchItems(): Fetcher<ItemDto, number> {
+export function createFakeFetchItems(): Fetcher<ItemDto, number> {
   let requestCount = 0;
 
   return async function (cursor, pageSize, signal) {
+    if (signal?.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
+
     const items: ItemDto[] = [];
 
     const startCursor = cursor ?? 0;
@@ -44,15 +48,17 @@ function createFakeFetchItems(): Fetcher<ItemDto, number> {
     const nextCursor = endCursor >= TOTAL_ITEMS - 1 ? null : endCursor + 1;
 
     // cancellable delay
-    await new Promise((resolve, reject) => {
-      const timeoutId = setTimeout(resolve, FETCH_DELAY);
+    await new Promise<void>((resolve, reject) => {
+      const onAbort = () => {
+        clearTimeout(timeoutId);
+        reject(new DOMException('Aborted', 'AbortError'));
+      };
+      const timeoutId = setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      }, FETCH_DELAY);
 
-      if (signal) {
-        signal.addEventListener('abort', () => {
-          clearTimeout(timeoutId);
-          reject(new DOMException('Aborted', 'AbortError'));
-        });
-      }
+      signal?.addEventListener('abort', onAbort, { once: true });
     });
 
     return Promise.resolve({
