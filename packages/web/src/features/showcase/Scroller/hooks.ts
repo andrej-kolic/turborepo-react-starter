@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useCursorFetcher, type Fetcher } from '../hooks/use-cursor-fetcher';
 
 const PAGE_SIZE = 10;
@@ -9,60 +10,60 @@ export type ItemDto = {
   name: string;
 };
 
-let requestCount = 0;
-
 /**
  * Demo Fetcher that simulates paginated data with a fixed delay.
- * Honors AbortSignal and rejects every third request to exercise error
- * handling.
+ * Honors AbortSignal and rejects every third request it makes to exercise
+ * error handling; each fetcher counts its own requests.
  */
-export const fakeFetchItems: Fetcher<ItemDto, number> = async function (
-  cursor: number | undefined,
-  pageSize: number,
-  signal?: AbortSignal,
-) {
-  const items: ItemDto[] = [];
+function createFakeFetchItems(): Fetcher<ItemDto, number> {
+  let requestCount = 0;
 
-  const startCursor = cursor ?? 0;
-  requestCount++;
+  return async function (cursor, pageSize, signal) {
+    const items: ItemDto[] = [];
 
-  if (requestCount % 3 === 0) {
-    return Promise.reject(new Error('Simulated fetch error'));
-  }
+    const startCursor = cursor ?? 0;
+    requestCount++;
 
-  if (startCursor >= TOTAL_ITEMS) {
-    return Promise.resolve({
-      items: [],
-      nextCursor: null,
-    });
-  }
+    if (requestCount % 3 === 0) {
+      return Promise.reject(new Error('Simulated fetch error'));
+    }
 
-  const endCursor = Math.min(startCursor + pageSize - 1, TOTAL_ITEMS - 1);
-
-  for (let i = startCursor; i <= endCursor; i++) {
-    items.push({ id: i, name: `Item ${i + 1}` });
-  }
-
-  const nextCursor = endCursor >= TOTAL_ITEMS - 1 ? null : endCursor + 1;
-
-  // cancellable delay
-  await new Promise((resolve, reject) => {
-    const timeoutId = setTimeout(resolve, FETCH_DELAY);
-
-    if (signal) {
-      signal.addEventListener('abort', () => {
-        clearTimeout(timeoutId);
-        reject(new DOMException('Aborted', 'AbortError'));
+    if (startCursor >= TOTAL_ITEMS) {
+      return Promise.resolve({
+        items: [],
+        nextCursor: null,
       });
     }
-  });
 
-  return Promise.resolve({
-    items,
-    nextCursor,
-  });
-};
+    const endCursor = Math.min(startCursor + pageSize - 1, TOTAL_ITEMS - 1);
+
+    for (let i = startCursor; i <= endCursor; i++) {
+      items.push({ id: i, name: `Item ${i + 1}` });
+    }
+
+    const nextCursor = endCursor >= TOTAL_ITEMS - 1 ? null : endCursor + 1;
+
+    // cancellable delay
+    await new Promise((resolve, reject) => {
+      const timeoutId = setTimeout(resolve, FETCH_DELAY);
+
+      if (signal) {
+        signal.addEventListener('abort', () => {
+          clearTimeout(timeoutId);
+          reject(new DOMException('Aborted', 'AbortError'));
+        });
+      }
+    });
+
+    return Promise.resolve({
+      items,
+      nextCursor,
+    });
+  };
+}
 
 export function UseScroller() {
-  return useCursorFetcher(fakeFetchItems, PAGE_SIZE);
+  // One fetcher per mounted Scroller, so each visit starts counting from 1.
+  const [fetchItems] = useState(createFakeFetchItems);
+  return useCursorFetcher(fetchItems, PAGE_SIZE);
 }
