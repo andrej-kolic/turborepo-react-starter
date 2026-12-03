@@ -102,6 +102,7 @@ This method uses OpenID Connect (OIDC) for secure authentication without storing
 
 - Forked repository with GitHub Actions enabled
 - AWS CLI configured with admin permissions for initial setup
+- GitHub CLI (`gh`), signed in, to run the OIDC setup locally
 
 **Setup Steps:**
 

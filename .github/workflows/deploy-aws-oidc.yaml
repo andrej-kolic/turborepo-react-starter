@@ -25,6 +25,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+      actions: read # oidc.sh reads the repo's OIDC sub claim prefix
     if: github.event.inputs.confirm_setup == 'true'
     steps:
       - name: Log Environment
@@ -49,6 +50,8 @@ jobs:
           aws-region: ${{ env.AWS_DEFAULT_REGION }}
 
       - name: Setup GitHub OIDC Provider and Role
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: ./infra/aws/scripts/oidc.sh
 
   warn-if-not-confirmed:
