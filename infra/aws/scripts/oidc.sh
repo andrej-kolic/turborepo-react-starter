@@ -33,6 +33,10 @@ get_oidc_config() {
         print_error "No HostedZoneId found under environments in $CONFIG_FILE"
         exit 1
     fi
+    get_github_sub_prefix
+    # CloudFormation can't build this list itself: a Join delimiter must be a literal string.
+    GITHUB_SUBJECTS=$(jq -r --arg prefix "$GITHUB_SUB_PREFIX" \
+        '.environments | keys | map($prefix + ":environment:" + .) | join(",")' "$CONFIG_FILE")
 
     # Derived values
     OIDC_STACK_NAME="${PROJECT_NAME}-github-oidc"
@@ -42,9 +46,38 @@ get_oidc_config() {
     print_debug "OIDC Stack Name: $OIDC_STACK_NAME"
     print_debug "GitHub Org: $GITHUB_ORG"
     print_debug "GitHub Repo: $GITHUB_REPO"
+    print_debug "GitHub Sub Prefix: $GITHUB_SUB_PREFIX"
+    print_debug "GitHub Subjects: $GITHUB_SUBJECTS"
     print_debug "Region: $REGION"
     print_debug "OIDC ARN: $OIDC_ARN"
     print_debug "Hosted Zone IDs: $HOSTED_ZONE_IDS"
+}
+
+# Repos created after 2026-07-15 send owner and repo IDs in the OIDC sub
+# claim, so the prefix comes from GitHub instead of the org and repo names.
+get_github_sub_prefix() {
+    if ! command -v gh &> /dev/null; then
+        print_error "GitHub CLI (gh) is required but not installed. Please install gh first."
+        exit 1
+    fi
+
+    local SUB_CONFIG
+    if ! SUB_CONFIG=$(gh api "repos/$GITHUB_ORG/$GITHUB_REPO/actions/oidc/customization/sub"); then
+        print_error "Failed to read the OIDC sub claim settings of $GITHUB_ORG/$GITHUB_REPO"
+        exit 1
+    fi
+
+    # A custom sub claim has its own format, which the role's trust can't match.
+    if [ "$(jq -r '.use_default' <<< "$SUB_CONFIG")" != "true" ]; then
+        print_error "$GITHUB_ORG/$GITHUB_REPO uses a custom OIDC sub claim, which this setup doesn't support"
+        exit 1
+    fi
+
+    GITHUB_SUB_PREFIX=$(jq -r '.sub_claim_prefix // empty' <<< "$SUB_CONFIG")
+    if [ -z "$GITHUB_SUB_PREFIX" ]; then
+        print_error "GitHub returned no sub_claim_prefix for $GITHUB_ORG/$GITHUB_REPO"
+        exit 1
+    fi
 }
 
 deploy_oidc() {
@@ -60,8 +93,7 @@ deploy_oidc() {
     print_debug "Deploying OIDC CloudFormation stack..."
     local PARAMETERS=(
         "ProjectName=$PROJECT_NAME"
-        "GitHubOrg=$GITHUB_ORG"
-        "GitHubRepo=$GITHUB_REPO"
+        "GitHubSubjects=$GITHUB_SUBJECTS"
         "OIDCProviderArn=$OIDC_ARN"
         "HostedZoneIds=$HOSTED_ZONE_IDS"
     )
