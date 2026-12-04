@@ -33,9 +33,10 @@ get_oidc_config() {
         print_error "No HostedZoneId found under environments in $CONFIG_FILE"
         exit 1
     fi
-    GITHUB_ENVIRONMENTS=$(jq -r '.environments | keys | join(",")' "$CONFIG_FILE")
-
     get_github_sub_prefix
+    # CloudFormation can't build this list itself: a Join delimiter must be a literal string.
+    GITHUB_SUBJECTS=$(jq -r --arg prefix "$GITHUB_SUB_PREFIX" \
+        '.environments | keys | map($prefix + ":environment:" + .) | join(",")' "$CONFIG_FILE")
 
     # Derived values
     OIDC_STACK_NAME="${PROJECT_NAME}-github-oidc"
@@ -46,7 +47,7 @@ get_oidc_config() {
     print_debug "GitHub Org: $GITHUB_ORG"
     print_debug "GitHub Repo: $GITHUB_REPO"
     print_debug "GitHub Sub Prefix: $GITHUB_SUB_PREFIX"
-    print_debug "GitHub Environments: $GITHUB_ENVIRONMENTS"
+    print_debug "GitHub Subjects: $GITHUB_SUBJECTS"
     print_debug "Region: $REGION"
     print_debug "OIDC ARN: $OIDC_ARN"
     print_debug "Hosted Zone IDs: $HOSTED_ZONE_IDS"
@@ -92,8 +93,7 @@ deploy_oidc() {
     print_debug "Deploying OIDC CloudFormation stack..."
     local PARAMETERS=(
         "ProjectName=$PROJECT_NAME"
-        "GitHubSubPrefix=$GITHUB_SUB_PREFIX"
-        "GitHubEnvironments=$GITHUB_ENVIRONMENTS"
+        "GitHubSubjects=$GITHUB_SUBJECTS"
         "OIDCProviderArn=$OIDC_ARN"
         "HostedZoneIds=$HOSTED_ZONE_IDS"
     )

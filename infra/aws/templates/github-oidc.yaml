@@ -6,13 +6,10 @@ Parameters:
     Type: String
     Description: Name of the project/application
     AllowedPattern: ^[a-z0-9\-]{3,20}$
-  GitHubSubPrefix:
-    Type: String
-    Description: "The repo's OIDC sub claim prefix, as GitHub's actions/oidc/customization/sub API returns it"
-    AllowedPattern: ^repo:\S+$
-  GitHubEnvironments:
+  GitHubSubjects:
     Type: CommaDelimitedList
-    Description: 'GitHub environments whose jobs may assume the deploy role'
+    Description: 'OIDC sub claims that may assume the deploy role, one <prefix>:environment:<name> per GitHub environment'
+    AllowedPattern: ^repo:\S+:environment:\S+$
   OIDCProviderArn:
     Type: String
     Description: 'ARN of the GitHub OIDC Provider (if it already exists)'
@@ -57,13 +54,7 @@ Resources:
             Condition:
               StringEquals:
                 'token.actions.githubusercontent.com:aud': sts.amazonaws.com
-                'token.actions.githubusercontent.com:sub': !Split
-                  - ','
-                  - !Sub
-                    - '${GitHubSubPrefix}:environment:${Environments}'
-                    - Environments: !Join
-                        - !Sub ',${GitHubSubPrefix}:environment:'
-                        - !Ref GitHubEnvironments
+                'token.actions.githubusercontent.com:sub': !Ref GitHubSubjects
       ManagedPolicyArns:
         - !Ref GitHubActionsPolicy
       Tags:
