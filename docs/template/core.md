@@ -1,6 +1,6 @@
 # Add a feature to `@repo/core`
 
-[`packages/core`](../../packages/core) holds the logic every client shares: API functions, models, stores and the mocked API. Pages and React hooks stay in [`packages/web`](../../packages/web). Why: [0019](decisions/0019-shared-core-package.md). The todo feature is the example below; copy its files for a new one.
+[`packages/core`](../../packages/core) holds the logic every client shares: API functions, models, stores and the mocked API. Pages and React hooks stay in [`packages/web`](../../packages/web). [T0019-shared-core-package](decisions/T0019-shared-core-package.md). The todo feature is the example below; copy its files for a new one.
 
 ## What may go in `core`
 
@@ -42,4 +42,4 @@ Make it with `createStore` from `zustand/vanilla`, taking its storage as an argu
 1. Pass `apiBaseUrl` from [`packages/web/src/config/api.ts`](../../packages/web/src/config/api.ts) to every API function.
 2. Server data goes through TanStack Query. Put the feature's query options in `features/<feature>/queries.ts`, as [`features/todos/queries.ts`](../../packages/web/src/features/todos/queries.ts) does. Its `queryFn` loads `core` with `import('@repo/core')`, never an import at the top of the file. The route file imports these options and is in the main bundle, which every visitor downloads before any page shows; `import()` puts `core` and Zod in a separate file, downloaded only when the page opens.
 3. In the page's route loader (`routes/<page>.tsx`), fill the cache with `context.queryClient.query({ ...options, staleTime: 'static' })`, as [`routes/todos.tsx`](../../packages/web/src/routes/todos.tsx) does.
-4. In the page component, in `packages/web/src/features/<feature>/`, read the data with `useSuspenseQuery(options)` and change it with `useMutation`, whose `onSuccess` returns `queryClient.invalidateQueries(..., { throwOnError: true })`, as [`hooks/use-todo-mutations.ts`](../../packages/web/src/features/todos/hooks/use-todo-mutations.ts) does. Import from `@repo/core` normally there. Adding the page itself: [routing.md](routing.md). Why: [Server data goes through TanStack Query, loaded in route loaders](decisions/0026-server-state-with-tanstack-query.md)
+4. In the page component, in `packages/web/src/features/<feature>/`, read the data with `useSuspenseQuery(options)` and change it with `useMutation`, whose `onSuccess` returns `queryClient.invalidateQueries(..., { throwOnError: true })`, as [`hooks/use-todo-mutations.ts`](../../packages/web/src/features/todos/hooks/use-todo-mutations.ts) does. Import from `@repo/core` normally there. Adding the page itself: [routing.md](routing.md). [T0026-server-state-with-tanstack-query](decisions/T0026-server-state-with-tanstack-query.md)
