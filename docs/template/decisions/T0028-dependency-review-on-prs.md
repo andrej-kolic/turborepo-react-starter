@@ -5,7 +5,7 @@
 
 ## Context
 
-Since [0027](0027-audit-outside-quality-checks.md) no check runs the dependency audit. Dependabot reports an advisory only once the package is on `main`, so nothing stopped a PR that adds a vulnerable package. A check that audits the whole tree fails on advisories already on `main`, so it has to look only at what the PR changes.
+Since [T0027-audit-outside-quality-checks](T0027-audit-outside-quality-checks.md) no check runs the dependency audit. Dependabot reports an advisory only once the package is on `main`, so nothing stopped a PR that adds a vulnerable package. A check that audits the whole tree fails on advisories already on `main`, so it has to look only at what the PR changes.
 
 ## Decision
 

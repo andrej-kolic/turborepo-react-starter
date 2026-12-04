@@ -1,6 +1,6 @@
 # Add an env variable
 
-Every value ends up in the JavaScript the browser downloads, so never put a secret here. Why the build checks the values: [0007](decisions/0007-env-validated-at-build.md).
+Every value ends up in the JavaScript the browser downloads, so never put a secret here. [T0007-env-validated-at-build](decisions/T0007-env-validated-at-build.md).
 
 1. Set `APP_REACT_<NAME>` in [`packages/web/.env`](../../packages/web/.env). For one environment only, use `.env.development`, `.env.staging` or `.env.production` instead; for the dev server only, `.env.dev-server`. In CI, set it in the pipeline.
 2. Add it to [`packages/client-types/env-schema.ts`](../../packages/client-types/env-schema.ts), for example `APP_REACT_HELP_URL: z.url()`.
@@ -39,7 +39,7 @@ Put each value in one kind of file, so two never set the same key: per-stage val
 | Dev server boot check (`verify-dev.yml`, `bare`)                                                                         |                           ✓                           |       ✓        |         ✓         |                 | skipped          |
 | Unit tests                                                                                                               | no files: each test sets its values with `vi.stubEnv` |                |                   |                 |                  |
 
-Why it works this way: [0020](decisions/0020-env-file-layers.md).
+[T0020-env-file-layers](decisions/T0020-env-file-layers.md).
 
 ## Leave code out of builds without a value
 
@@ -108,7 +108,7 @@ To run code only in a production build, add `import.meta.env.PROD` to the same `
 if (import.meta.env.PROD && import.meta.env.APP_REACT_SENTRY_DSN) { … }
 ```
 
-`PROD` is `true` in a production build and `false` in the dev server, on all three bundlers, unless the shell sets `NODE_ENV`, as with Vite's own `PROD`. Don't use `MODE` for this: it is the `BUILD_ENVIRONMENT` on all three bundlers, the same in a build and in the dev server. Why `PROD` works this way: [0008](decisions/0008-prod-follows-node-env.md).
+`PROD` is `true` in a production build and `false` in the dev server, on all three bundlers, unless the shell sets `NODE_ENV`, as with Vite's own `PROD`. Don't use `MODE` for this: it is the `BUILD_ENVIRONMENT` on all three bundlers, the same in a build and in the dev server. [T0008-prod-follows-node-env](decisions/T0008-prod-follows-node-env.md).
 
 ## What CI checks
 
