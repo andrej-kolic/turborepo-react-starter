@@ -136,11 +136,9 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
         WEBSITE_URL: ${{ steps.get-outputs.outputs.website-url }}
       run: |
-        gh release create "release-$GITHUB_RUN_NUMBER" \
-          --repo "$GITHUB_REPOSITORY" \
-          --target "$GITHUB_SHA" \
-          --title "Production Release $GITHUB_RUN_NUMBER" \
-          --notes "$(cat <<EOF
+        tag="release-$GITHUB_RUN_NUMBER"
+        title="Production Release $GITHUB_RUN_NUMBER"
+        notes="$(cat <<EOF
         🚀 **Production Deployment**
 
         **Commit:** $GITHUB_SHA
@@ -149,3 +147,9 @@ runs:
         **Website URL:** $WEBSITE_URL
         EOF
         )"
+        # A re-run of the job keeps the run number, so its release already exists.
+        if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title "$title" --notes "$notes"
+        else
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --notes "$notes"
+        fi
