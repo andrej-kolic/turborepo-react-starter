@@ -55,4 +55,4 @@ A repo admin does this once:
 4. Click **Save protection rules**.
 5. Repeat steps 1, 2 and 4 for `staging`.
 
-`development` stays open, so a manual run from any branch can deploy it. A private repository needs GitHub Pro or Team for environments and branch rules, and required reviewers aren't available there on Free, Pro or Team ([GitHub's docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment)).
+`development` stays open, so a manual run from any branch can deploy it. All three environments share one AWS role, so a job in `development` can also change the `staging` and `production` stacks and buckets; these rules stop the workflow from deploying them from another branch, not the role from changing them. A private repository needs GitHub Pro or Team for environments and branch rules, and required reviewers aren't available there on Free, Pro or Team ([GitHub's docs](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment)).

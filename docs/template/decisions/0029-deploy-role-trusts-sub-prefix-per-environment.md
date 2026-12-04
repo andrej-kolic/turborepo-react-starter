@@ -23,5 +23,6 @@ The AWS deploy role checks the `sub` claim of the token GitHub gives each job. I
 
 - A job can assume the role only when it sets `environment:` to one of the names in `deploy-config.json`. `infra/aws/.github/workflows/validate.yaml`, from the AWS sample and never run here, can't.
 - Which branches can deploy is set by each environment's protection rules in the repo settings, which a repo made from the template doesn't copy.
+- One role serves every environment, so a job in `development`, which any branch can run, can also change `staging` and `production` resources. Only one role per environment, each limited to its own stacks, would close that.
 - Running the setup needs `gh`: signed in on a machine, or `GH_TOKEN` with `actions: read` in the workflow. Adding an environment means running it again.
 - GitHub documents the ID form only with `:ref:`, not with `:environment:`; it is confirmed once a repo created after 2026-07-15 deploys.
