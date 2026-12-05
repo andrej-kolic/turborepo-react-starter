@@ -4,7 +4,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
 ## Add a page
 
-1. Create two files in `src/routes/`, and the page component in its feature's `components/` folder, `src/features/<feature>/components/`. [T0023-feature-folders-in-web](decisions/T0023-feature-folders-in-web.md). The route file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
+1. Create two files in `src/routes/`, and the page component in its feature's `components/` folder, `src/features/<feature>/components/`. [T0023-feature-folders-in-web](decisions/T0023-feature-folders-in-web.md), [T0034-component-architecture-by-agent-rule](decisions/T0034-component-architecture-by-agent-rule.md). The route file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
 
    ```tsx
    // contact.tsx: in the main bundle; route options only, no component
