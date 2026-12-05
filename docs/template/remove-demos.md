@@ -1,6 +1,6 @@
 # Remove the demos
 
-The starter ships two demo features: the todo app (`/todos`) and the showcase (`/showcase`), with its asset, error and scroller pages. Each lives in its own folders, and every line outside them that a demo needs is marked `demo:`. [T0023-feature-folders-in-web](decisions/T0023-feature-folders-in-web.md).
+The template repo ships two demo features: the todo app (`/todos`) and the showcase (`/showcase`), with its asset, error and scroller pages. Each lives in its own folders, and every line outside them that a demo needs is marked `demo:`. [T0023-feature-folders-in-web](decisions/T0023-feature-folders-in-web.md).
 
 1. Delete the demo folders and route files:
 
