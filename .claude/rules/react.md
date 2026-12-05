@@ -5,6 +5,11 @@ paths:
 ---
 # React
 
+## Where code goes
+
+- Put code in the closest folder shared by everything that uses it: the
+  component's folder, then the feature's, then `src/`.
+
 ## Components
 
 - Named exports only; no default exports.
@@ -22,11 +27,6 @@ paths:
 
 - Keep hooks single-purpose: if the name needs "and", split it.
 - `useActionState` for form/async state instead of `useState` + a handler.
-- A hook goes by who uses it:
-  - one component: its folder's `hooks.ts` or `hooks/`;
-  - one feature: the feature's `hooks/`;
-  - several features or components, or a generic utility hook
-    (`useDebounce`): the package's `src/hooks/` (create it on first need).
 
 ## Effects
 

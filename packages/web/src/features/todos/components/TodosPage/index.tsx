@@ -9,8 +9,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import type { Todo } from '@repo/core';
 import { useSettings } from '../../../../stores/settings';
 import { todosQueryOptions } from '../../queries';
-import { useTodoMutations } from '../../hooks/use-todo-mutations';
-import { useAddTodoAction } from './hooks';
+import { useAddTodoAction, useTodoMutations } from './hooks';
 
 export function TodosPage(): React.JSX.Element {
   const { data: todos } = useSuspenseQuery(todosQueryOptions);

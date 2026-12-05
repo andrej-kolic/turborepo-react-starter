@@ -1,9 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
-import { UseScroller } from '../hooks';
+import { useScroller } from '../hooks/use-scroller';
 
 const FETCH_DELAY = 1000;
 
-async function fetchPage(result: { current: ReturnType<typeof UseScroller> }) {
+async function fetchPage(result: { current: ReturnType<typeof useScroller> }) {
   await act(async () => {
     const pending = result.current.fetchNext();
     await vi.advanceTimersByTimeAsync(FETCH_DELAY);
@@ -11,7 +11,7 @@ async function fetchPage(result: { current: ReturnType<typeof UseScroller> }) {
   });
 }
 
-describe('UseScroller', () => {
+describe('useScroller', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -23,12 +23,12 @@ describe('UseScroller', () => {
   });
 
   it('loadsFirstPage_whenMountedAgainAfterTwoRequests', async () => {
-    const firstVisit = renderHook(() => UseScroller());
+    const firstVisit = renderHook(() => useScroller());
     await fetchPage(firstVisit.result);
     await fetchPage(firstVisit.result);
     firstVisit.unmount();
 
-    const secondVisit = renderHook(() => UseScroller());
+    const secondVisit = renderHook(() => useScroller());
     await fetchPage(secondVisit.result);
 
     expect(secondVisit.result.current.state.status).toBe('idle');
