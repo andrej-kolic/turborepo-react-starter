@@ -116,6 +116,7 @@ Decision records: a decision about the template repo goes in `docs/template/deci
 | [`docs/template/dependency-updates.md`](docs/template/dependency-updates.md)                       | Dependabot PRs: review them, run it now, turn on security updates            |
 | [`docs/template/component-validation-contract.md`](docs/template/component-validation-contract.md) | `data-testid` naming, scope and registry                                     |
 | [`docs/template/design-spec-validation.md`](docs/template/design-spec-validation.md)               | Agent design checks: snapshot, screenshot, `browser eval`                    |
+| [`docs/template/sync.md`](docs/template/sync.md)                                                   | Sync a repo made from the template: steps, the last-sync line                |
 | [`docs/template/decisions/`](docs/template/decisions/)                                             | Decision records: why the repo works this way                                |
 
 Pick the **lightest** tool for the question: `pnpm test` (logic) · `pnpm e2e` (CI regression) ·
