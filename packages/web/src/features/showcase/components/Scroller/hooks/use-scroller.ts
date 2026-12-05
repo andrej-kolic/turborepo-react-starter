@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCursorFetcher, type Fetcher } from '../hooks/use-cursor-fetcher';
+import { useCursorFetcher, type Fetcher } from './use-cursor-fetcher';
 
 const PAGE_SIZE = 10;
 const TOTAL_ITEMS = 22;
@@ -68,7 +68,7 @@ export function createFakeFetchItems(): Fetcher<ItemDto, number> {
   };
 }
 
-export function UseScroller() {
+export function useScroller() {
   // One fetcher per mounted Scroller, so each visit starts counting from 1.
   const [fetchItems] = useState(createFakeFetchItems);
   return useCursorFetcher(fetchItems, PAGE_SIZE);

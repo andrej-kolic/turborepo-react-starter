@@ -4,7 +4,7 @@
  */
 
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { Scroller } from '../../features/showcase/Scroller';
+import { Scroller } from '../../features/showcase/components/Scroller';
 
 export const Route = createLazyFileRoute('/showcase/scroller')({
   component: Scroller,

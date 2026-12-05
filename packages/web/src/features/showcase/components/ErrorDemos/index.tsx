@@ -1,27 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Card } from '@repo/ui';
 import { triggerAppError } from '../AppErrorThrower/trigger';
+import { RouteErrorButton } from './RouteErrorButton';
 import './styles.css';
-
-// throws during render, not in the click handler, because error boundaries only
-// catch render errors
-function RouteErrorButton(): React.JSX.Element {
-  const [shouldThrow, setShouldThrow] = useState(false);
-
-  if (shouldThrow) {
-    throw new Error('Demo error from the "Route error" card');
-  }
-
-  return (
-    <button
-      type="button"
-      className="Button"
-      onClick={() => setShouldThrow(true)}
-    >
-      Throw route error
-    </button>
-  );
-}
 
 /**
  * One card per error screen: an error inside a page, and an error outside the

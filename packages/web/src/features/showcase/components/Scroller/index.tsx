@@ -1,11 +1,11 @@
 import React from 'react';
-import { UseScroller, type ItemDto } from './hooks';
+import { useScroller, type ItemDto } from './hooks/use-scroller';
 import { DynamicList } from '@repo/ui';
 
 import type { ListItem } from '@repo/ui/DynamicList/index.js';
 
 export function Scroller() {
-  const { state, fetchNext, abortFetch } = UseScroller();
+  const { state, fetchNext, abortFetch } = useScroller();
 
   return (
     <DynamicList

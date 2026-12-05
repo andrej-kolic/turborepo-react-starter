@@ -1,4 +1,4 @@
-import { createFakeFetchItems } from '../hooks';
+import { createFakeFetchItems } from '../hooks/use-scroller';
 
 const FETCH_DELAY = 1000;
 const PAGE_SIZE = 10;

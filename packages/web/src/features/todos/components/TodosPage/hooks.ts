@@ -1,3 +1,4 @@
+import { useActionState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   createTodo,
@@ -6,8 +7,27 @@ import {
   updateTodo,
   type Todo,
 } from '@repo/core';
-import { apiBaseUrl } from '../../../config/api';
-import { todosQueryOptions } from '../queries';
+import { apiBaseUrl } from '../../../../config/api';
+import { todosQueryOptions } from '../../queries';
+
+/**
+ * Form action for the new-todo form: trims the title and passes it to `add`,
+ * skipping a title of only spaces. Returns the action and whether it is still
+ * running.
+ */
+export function useAddTodoAction(add: (title: string) => Promise<unknown>) {
+  const [, action, isPending] = useActionState(
+    async (_previous: null, formData: FormData) => {
+      const title = formData.get('title');
+      if (typeof title === 'string' && title.trim()) {
+        await add(title.trim());
+      }
+      return null;
+    },
+    null,
+  );
+  return [action, isPending] as const;
+}
 
 /**
  * Adds, checks off and deletes todos through the todo API. Each

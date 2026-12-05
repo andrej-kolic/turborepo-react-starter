@@ -29,31 +29,31 @@ export const pages = [
   // demo: the todos feature
   {
     path: '/todos',
-    source: 'src/features/todos/TodosPage.tsx',
+    source: 'src/features/todos/components/TodosPage/index.tsx',
     testId: 'todos-page',
   },
   // demo: the showcase feature
   {
     path: '/showcase',
-    source: 'src/features/showcase/ShowcasePage.tsx',
+    source: 'src/features/showcase/components/ShowcasePage.tsx',
     testId: 'showcase-page',
   },
   // demo: the showcase feature
   {
     path: '/showcase/asset-imports',
-    source: 'src/features/showcase/ResourceCards/index.tsx',
+    source: 'src/features/showcase/components/ResourceCards/index.tsx',
     testId: 'resource-cards',
   },
   // demo: the showcase feature
   {
     path: '/showcase/errors',
-    source: 'src/features/showcase/ErrorDemos/index.tsx',
+    source: 'src/features/showcase/components/ErrorDemos/index.tsx',
     testId: 'error-demos',
   },
   // demo: the showcase feature
   {
     path: '/showcase/scroller',
-    source: 'src/features/showcase/Scroller/index.tsx',
+    source: 'src/features/showcase/components/Scroller/index.tsx',
     testId: 'scroller',
   },
   {

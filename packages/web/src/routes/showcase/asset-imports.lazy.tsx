@@ -5,7 +5,7 @@
  */
 
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { ResourceCards } from '../../features/showcase/ResourceCards';
+import { ResourceCards } from '../../features/showcase/components/ResourceCards';
 
 export const Route = createLazyFileRoute('/showcase/asset-imports')({
   component: ResourceCards,
