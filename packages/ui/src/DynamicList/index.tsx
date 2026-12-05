@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useListObserver } from './hooks';
+import { useListObserver, type ListStatus } from './hooks';
 
 import './styles.css';
 
@@ -8,7 +8,7 @@ export type ListItem = {
   content: ReactNode;
 };
 
-export type ListStatus = 'idle' | 'loading' | 'aborted' | 'error' | 'done';
+export type { ListStatus };
 
 type DynamicListProps = {
   items: ListItem[];
@@ -21,8 +21,8 @@ type DynamicListProps = {
 /**
  * Infinite-scroll list driven by IntersectionObserver: auto-calls fetchNext
  * when the trigger enters view.
- * On unmount, disconnects the observer and calls abortFetch to cancel in-flight
- * loads.
+ * Calls abortFetch, which cancels an in-flight load, whenever listStatus or
+ * abortFetch changes, and on unmount.
  */
 export function DynamicList(props: DynamicListProps) {
   const {

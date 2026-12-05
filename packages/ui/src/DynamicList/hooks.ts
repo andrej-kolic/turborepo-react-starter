@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
-import type { ListStatus } from './index';
+
+export type ListStatus = 'idle' | 'loading' | 'aborted' | 'error' | 'done';
 
 type ListObserverOptions = {
   listStatus: ListStatus;
@@ -9,9 +10,10 @@ type ListObserverOptions = {
 
 /**
  * Watches the list container with an IntersectionObserver: shows items as they
- * scroll into view, and calls fetchNext when the trigger button does. On
- * unmount, disconnects the observer and calls abortFetch to cancel in-flight
- * loads. Returns the ref to put on the container.
+ * scroll into view, and calls fetchNext when the trigger button does. Rebuilds
+ * the observer whenever listStatus or abortFetch changes: each time, and on
+ * unmount, it disconnects the old one and calls abortFetch, which cancels an
+ * in-flight load. Returns the ref to put on the container.
  */
 export function useListObserver({
   listStatus,
