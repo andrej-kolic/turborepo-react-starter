@@ -9,6 +9,7 @@ paths:
 
 - Put code in the closest folder shared by everything that uses it: the
   component's folder, then the feature's, then `src/`.
+- A feature's components go in its `components/` folder.
 
 ## Components
 
