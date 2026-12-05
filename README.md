@@ -76,7 +76,7 @@ Every app builds for the `browserslist` query in the root `package.json`, `basel
 
 ## Documentation
 
-Docs about the starter itself live in `docs/template/`. The rest of `docs/` is free for the docs of the project you build from it.
+Docs about this template live in `docs/template/`. A repo made from it never adds its own text there: it syncs them from [`andrej-kolic/turborepo-react-starter`](https://github.com/andrej-kolic/turborepo-react-starter) and deletes the text about code it removed. Its own docs go in the rest of `docs/`. Why: [T0033-no-project-text-in-template-docs](docs/template/decisions/T0033-no-project-text-in-template-docs.md)
 
 - [`docs/template/features.md`](docs/template/features.md): everything the starter does for you
 - [`docs/template/remove-demos.md`](docs/template/remove-demos.md): remove the todo and showcase demos

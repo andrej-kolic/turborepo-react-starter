@@ -93,9 +93,9 @@ See root `README.md` and `package.json` scripts. Typical loop:
 
 ## Documentation map
 
-Docs about the starter itself live in `docs/template/`. Put docs for the project built from it in the rest of `docs/`, not in `docs/template/`.
+`docs/template/` holds the docs of the template repo, [`andrej-kolic/turborepo-react-starter`](https://github.com/andrej-kolic/turborepo-react-starter). A repo made from it never adds its own text to these files: it syncs them from the template repo, and deletes the text about code it removed, such as the demos ([`remove-demos.md`](docs/template/remove-demos.md)) or a bundler app. Its own docs go in the rest of `docs/`, such as `docs/<topic>.md`, `docs/decisions/` and `docs/test-ids.md`, listed in this map: [T0033-no-project-text-in-template-docs](docs/template/decisions/T0033-no-project-text-in-template-docs.md).
 
-Decision records: a decision about the starter goes in `docs/template/decisions/` as the next `T` number (`T0032-<slug>.md`); a copy's own go in `docs/decisions/` from `0001`. Every citation shows number and slug (`T0025-package-dependency-rules`), never the number alone. This replaces the decisions rule's record names and link format, here and in every copy: [T0031-starter-records-carry-t-prefix](docs/template/decisions/T0031-starter-records-carry-t-prefix.md).
+Decision records: a decision about the starter goes in `docs/template/decisions/` as the next `T` number (`T0034-<slug>.md`); a copy's own go in `docs/decisions/` from `0001`. Every citation shows number and slug (`T0025-package-dependency-rules`), never the number alone. This replaces the decisions rule's record names and link format, here and in every copy: [T0031-starter-records-carry-t-prefix](docs/template/decisions/T0031-starter-records-carry-t-prefix.md).
 
 | Doc                                                                                                | Purpose                                                                      |
 | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
