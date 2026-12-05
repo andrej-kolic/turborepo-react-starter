@@ -4,7 +4,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
 ## Add a page
 
-1. Create two files in `src/routes/`, and the page component in its feature's folder, `src/features/<feature>/`. [T0023-feature-folders-in-web](decisions/T0023-feature-folders-in-web.md). The route file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
+1. Create two files in `src/routes/`, and the page component in its feature's `components/` folder, `src/features/<feature>/components/`. [T0023-feature-folders-in-web](decisions/T0023-feature-folders-in-web.md). The route file name is the path: `contact.tsx` is `/contact`, `showcase/asset-imports.tsx` is `/showcase/asset-imports`, `index.tsx` is `/`.
 
    ```tsx
    // contact.tsx: in the main bundle; route options only, no component
@@ -16,7 +16,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
    ```tsx
    // contact.lazy.tsx: loads in its own file when the page opens
    import { createLazyFileRoute } from '@tanstack/react-router';
-   import { ContactPage } from '../features/contact/ContactPage';
+   import { ContactPage } from '../features/contact/components/ContactPage';
 
    export const Route = createLazyFileRoute('/contact')({
      component: ContactPage,
@@ -24,7 +24,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
    ```
 
    ```tsx
-   // features/contact/ContactPage.tsx: imported only by contact.lazy.tsx
+   // features/contact/components/ContactPage.tsx: imported only by contact.lazy.tsx
    import React from 'react';
 
    export function ContactPage(): React.JSX.Element {
@@ -44,7 +44,7 @@ Pages are [TanStack Router](https://tanstack.com/router) file-based routes in [`
 
    Commit `routeTree.gen.ts` with the route. `Verify: Code` fails when the committed file differs from a fresh one.
 
-3. Link to it with `<Link to="/contact">`; the menu is [`components/MainNav`](../../packages/web/src/components/MainNav/index.tsx). A demo page under `showcase/` goes in the showcase list instead, [`features/showcase/ShowcasePage.tsx`](../../packages/web/src/features/showcase/ShowcasePage.tsx). A link to a path that doesn't exist fails `pnpm check:type`.
+3. Link to it with `<Link to="/contact">`; the menu is [`components/MainNav`](../../packages/web/src/components/MainNav/index.tsx). A demo page under `showcase/` goes in the showcase list instead, [`features/showcase/components/ShowcasePage.tsx`](../../packages/web/src/features/showcase/components/ShowcasePage.tsx). A link to a path that doesn't exist fails `pnpm check:type`.
 
 4. Add the page's `data-testid` to `pages` in [`packages/web/src/tooling.ts`](../../packages/web/src/tooling.ts) and to the test ID registry: the [registry table](component-validation-contract.md#registry) in the template repo, `docs/test-ids.md` in a repo made from it. `pnpm check:page-split` then fails if the page's component ever lands in the main bundle.
 

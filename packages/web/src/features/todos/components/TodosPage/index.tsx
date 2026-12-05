@@ -4,12 +4,13 @@
  * that setting is on.
  */
 
-import React, { useActionState, useTransition } from 'react';
+import React, { useTransition } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import type { Todo } from '@repo/core';
-import { useSettings } from '../../stores/settings';
-import { todosQueryOptions } from './queries';
-import { useTodoMutations } from './hooks/use-todo-mutations';
+import { useSettings } from '../../../../stores/settings';
+import { todosQueryOptions } from '../../queries';
+import { useTodoMutations } from '../../hooks/use-todo-mutations';
+import { useAddTodoAction } from './hooks';
 
 export function TodosPage(): React.JSX.Element {
   const { data: todos } = useSuspenseQuery(todosQueryOptions);
@@ -18,16 +19,7 @@ export function TodosPage(): React.JSX.Element {
   const hideCompleted = useSettings((state) => state.hideCompleted);
   const [isSaving, startSaving] = useTransition();
 
-  const [, addTodo, isAdding] = useActionState(
-    async (_previous: null, formData: FormData) => {
-      const title = formData.get('title');
-      if (typeof title === 'string' && title.trim()) {
-        await add.mutateAsync(title.trim());
-      }
-      return null;
-    },
-    null,
-  );
+  const [addTodo, isAdding] = useAddTodoAction(add.mutateAsync);
 
   // The buttons stay disabled until the refetched list arrives. A rejected
   // change throws inside the transition, so the route's error screen shows.

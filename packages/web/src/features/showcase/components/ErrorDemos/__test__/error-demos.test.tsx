@@ -1,7 +1,7 @@
 import React from 'react';
 import { fireEvent, screen, render } from '@testing-library/react';
 import { ErrorDemos } from '..';
-import { AppErrorBoundary } from '../../../../components/AppErrorBoundary';
+import { AppErrorBoundary } from '../../../../../components/AppErrorBoundary';
 import { AppErrorThrower } from '../../AppErrorThrower';
 
 function renderInApp() {

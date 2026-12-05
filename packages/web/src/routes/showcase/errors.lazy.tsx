@@ -4,7 +4,7 @@
  */
 
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { ErrorDemos } from '../../features/showcase/ErrorDemos';
+import { ErrorDemos } from '../../features/showcase/components/ErrorDemos';
 
 export const Route = createLazyFileRoute('/showcase/errors')({
   component: ErrorDemos,

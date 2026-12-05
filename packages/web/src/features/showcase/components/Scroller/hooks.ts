@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCursorFetcher, type Fetcher } from '../hooks/use-cursor-fetcher';
+import { useCursorFetcher, type Fetcher } from '../../hooks/use-cursor-fetcher';
 
 const PAGE_SIZE = 10;
 const TOTAL_ITEMS = 22;

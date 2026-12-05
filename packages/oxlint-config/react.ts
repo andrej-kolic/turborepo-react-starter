@@ -17,6 +17,9 @@ export const reactRestrictedImportPaths = [
  * Shared oxlint config for React packages: the base config plus React and
  * accessibility rules.
  */
+// No rule checks component size or which folder may import which: an agent
+// rule says where React code goes.
+// docs/template/decisions/T0034-component-architecture-by-agent-rule.md
 export default defineConfig({
   ...base,
   plugins: [...(base.plugins ?? []), 'react', 'jsx-a11y'],

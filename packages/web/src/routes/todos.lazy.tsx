@@ -4,7 +4,7 @@
  */
 
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { TodosPage } from '../features/todos/TodosPage';
+import { TodosPage } from '../features/todos/components/TodosPage';
 
 export const Route = createLazyFileRoute('/todos')({
   component: TodosPage,
