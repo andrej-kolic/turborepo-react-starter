@@ -88,9 +88,10 @@ jobs:
         #   "site_name": "turborepo-react-starter",
         #   "deploy_id": "672197a700d5efd972e83103",
         #   "deploy_url": "https://672197a700d5efd972e83103--turborepo-react-starter.netlify.app",
-        #   "logs": "https://app.netlify.com/sites/turborepo-react-starter/deploys/672197a700d5efd972e83103",
+        #   "logs": "https://app.netlify.com/projects/turborepo-react-starter/deploys/672197a700d5efd972e83103",
         #   "url": "https://turborepo-react-starter.netlify.app"
         # }
+        # `url`, the site's address, is there only for production; jq prints null for a draft.
 
       - name: Generate URLs
         id: generate_urls
