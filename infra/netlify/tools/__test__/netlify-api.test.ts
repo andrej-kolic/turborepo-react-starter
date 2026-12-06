@@ -38,6 +38,7 @@ function fakeNetlify({
   const calls: Call[] = [];
   const response = {
     id: DEPLOY,
+    site_id: SITE,
     name: 'demo',
     admin_url: 'https://app.netlify.com/projects/demo',
     deploy_ssl_url: `https://${DEPLOY}--demo.netlify.app`,
@@ -184,18 +185,28 @@ describe('deployToNetlify', () => {
     fakeNetlify({ required: [] });
 
     await expect(deploy(true)).resolves.toEqual({
+      site_id: SITE,
       site_name: 'demo',
       deploy_id: DEPLOY,
       deploy_url: `https://${DEPLOY}--demo.netlify.app`,
-      url: 'https://demo.netlify.app',
       logs: `https://app.netlify.com/projects/demo/deploys/${DEPLOY}`,
+      function_logs: 'https://app.netlify.com/projects/demo/logs/functions',
+      edge_function_logs:
+        'https://app.netlify.com/projects/demo/logs/edge-functions',
+      url: 'https://demo.netlify.app',
     });
   });
 
-  it('leaves out the site address for a draft, which does not change it', async () => {
+  it('scopes a draft’s function logs to the deploy and leaves out the site address', async () => {
     fakeNetlify({ required: [] });
 
-    await expect(deploy()).resolves.not.toHaveProperty('url');
+    const output = await deploy();
+
+    expect(output).not.toHaveProperty('url');
+    expect(output).toMatchObject({
+      function_logs: `https://app.netlify.com/projects/demo/logs/functions?scope=deploy:${DEPLOY}`,
+      edge_function_logs: `https://app.netlify.com/projects/demo/logs/edge-functions?scope=deployid:${DEPLOY}`,
+    });
   });
 
   it('uploads at most 5 files at once', async () => {

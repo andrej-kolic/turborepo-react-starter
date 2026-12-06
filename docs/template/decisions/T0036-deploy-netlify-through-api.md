@@ -12,7 +12,7 @@ The Netlify deploy ran `netlify deploy` from `netlify-cli`, a dev dependency of 
 - `infra/netlify/tools/deploy-to-netlify.ts <dist-dir> [--prod]` deploys with Netlify's file digest API through Node's `fetch`; Node runs the TypeScript file directly. It sends the SHA-1 of every file, uploads only the files Netlify asks for, and waits until the deploy is `ready`. Without `--prod` the deploy is a draft.
 - A request is retried up to 5 times, as `@netlify/api` 15 does: a 429 after the time in `X-RateLimit-Reset`, and a GET or PUT also after a dropped connection or a 5xx. A POST is not repeated on a 5xx, since it could create a second deploy.
 - `_headers` and `_redirects` are uploaded as plain files, and Netlify applies them. Checked with a draft deploy on 2026-12-06: `/assets/x.js` got `cache-control: public,max-age=31536000,immutable`, `/about` returned `index.html` with 200, and `/_headers` returned 404.
-- It writes `deploy_output.json` with `site_name`, `deploy_id`, `deploy_url`, `logs` and, for production only, `url`, as netlify-cli did: the fields the `Deploy: Netlify` workflow reads.
+- It writes `deploy_output.json` with the fields `netlify deploy --json` wrote, `url` for production only, so the `Deploy: Netlify` workflow reads it as before.
 - `netlify-cli` is removed.
 
 ## Rejected

@@ -5,9 +5,9 @@
  * Usage:
  *   node tools/deploy-to-netlify.ts <dist-dir> [--prod]
  *
- * Without --prod it makes a draft deploy at its own address. Prints
- * `{ site_name, deploy_id, deploy_url, url, logs }` on stdout, `url` only with
- * --prod, and progress on stderr.
+ * Without --prod it makes a draft deploy at its own address. Prints the
+ * fields `netlify deploy --json` wrote (`deploy_url`, `logs`, …; `url` only
+ * with --prod) on stdout, and progress on stderr.
  * Node runs the TypeScript itself by stripping the types.
  */
 

@@ -16,6 +16,7 @@ const UPLOAD_CONCURRENCY = 5;
 
 type Deploy = {
   id: string;
+  site_id?: string;
   name?: string;
   state?: string;
   error_message?: string;
@@ -33,11 +34,14 @@ type Deploy = {
  * netlify-cli did: a draft doesn't change that address.
  */
 export type DeployOutput = {
+  site_id: string;
   site_name: string;
   deploy_id: string;
   deploy_url: string;
-  url?: string;
   logs: string;
+  function_logs: string;
+  edge_function_logs: string;
+  url?: string;
 };
 
 /**
@@ -193,8 +197,7 @@ async function waitFor(
  *
  * @param production true updates the live site; false makes a draft deploy at
  * its own address
- * @returns the site's name, the deploy's ID, its own address, its log page
- * and, for a production deploy, the site's address
+ * @returns the fields `netlify deploy --json` wrote: see DeployOutput
  */
 export async function deployToNetlify({
   distDir,
@@ -247,11 +250,16 @@ export async function deployToNetlify({
   await Promise.all(Array.from({ length: UPLOAD_CONCURRENCY }, uploadWorker));
 
   const ready = await waitFor(token, siteId, created.id, READY_STATES);
+  const adminUrl = ready.admin_url ?? '';
+  // A draft's function logs are scoped to the deploy, as in netlify-cli.
   return {
+    site_id: ready.site_id ?? siteId,
     site_name: ready.name ?? '',
     deploy_id: ready.id,
     deploy_url: ready.deploy_ssl_url ?? ready.deploy_url ?? '',
+    logs: `${adminUrl}/deploys/${ready.id}`,
+    function_logs: `${adminUrl}/logs/functions${production ? '' : `?scope=deploy:${ready.id}`}`,
+    edge_function_logs: `${adminUrl}/logs/edge-functions${production ? '' : `?scope=deployid:${ready.id}`}`,
     ...(production && { url: ready.ssl_url ?? ready.url ?? '' }),
-    logs: `${ready.admin_url ?? ''}/deploys/${ready.id}`,
   };
 }
