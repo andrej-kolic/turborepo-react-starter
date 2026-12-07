@@ -9,18 +9,18 @@ const DTO = {
 };
 
 describe('toTodo', () => {
-  it('renames the fields and reads the date', () => {
+  it('renames the fields and turns the date into milliseconds', () => {
     expect(toTodo(DTO)).toEqual({
       id: '1',
       title: 'Buy milk',
       done: true,
-      createdAt: new Date('2026-11-20T10:00:00.000Z'),
+      createdAt: 1795168800000,
     });
   });
 });
 
 describe('todoSchema', () => {
-  it('reads back a todo saved as JSON, date included', () => {
+  it('reads back a todo saved as JSON unchanged', () => {
     const todo = toTodo(DTO);
 
     expect(todoSchema.parse(JSON.parse(JSON.stringify(todo)))).toEqual(todo);
