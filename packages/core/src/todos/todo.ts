@@ -6,14 +6,15 @@
 import * as z from 'zod';
 import type { TodoDto } from './dto';
 
-// z.coerce.date() also reads the ISO string JSON.stringify writes, so a saved
-// query cache can be read back.
+// createdAt is milliseconds since 1970, not a Date: TanStack Query keeps an
+// unchanged row across reloads only when its fields are plain data, and a Date
+// is a new object every time. Why: T0038-core-models-hold-plain-data.
 export const todoSchema = z
   .object({
     id: z.string(),
     title: z.string(),
     done: z.boolean(),
-    createdAt: z.coerce.date(),
+    createdAt: z.number(),
   })
   .readonly();
 
@@ -25,7 +26,7 @@ export function toTodo(dto: TodoDto): Todo {
     id: dto.id,
     title: dto.title,
     done: dto.is_done,
-    createdAt: dto.created_at,
+    createdAt: Date.parse(dto.created_at),
   });
 }
 

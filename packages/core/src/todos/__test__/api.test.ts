@@ -34,7 +34,7 @@ describe('getTodos', () => {
       id: '1',
       title: 'Buy milk',
       done: true,
-      createdAt: new Date('2026-11-20T10:00:00.000Z'),
+      createdAt: 1795168800000,
     });
   });
 
@@ -67,7 +67,7 @@ describe('createTodo', () => {
     const todo = await createTodo(BASE_URL, 'Book flights');
 
     expect(todo).toMatchObject({ title: 'Book flights', done: false });
-    expect(todo.createdAt).toBeInstanceOf(Date);
+    expect(todo.createdAt).toBeTypeOf('number');
     expect(await getTodos(BASE_URL)).toContainEqual(todo);
   });
 

@@ -59,6 +59,15 @@ describe('todoQueries.list', () => {
     expect(client.getQueryData(todoKeys.list(BASE_URL))).toBe(todos);
   });
 
+  it('keeps the same todo objects when a reload returns unchanged data', async () => {
+    const before = await client.query(todoQueries.list(BASE_URL));
+
+    await client.refetchQueries({ queryKey: todoKeys.list(BASE_URL) });
+
+    const after = client.getQueryData(todoKeys.list(BASE_URL));
+    expect(after).toBe(before);
+  });
+
   it('loads the list from a second API instead of reusing the first one', async () => {
     const otherUrl = 'http://localhost/other-api';
     server.use(http.get(`${otherUrl}/todos`, () => HttpResponse.json([])));
