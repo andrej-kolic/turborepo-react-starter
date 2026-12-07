@@ -1,5 +1,6 @@
 /**
- * The API's base URL, passed to every `@repo/core` API function:
+ * The API's base URL, passed to every `@repo/core` API function, query and
+ * mutation:
  * `APP_REACT_API_URL`, or `/api` on the app's own address when that is "mock",
  * which the mocked API answers (`app/optional-features.ts`).
  */

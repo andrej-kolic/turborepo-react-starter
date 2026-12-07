@@ -5,12 +5,16 @@
  */
 
 import { createFileRoute } from '@tanstack/react-router';
-import { todosQueryOptions } from '../features/todos/queries';
+import { todoQueries } from '@repo/core';
+import { apiBaseUrl } from '../config/api';
 
 export const Route = createFileRoute('/todos')({
   // 'static': use the cached list whenever there is one; TodosPage refetches
   // it when it goes stale. query() doesn't retry, so a failed load shows the
   // error screen at once.
   loader: ({ context: { queryClient } }) =>
-    queryClient.query({ ...todosQueryOptions, staleTime: 'static' }),
+    queryClient.query({
+      ...todoQueries.list(apiBaseUrl),
+      staleTime: 'static',
+    }),
 });
