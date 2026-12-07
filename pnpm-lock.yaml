@@ -189,6 +189,12 @@ catalogs:
     '@size-limit/file':
       specifier: 14.3.0
       version: 14.3.0
+    '@tanstack/query-core':
+      specifier: 5.108.5
+      version: 5.108.5
+    '@tanstack/react-query':
+      specifier: 5.108.5
+      version: 5.108.5
     '@testing-library/dom':
       specifier: 10.4.2
       version: 10.4.2
@@ -635,6 +641,9 @@ importers:
       '@msw/data':
         specifier: 1.1.9
         version: 1.1.9
+      '@tanstack/query-core':
+        specifier: 'catalog:'
+        version: 5.108.5
       msw:
         specifier: 'catalog:'
         version: 3.0.9(@types/node@26.6.11)(supports-color@7.2.0)(typescript@7.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -795,7 +804,7 @@ importers:
         specifier: 11.23.0
         version: 11.23.0(react@19.3.1)
       '@tanstack/react-query':
-        specifier: 5.108.5
+        specifier: 'catalog:'
         version: 5.108.5(@types/react@19.3.3)(react@19.3.1)
       '@tanstack/react-router':
         specifier: 1.170.46

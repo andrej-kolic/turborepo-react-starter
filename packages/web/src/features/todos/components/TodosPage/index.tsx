@@ -6,13 +6,13 @@
 
 import React, { useTransition } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import type { Todo } from '@repo/core';
+import { todoQueries, type Todo } from '@repo/core';
+import { apiBaseUrl } from '../../../../config/api';
 import { useSettings } from '../../../../stores/settings';
-import { todosQueryOptions } from '../../queries';
 import { useAddTodoAction, useTodoMutations } from './hooks';
 
 export function TodosPage(): React.JSX.Element {
-  const { data: todos } = useSuspenseQuery(todosQueryOptions);
+  const { data: todos } = useSuspenseQuery(todoQueries.list(apiBaseUrl));
   const { add, toggle, remove } = useTodoMutations();
   const username = useSettings((state) => state.username);
   const hideCompleted = useSettings((state) => state.hideCompleted);
