@@ -5,7 +5,7 @@
  *
  * ```ts
  * const log = getLogger('core:todos:api');
- * // → [debug] core:todos:api saving todo 42
+ * // → [debug] [core:todos:api] saving todo 42
  * log.debug('saving todo', todo.id);
  * ```
  */
@@ -51,7 +51,7 @@ type Logger = Record<LogRecord['level'], (...args: unknown[]) => void>;
 
 /**
  * Writes a record to the console, prefixed with its level and logger name:
- * `[debug] core:todos:api saving todo 42`, with the console method of its
+ * `[debug] [core:todos:api] saving todo 42`, with the console method of its
  * level. Chrome shows `debug` only with "Verbose" ticked in the console's
  * level filter. In Node, `warn` and `error` go to stderr and `debug` and
  * `info` to stdout.
@@ -60,7 +60,7 @@ export const consoleAppender: Appender = ({ level, name, args }) => {
   // Looked up on every call, not bound once: Sentry replaces the console
   // methods when it loads, and a bound method would bypass it.
   // oxlint-disable-next-line no-console -- the one place that writes to it
-  console[level](`[${level}] ${name}`, ...args);
+  console[level](`[${level}] [${name}]`, ...args);
 };
 
 const DEFAULT_OPTIONS: LoggingOptions = {
