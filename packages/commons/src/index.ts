@@ -1,3 +1,4 @@
+// demo: consistent-type-definitions warning example
 export type CustomType = {
   _type: 'test';
 };
