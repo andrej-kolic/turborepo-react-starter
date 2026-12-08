@@ -1,3 +1,4 @@
+import { configureLogging, type LogRecord } from '@repo/commons';
 import { http, HttpResponse } from 'msw';
 import {
   afterAll,
@@ -80,6 +81,9 @@ describe('createTodo', () => {
 });
 
 describe('updateTodo', () => {
+  // Back to vitest.setup.ts's level, even when a test fails before resetting.
+  afterEach(() => configureLogging({ level: 'silent' }));
+
   it('saves the done state, which the next list shows', async () => {
     const [, plants] = await getTodos(BASE_URL);
     if (!plants) throw new Error('missing sample todo');
@@ -97,6 +101,27 @@ describe('updateTodo', () => {
     await expect(updateTodo(BASE_URL, { ...milk, id: '99' })).rejects.toThrow(
       'PATCH /todos/99 failed with HTTP 404',
     );
+  });
+
+  it('logs an error with the id when the save fails', async () => {
+    const records: LogRecord[] = [];
+    configureLogging({
+      level: 'silent',
+      levels: { 'core:todos:save': 'error' },
+      appenders: [(record) => records.push(record)],
+    });
+    const [milk] = await getTodos(BASE_URL);
+    if (!milk) throw new Error('missing sample todo');
+
+    await updateTodo(BASE_URL, { ...milk, id: '99' }).catch(() => {});
+
+    expect(records).toMatchObject([
+      {
+        level: 'error',
+        name: 'core:todos:save',
+        args: ['saving todo failed', '99', expect.any(Error)],
+      },
+    ]);
   });
 });
 

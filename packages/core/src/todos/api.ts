@@ -4,9 +4,12 @@
  * `/api`: Node has no page address to resolve a relative one against.
  */
 
+import { getLogger } from '@repo/commons';
 import * as z from 'zod';
 import { todoDtoSchema } from './dto';
 import { toTodo, type Todo } from './todo';
+
+const saveLog = getLogger('core:todos:save');
 
 async function request(
   baseUrl: string,
@@ -53,20 +56,29 @@ export async function createTodo(
 }
 
 /**
- * Saves a todo's title and done state.
+ * Saves a todo's title and done state. Logs the failure as an error before
+ * throwing it.
  * @throws when the request fails, including when no todo has its id, or the
  *   response is not a todo
  */
 export async function updateTodo(baseUrl: string, todo: Todo): Promise<Todo> {
-  const response = await request(
-    baseUrl,
-    `/todos/${encodeURIComponent(todo.id)}`,
-    {
-      method: 'PATCH',
-      body: JSON.stringify({ title: todo.title, is_done: todo.done }),
-    },
-  );
-  return toTodo(todoDtoSchema.parse(await response.json()));
+  saveLog.debug('saving todo', todo.id);
+  try {
+    const response = await request(
+      baseUrl,
+      `/todos/${encodeURIComponent(todo.id)}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ title: todo.title, is_done: todo.done }),
+      },
+    );
+    const saved = toTodo(todoDtoSchema.parse(await response.json()));
+    saveLog.debug('saved todo', saved.id);
+    return saved;
+  } catch (error) {
+    saveLog.error('saving todo failed', todo.id, error);
+    throw error;
+  }
 }
 
 /**
