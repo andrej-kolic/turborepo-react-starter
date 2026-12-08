@@ -14,7 +14,6 @@ async function fetchPage(result: { current: ReturnType<typeof useScroller> }) {
 describe('useScroller', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.spyOn(console, 'log').mockImplementation(() => {});
   });
 
   afterEach(() => {

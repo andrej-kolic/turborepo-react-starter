@@ -1,6 +1,9 @@
+import { getLogger } from '@repo/commons';
 import type { RootOptions } from 'react-dom/client';
 import { apiBaseUrl } from '../config/api';
 import { errorReportingHandlers } from '../error-reporting';
+
+const log = getLogger('web:app:optional-features');
 
 /**
  * `createRoot` options that report React's caught, uncaught and recoverable
@@ -30,6 +33,6 @@ if (import.meta.env.APP_REACT_API_URL === 'mock') {
   } catch (error) {
     // An error here would stop the apps from rendering; caught, only the pages
     // that call the API fail.
-    console.error('The mocked API did not start:', error);
+    log.error('The mocked API did not start:', error);
   }
 }

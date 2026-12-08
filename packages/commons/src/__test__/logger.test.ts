@@ -27,7 +27,7 @@ describe('getLogger', () => {
 
     expect(info).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith(
-      '[warn] core:todos',
+      '[warn] [core:todos]',
       'slow response',
       1200,
     );
@@ -43,7 +43,7 @@ describe('getLogger', () => {
     log.warn('slow response');
 
     expect(info).not.toHaveBeenCalled();
-    expect(warn).toHaveBeenCalledWith('[warn] core:todos', 'slow response');
+    expect(warn).toHaveBeenCalledWith('[warn] [core:todos]', 'slow response');
   });
 
   it('should pass a record with level, name and arguments to each appender', () => {
@@ -126,7 +126,7 @@ describe('consoleAppender', () => {
 
     consoleAppender({ level: 'error', name: 'core', args: ['failed', 42] });
 
-    expect(error).toHaveBeenCalledWith('[error] core', 'failed', 42);
+    expect(error).toHaveBeenCalledWith('[error] [core]', 'failed', 42);
   });
 
   it('should write debug with console.debug, so the console can filter it', () => {
@@ -134,7 +134,7 @@ describe('consoleAppender', () => {
 
     consoleAppender({ level: 'debug', name: 'core', args: ['saving', 42] });
 
-    expect(debug).toHaveBeenCalledWith('[debug] core', 'saving', 42);
+    expect(debug).toHaveBeenCalledWith('[debug] [core]', 'saving', 42);
   });
 
   it('should call a console method replaced after it loads, as Sentry does', () => {
@@ -145,7 +145,7 @@ describe('consoleAppender', () => {
 
     consoleAppender({ level: 'warn', name: 'core', args: ['second'] });
 
-    expect(replaced).toHaveBeenCalledWith('[warn] core', 'second');
+    expect(replaced).toHaveBeenCalledWith('[warn] [core]', 'second');
   });
 });
 

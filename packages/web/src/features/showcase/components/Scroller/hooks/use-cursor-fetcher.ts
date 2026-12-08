@@ -1,4 +1,7 @@
+import { getLogger } from '@repo/commons';
 import { useCallback, useState } from 'react';
+
+const log = getLogger('web:showcase:use-cursor-fetcher');
 
 export type FetchResult<T, C> = {
   items: T[];
@@ -52,7 +55,7 @@ export const useCursorFetcher = <T, C>(
   });
 
   const fetchNext = useCallback(async () => {
-    console.log('* fetchNext called:', state);
+    log.debug('fetchNext called', state);
 
     if (state.status == 'loading' || state.status === 'done') {
       return;
@@ -77,7 +80,7 @@ export const useCursorFetcher = <T, C>(
       );
       const newItems = [...state.items, ...data.items];
 
-      // console.log('* fetchNext succeeded:', data, newItems);
+      // log.debug('fetchNext succeeded', data, newItems);
 
       if (data.nextCursor === null) {
         setState({ status: 'done', items: newItems });
@@ -90,7 +93,7 @@ export const useCursorFetcher = <T, C>(
       }
     } catch (e) {
       if (e instanceof Error && e.name === 'AbortError') {
-        // console.log('* catch aborted');
+        log.debug('fetchNext aborted');
         setState({
           status: 'aborted',
           items: previousState.items,
@@ -98,7 +101,7 @@ export const useCursorFetcher = <T, C>(
         });
         return;
       }
-      console.error(e);
+      log.error(e);
       setState({
         status: 'error',
         items: state.items,
@@ -109,7 +112,7 @@ export const useCursorFetcher = <T, C>(
   }, [fetch, pageSize, state]);
 
   const abortFetch = useCallback(() => {
-    console.log('* abortFetch called:', state);
+    log.debug('abortFetch called', state);
     if (state.status !== 'loading') {
       return;
     }

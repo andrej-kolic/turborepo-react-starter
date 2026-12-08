@@ -326,6 +326,9 @@ importers:
 
   apps/ui-storybook:
     dependencies:
+      '@repo/commons':
+        specifier: workspace:*
+        version: link:../../packages/commons
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -751,13 +754,14 @@ importers:
   packages/typescript-config: {}
 
   packages/ui:
+    dependencies:
+      '@repo/commons':
+        specifier: workspace:*
+        version: link:../commons
     devDependencies:
       '@repo/client-types':
         specifier: workspace:*
         version: link:../client-types
-      '@repo/commons':
-        specifier: workspace:*
-        version: link:../commons
       '@repo/oxlint-config':
         specifier: workspace:*
         version: link:../oxlint-config
