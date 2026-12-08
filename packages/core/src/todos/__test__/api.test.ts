@@ -81,9 +81,6 @@ describe('createTodo', () => {
 });
 
 describe('updateTodo', () => {
-  // Back to vitest.setup.ts's level, even when a test fails before resetting.
-  afterEach(() => configureLogging({ level: 'silent' }));
-
   it('saves the done state, which the next list shows', async () => {
     const [, plants] = await getTodos(BASE_URL);
     if (!plants) throw new Error('missing sample todo');
@@ -101,27 +98,6 @@ describe('updateTodo', () => {
     await expect(updateTodo(BASE_URL, { ...milk, id: '99' })).rejects.toThrow(
       'PATCH /todos/99 failed with HTTP 404',
     );
-  });
-
-  it('logs an error with the id when the save fails', async () => {
-    const records: LogRecord[] = [];
-    configureLogging({
-      level: 'silent',
-      levels: { 'core:todos:save': 'error' },
-      appenders: [(record) => records.push(record)],
-    });
-    const [milk] = await getTodos(BASE_URL);
-    if (!milk) throw new Error('missing sample todo');
-
-    await updateTodo(BASE_URL, { ...milk, id: '99' }).catch(() => {});
-
-    expect(records).toMatchObject([
-      {
-        level: 'error',
-        name: 'core:todos:save',
-        args: ['saving todo failed', '99', expect.any(Error)],
-      },
-    ]);
   });
 });
 
@@ -210,5 +186,43 @@ describe('resetTodos', () => {
         { id: '1', title: 'Pack', is_done: false, created_at: 'yesterday' },
       ]),
     ).rejects.toThrow('Failed to execute "createMany"');
+  });
+});
+
+describe('logging', () => {
+  let records: LogRecord[];
+  beforeEach(() => {
+    records = [];
+    configureLogging({
+      level: 'silent',
+      levels: { 'core:todos:api': 'debug' },
+      appenders: [(record) => records.push(record)],
+    });
+  });
+  // Back to vitest.setup.ts's level, even when a test fails before resetting.
+  afterEach(() => configureLogging({ level: 'silent' }));
+
+  it('logs the start and end of a save as debug, with the id', async () => {
+    const [milk] = await getTodos(BASE_URL);
+    if (!milk) throw new Error('missing sample todo');
+    records = [];
+
+    await updateTodo(BASE_URL, toggleDone(milk));
+
+    expect(records.map(({ level, args }) => [level, ...args])).toEqual([
+      ['debug', 'saving todo', '1'],
+      ['debug', 'saved todo', '1'],
+    ]);
+  });
+
+  it('logs a failed request as an error, with method, path and status', async () => {
+    await deleteTodo(BASE_URL, '99').catch(() => {});
+
+    expect(records.filter(({ level }) => level === 'error')).toMatchObject([
+      {
+        name: 'core:todos:api',
+        args: ['DELETE /todos/99 failed with HTTP 404'],
+      },
+    ]);
   });
 });

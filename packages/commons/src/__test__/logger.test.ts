@@ -54,11 +54,11 @@ describe('getLogger', () => {
       appenders: [first.appender, second.appender],
     });
 
-    getLogger('core:todos:save').debug('saving todo', '42');
+    getLogger('core:todos:api').debug('saving todo', '42');
 
     const record = {
       level: 'debug',
-      name: 'core:todos:save',
+      name: 'core:todos:api',
       args: ['saving todo', '42'],
     };
     expect(first.records).toEqual([record]);
@@ -95,7 +95,7 @@ describe('getLogger', () => {
       appenders: [appender],
     });
 
-    getLogger('core:todos:save').debug('todos');
+    getLogger('core:todos:api').debug('todos');
     getLogger('core:settings').debug('settings, hidden');
     getLogger('core:settings').info('settings');
     getLogger('core:todosX').debug('todosX, hidden');

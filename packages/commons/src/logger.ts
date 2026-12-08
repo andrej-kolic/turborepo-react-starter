@@ -4,8 +4,8 @@
  * point; until then every logger logs `warn` and `error` to the console.
  *
  * ```ts
- * const log = getLogger('core:todos:save');
- * // → [debug] core:todos:save saving todo 42
+ * const log = getLogger('core:todos:api');
+ * // → [debug] core:todos:api saving todo 42
  * log.debug('saving todo', todo.id);
  * ```
  */
@@ -24,7 +24,7 @@ export type Level = keyof typeof RANKS;
 
 /**
  * One log call, such as
- * `{ level: 'debug', name: 'core:todos:save', args: ['saving todo', '42'] }`.
+ * `{ level: 'debug', name: 'core:todos:api', args: ['saving todo', '42'] }`.
  */
 export type LogRecord = {
   level: Exclude<Level, 'silent'>;
@@ -41,7 +41,7 @@ type LoggingOptions = {
   /**
    * Levels by logger name prefix, such as
    * `{ 'core:todos': 'debug', core: 'info' }`. The longest matching prefix
-   * wins: `core:todos` sets `core:todos:save` too, but not `core:todosX`.
+   * wins: `core:todos` sets `core:todos:api` too, but not `core:todosX`.
    */
   levels: Readonly<Record<string, Level>>;
   appenders: readonly Appender[];
@@ -51,7 +51,7 @@ type Logger = Record<LogRecord['level'], (...args: unknown[]) => void>;
 
 /**
  * Writes a record to the console, prefixed with its level and logger name:
- * `[debug] core:todos:save saving todo 42`, with the console method of its
+ * `[debug] core:todos:api saving todo 42`, with the console method of its
  * level. Chrome shows `debug` only with "Verbose" ticked in the console's
  * level filter. In Node, `warn` and `error` go to stderr and `debug` and
  * `info` to stdout.
@@ -96,7 +96,7 @@ function levelOf(name: string): Level {
 }
 
 /**
- * A logger whose name, such as `core:todos:save`, says where it logs from.
+ * A logger whose name, such as `core:todos:api`, says where it logs from.
  * Its level is looked up on every call, so it may be created at module load,
  * before the client calls `configureLogging`.
  */

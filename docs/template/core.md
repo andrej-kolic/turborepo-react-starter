@@ -55,12 +55,12 @@ A client in Node, such as a CLI or an MCP server, sets `gcTime` in its `QueryCli
 
 ## Log from `core`
 
-Log with a logger from `@repo/commons`, never `console`, named `core:<feature>:<flow>`: `getLogger('core:todos:save').debug('saving todo', todo.id)` prints `[debug] core:todos:save saving todo 42`; in Chrome, tick "Verbose" in the console's level filter to see `debug` lines. Example: [`todos/api.ts`](../../packages/core/src/todos/api.ts). Why: [T0039-logger-in-commons](decisions/T0039-logger-in-commons.md).
+Log with a logger from `@repo/commons`, never `console`, one per file, named `core:<feature>:<file>`: `getLogger('core:<feature>:<file>').debug('saving', id)` prints `[debug] core:<feature>:<file> saving 42`; in Chrome, tick "Verbose" in the console's level filter to see `debug` lines. Example: [`todos/api.ts`](../../packages/core/src/todos/api.ts). Why: [T0039-logger-in-commons](decisions/T0039-logger-in-commons.md).
 
 The web app sets levels in code, in `DEV_LEVELS` of [`app/logging.ts`](../../packages/web/src/app/logging.ts): `core` logs `debug` in dev; everything else logs `info` in dev and `warn` in production. To trace a flow on any build without a code change, run this in the browser console and reload; the longest matching name wins:
 
 ```js
-localStorage.logLevels = 'core:todos=debug,core=info';
+localStorage.logLevels = 'core:<feature>=debug,core=info';
 ```
 
 ## Use it in the web app

@@ -9,7 +9,7 @@
 
 ## Decision
 
-- [`commons/src/logger.ts`](../../../packages/commons/src/logger.ts), with no dependency: named loggers (`core:todos:save`), levels `debug` to `silent`, the longest matching name prefix sets the level.
+- [`commons/src/logger.ts`](../../../packages/commons/src/logger.ts), with no dependency: named loggers, one per file (`core:todos:api`), levels `debug` to `silent`, the longest matching name prefix sets the level.
 - Each client calls `configureLogging` at its entry point with levels from its own source, as one string (`core:todos=debug,core=info`): web sets dev levels in code (`DEV_LEVELS`) and reads `localStorage.logLevels` over them in every build, a CLI or MCP server a `LOG_LEVELS` env variable. Until then, loggers log `warn` and up.
 - `consoleAppender` looks up the `console` method on every call, so Sentry's breadcrumbs record each message. Each level uses its own method, `debug` included, so the browser console's level filter works on them; Chrome shows `debug` only with "Verbose" ticked.
 - `commons` gets `core`'s platform limits: tsconfig `lib` and `types`, and the lint ban on worker globals.
