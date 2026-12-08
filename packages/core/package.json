@@ -17,6 +17,7 @@
     "check:type": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
   },
   "dependencies": {
+    "@repo/commons": "workspace:*",
     "@msw/data": "1.1.9",
     "@tanstack/query-core": "catalog:",
     "msw": "catalog:",

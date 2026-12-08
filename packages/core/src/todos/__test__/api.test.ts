@@ -1,3 +1,4 @@
+import { configureLogging, type LogRecord } from '@repo/commons';
 import { http, HttpResponse } from 'msw';
 import {
   afterAll,
@@ -185,5 +186,43 @@ describe('resetTodos', () => {
         { id: '1', title: 'Pack', is_done: false, created_at: 'yesterday' },
       ]),
     ).rejects.toThrow('Failed to execute "createMany"');
+  });
+});
+
+describe('logging', () => {
+  let records: LogRecord[];
+  beforeEach(() => {
+    records = [];
+    configureLogging({
+      level: 'silent',
+      levels: { 'core:todos:api': 'debug' },
+      appenders: [(record) => records.push(record)],
+    });
+  });
+  // Back to vitest.setup.ts's level, even when a test fails before resetting.
+  afterEach(() => configureLogging({ level: 'silent' }));
+
+  it('logs the start and end of a save as debug, with the id', async () => {
+    const [milk] = await getTodos(BASE_URL);
+    if (!milk) throw new Error('missing sample todo');
+    records = [];
+
+    await updateTodo(BASE_URL, toggleDone(milk));
+
+    expect(records.map(({ level, args }) => [level, ...args])).toEqual([
+      ['debug', 'saving todo', '1'],
+      ['debug', 'saved todo', '1'],
+    ]);
+  });
+
+  it('logs a failed request as an error, with method, path and status', async () => {
+    await deleteTodo(BASE_URL, '99').catch(() => {});
+
+    expect(records.filter(({ level }) => level === 'error')).toMatchObject([
+      {
+        name: 'core:todos:api',
+        args: ['DELETE /todos/99 failed with HTTP 404'],
+      },
+    ]);
   });
 });
