@@ -142,8 +142,10 @@ const rspackConfig = (
         },
       }),
 
-      // Rspack drops @repo/commons' ignoreList mark, so Chrome's console would
-      // link logger messages to logger.ts; this sets the mark again.
+      // tsdown lists logger.ts in the ignoreList of @repo/commons' source map,
+      // but Rspack leaves that list out of the map it writes. Without it,
+      // Chrome's console links each log message to logger.ts instead of the
+      // line that logged it, so this plugin lists logger.ts again.
       // Why: docs/template/decisions/T0039-logger-in-commons.md
       ...(options.mode === 'development'
         ? [
