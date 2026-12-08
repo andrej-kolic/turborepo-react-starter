@@ -326,6 +326,9 @@ importers:
 
   apps/ui-storybook:
     dependencies:
+      '@repo/commons':
+        specifier: workspace:*
+        version: link:../../packages/commons
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
