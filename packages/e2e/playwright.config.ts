@@ -1,16 +1,10 @@
 import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
-import { readBuildProfile } from '@repo/dev-tools/config/environment';
-import { API_URL, IN_APP_MOCK } from './lib/api-url';
+import { IN_APP_MOCK } from './lib/api-url';
+import { PROFILE } from './lib/build-profile';
 import { resolvePreviewAppTarget } from './lib/resolve-preview-target';
 
 const target = resolvePreviewAppTarget();
-
-// The default is set here, not in the `e2e` script, because `playwright test`
-// run directly skips that script:
-// it would run both profiles' tests on a single build, one made with the
-// developer's `.env.local`.
-const profile = readBuildProfile() ?? 'bare';
 
 // If the app has the fake API built in, run only the tests tagged @in-app-mock.
 // Otherwise run all the others.
@@ -44,7 +38,7 @@ export default defineConfig({
       grepInvert: never,
       use: { ...devices['Desktop Chrome'] },
     },
-  ].filter(({ name }) => name === profile),
+  ].filter(({ name }) => name === PROFILE),
   // Builds the app and starts it. Turbo's `preview` task runs `build` first.
   // Never an already running preview, which may be another profile's build.
   // TARGET_URL means a preview is up.
@@ -53,7 +47,9 @@ export default defineConfig({
     : {
         command: 'pnpm preview:app',
         cwd: resolve(import.meta.dirname, '../..'),
-        env: { BUILD_PROFILE: profile, APP_REACT_API_URL: API_URL },
+        // The build reads its API address from web's .env.profile; one set in
+        // the shell still reaches it.
+        env: { BUILD_PROFILE: PROFILE },
         url: target.url,
         reuseExistingServer: false,
         timeout: 300_000,
