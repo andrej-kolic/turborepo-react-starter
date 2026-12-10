@@ -6,6 +6,7 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
 
    ```bash
    rm -r packages/web/src/features/todos packages/web/src/features/showcase \
+     packages/web/src/pages/todos packages/web/src/pages/showcase* \
      packages/web/src/routes/showcase packages/web/src/routes/todos.tsx \
      packages/web/src/routes/todos.lazy.tsx packages/core/src/todos \
      packages/web/public/readme.txt packages/web/public/images/image-file.svg

@@ -1,12 +1,12 @@
 /**
- * Asset imports page (`/showcase/asset-imports`): one card per way the app
- * loads an asset. It sits two levels deep, so opening it directly also checks
- * that asset URLs don't depend on the page's path.
+ * Asset imports page (`/showcase/asset-imports`): its component is in
+ * `pages/showcase-asset-imports/`, and importing it only here keeps it in its
+ * own file.
  */
 
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { ResourceCards } from '../../features/showcase/components/ResourceCards';
+import { AssetImportsPage } from '../../pages/showcase-asset-imports';
 
 export const Route = createLazyFileRoute('/showcase/asset-imports')({
-  component: ResourceCards,
+  component: AssetImportsPage,
 });
