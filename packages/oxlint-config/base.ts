@@ -1,9 +1,17 @@
+import { createRequire } from 'node:module';
 import { defineConfig } from 'oxlint';
+
+const require = createRequire(import.meta.url);
 
 /** Shared oxlint config for TypeScript packages without React. */
 export default defineConfig({
   plugins: ['typescript', 'unicorn', 'oxc', 'import'],
-  jsPlugins: ['eslint-plugin-turbo', '@stylistic/eslint-plugin'],
+  // Absolute paths: the editor LSP resolves plugins from the workspace
+  // folder, not from this package.
+  jsPlugins: [
+    require.resolve('eslint-plugin-turbo'),
+    require.resolve('@stylistic/eslint-plugin'),
+  ],
   categories: {
     correctness: 'error',
     suspicious: 'warn',

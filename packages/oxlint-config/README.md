@@ -8,6 +8,10 @@ Shared [oxlint](https://oxc.rs/docs/guide/usage/linter.html) configs. Each packa
 
 Type-aware rules run through the `--type-aware` flag in each package's `lint` script: oxlint rejects the `typeAware` option in a package config when it runs from the repo root, as lint-staged does.
 
+## Editor
+
+The oxc extension lints only open files, through a language server that finds a `jsPlugins` entry from the repo root, not from the config's package. pnpm installs the plugins only in the packages that depend on them, so a plugin given by name fails in the editor with `Cannot find module '@stylistic/eslint-plugin'`, while `pnpm lint` passes. Each config gives its plugins as full paths instead, from `require.resolve('<plugin>')`. A plugin added to a package's own config needs the same.
+
 ## Comment line length
 
 Every config fails a comment line longer than 80 characters, the same width oxfmt wraps code at. The rule is `@stylistic/max-len` from `@stylistic/eslint-plugin`, because oxlint has no line-length rule of its own.
