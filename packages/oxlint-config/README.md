@@ -6,7 +6,7 @@ Shared [oxlint](https://oxc.rs/docs/guide/usage/linter.html) configs. Each packa
 - `@repo/oxlint-config/react`: React packages.
 - `@repo/oxlint-config/cli`: Node CLI packages in plain JS: `base` with console output allowed and `turbo/no-undeclared-env-vars` off, for env vars read at run time rather than build time.
 
-Type-aware rules run through the `--type-aware` flag in each package's `lint` script: oxlint rejects the `typeAware` option in a package config when it runs from the repo root, as lint-staged does.
+Type-aware rules run through the `--type-aware` flag in each package's `lint` script: oxlint rejects the `typeAware` option in a package config when it runs from the repo root, as lint-staged does. The editor gets them from `"oxc.typeAware": true` in `.vscode/settings.json` and `turborepo-react-starter.code-workspace`.
 
 ## Editor
 
