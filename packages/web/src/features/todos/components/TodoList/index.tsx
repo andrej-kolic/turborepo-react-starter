@@ -1,7 +1,7 @@
 /**
- * Todo page (`/todos`): adds, checks off and deletes todos through the todo
- * API, and refetches the list after each change. Hides completed todos while
- * that setting is on.
+ * The todo list with its new-todo form: adds, checks off and deletes todos
+ * through the todo API, and refetches the list after each change. Hides
+ * completed todos while that setting is on.
  */
 
 import React, { useTransition } from 'react';
@@ -11,10 +11,9 @@ import { apiBaseUrl } from '../../../../config/api';
 import { useSettings } from '../../../../stores/settings';
 import { useAddTodoAction, useTodoMutations } from './hooks';
 
-export function TodosPage(): React.JSX.Element {
+export function TodoList(): React.JSX.Element {
   const { data: todos } = useSuspenseQuery(todoQueries.list(apiBaseUrl));
   const { add, toggle, remove } = useTodoMutations();
-  const username = useSettings((state) => state.username);
   const hideCompleted = useSettings((state) => state.hideCompleted);
   const [isSaving, startSaving] = useTransition();
 
@@ -31,8 +30,7 @@ export function TodosPage(): React.JSX.Element {
   const shown = hideCompleted ? todos.filter((todo) => !todo.done) : todos;
 
   return (
-    <section className="TodosPage" aria-label="Todos" data-testid="todos-page">
-      <h1>{username ? `${username}'s todos` : 'My todos'}</h1>
+    <>
       <form action={addTodo}>
         {/* pattern: a title of only spaces is refused like an empty one. */}
         <input name="title" aria-label="New todo" required pattern=".*\S.*" />
@@ -51,7 +49,7 @@ export function TodosPage(): React.JSX.Element {
           />
         ))}
       </ul>
-    </section>
+    </>
   );
 }
 

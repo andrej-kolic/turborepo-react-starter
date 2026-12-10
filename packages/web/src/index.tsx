@@ -5,7 +5,7 @@ import { add } from '@repo/ui/utils';
 import { getLogger, type CustomType } from '@repo/commons';
 import { RouterProvider } from '@tanstack/react-router';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
-// oxlint-disable-next-line no-restricted-imports -- demo: the showcase feature
+// oxlint-disable-next-line boundaries/dependencies -- demo: the showcase feature
 import { AppErrorThrower } from './features/showcase/components/AppErrorThrower'; // demo: the showcase feature
 import { router } from './app/router';
 import { getEnvironmentVariables } from './config/environment';
