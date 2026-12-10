@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { createRequire } from 'module';
+import pkg from '../package.json' with { type: 'json' };
 import util from 'util';
 import { rspack, type Configuration } from '@rspack/core';
 import {
@@ -8,11 +8,6 @@ import {
 } from '@repo/dev-tools/config/environment';
 import { packageDir } from '@repo/dev-tools/config/package-dir';
 import * as webTooling from '@repo/web/tooling';
-
-const _require = createRequire(import.meta.url);
-const pkg = _require('../package.json') as {
-  devPort: number;
-};
 
 // web lists its folders relative to its own package folder.
 const webDir = packageDir('@repo/web/tooling', import.meta.url);

@@ -138,6 +138,5 @@ The `concision`, `conversation-style`, `documentation`, `git`, `jsdoc`, `securit
 
 ## Gotchas
 
-- **Lint** may report `no-console` warnings in web/ui; they are warnings, not errors.
 - **Chrome capture** (`pnpm chrome:debug`, port 9222) and `packages/browser-capture` are optional; not required for SPA dev.
 - **Deploy** only when asked: it changes a live site. Commands, credentials and the GitHub workflows: [`docs/template/deploy.md`](docs/template/deploy.md).

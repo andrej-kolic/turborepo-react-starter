@@ -2,14 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
 import util from 'util';
-import { createRequire } from 'module';
+import pkg from './package.json' with { type: 'json' };
 
 const debuglog = util.debuglog('web-vite');
-const _require = createRequire(import.meta.url);
-const pkg = _require('./package.json') as {
-  devPort: number;
-  previewPort: number;
-};
 
 import {
   defineEnvironmentVariables,

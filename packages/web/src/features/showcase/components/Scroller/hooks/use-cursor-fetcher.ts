@@ -106,7 +106,7 @@ export const useCursorFetcher = <T, C>(
         status: 'error',
         items: state.items,
         nextCursor: state.nextCursor,
-        message: (e as Error).message,
+        message: e instanceof Error ? e.message : String(e),
       });
     }
   }, [fetch, pageSize, state]);

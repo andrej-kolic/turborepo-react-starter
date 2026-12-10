@@ -42,7 +42,7 @@ export function useListObserver({
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const element = entry.target as HTMLElement;
+        const element = entry.target;
         if (entry.isIntersecting) {
           if (element.classList.contains('DynamicList__trigger')) {
             log.debug('trigger is visible, loading more items');

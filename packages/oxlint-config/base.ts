@@ -14,7 +14,7 @@ export default defineConfig({
   ],
   categories: {
     correctness: 'error',
-    suspicious: 'warn',
+    suspicious: 'error',
   },
   ignorePatterns: ['turbo/'],
   rules: {
@@ -32,12 +32,18 @@ export default defineConfig({
       'error',
       { allowNumber: true },
     ],
-    'typescript/consistent-type-definitions': ['warn', 'type'],
+    'typescript/consistent-type-definitions': ['error', 'type'],
     'no-unused-vars': [
-      'warn',
+      'error',
       { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
     ],
-    'no-console': 'warn',
+    'no-console': 'error',
+    // Suspicious rules that mostly flag correct code here: `_require` and
+    // the `_` prefix for unused names, a function that ends in
+    // `process.exit()`, and React handlers that capture nothing.
+    'no-underscore-dangle': 'off',
+    'typescript/consistent-return': 'off',
+    'unicorn/consistent-function-scoping': 'off',
     'import/no-cycle': 'error',
     'import/no-unassigned-import': 'off',
     // Comment lines wrap at 80, like code. oxlint has no line-length rule:
@@ -54,12 +60,16 @@ export default defineConfig({
     ],
     // MODE and PROD are bundler constants, not shell variables, so they stay
     // out of turbo.json globalEnv.
-    'turbo/no-undeclared-env-vars': ['warn', { allowList: ['^(MODE|PROD)$'] }],
+    'turbo/no-undeclared-env-vars': ['error', { allowList: ['^(MODE|PROD)$'] }],
   },
   overrides: [
     {
       files: ['**/*.{test,spec}.{ts,tsx}'],
       plugins: ['vitest'],
+      rules: {
+        // Partial test doubles stand in for large library types.
+        'typescript/no-unsafe-type-assertion': 'off',
+      },
     },
     {
       // Global type files extend existing interfaces (ImportMetaEnv,
