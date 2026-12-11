@@ -125,7 +125,10 @@ export const useCursorFetcher = <T, C>(
      * loading or after the last page.
      */
     fetchNext,
-    /** Cancels the page being loaded; `state.status` becomes `'aborted'`. */
+    /**
+     * Cancels the page being loaded; `state.status` becomes `'aborted'` once
+     * the request stops.
+     */
     abortFetch,
     /**
      * The items loaded so far and a `status`: `'idle'`, `'loading'`,
