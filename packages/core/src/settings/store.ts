@@ -19,10 +19,10 @@ const settingsSchema = z.object({
 
 export type Settings = z.infer<typeof settingsSchema>;
 
-export type SettingsState = Settings & {
+export interface SettingsState extends Settings {
   setUsername: (username: string) => void;
   setHideCompleted: (hideCompleted: boolean) => void; // demo: the todos feature
-};
+}
 
 /**
  * A settings store saved to `storage` under the key `settings`: `localStorage`

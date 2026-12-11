@@ -21,18 +21,18 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { workspaceRoot } from './paths';
 
-export type AppEndpoints = {
+export interface AppEndpoints {
   devPort: number;
   previewPort: number;
   devUrl: string;
   previewUrl: string;
-};
+}
 
-export type AppTargetsFromEnv = {
+export interface AppTargetsFromEnv {
   url: string;
   port: string;
   source: 'TARGET_URL' | 'BUNDLER';
-};
+}
 
 export type AppTargets = AppTargetsFromEnv & Partial<AppEndpoints>;
 

@@ -53,12 +53,12 @@ export function TodoList(): React.JSX.Element {
   );
 }
 
-type TodoItemProps = {
+interface TodoItemProps {
   todo: Todo;
   disabled: boolean;
   onToggle: () => void;
   onDelete: () => void;
-};
+}
 
 function TodoItem({
   todo,

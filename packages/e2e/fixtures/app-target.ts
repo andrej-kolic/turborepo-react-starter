@@ -18,7 +18,7 @@ import { API_URL, IN_APP_MOCK } from '../lib/api-url';
 import { resolvePreviewAppTarget } from '../lib/resolve-preview-target';
 import { SENTRY_ENVELOPE, SENTRY_REPLY } from '../lib/sentry-spans';
 
-type AppTargetFixtures = {
+interface AppTargetFixtures {
   /**
    * The preview under test: its URL and port, from `TARGET_URL` or the
    * `BUNDLER` app's `previewPort`.
@@ -37,7 +37,7 @@ type AppTargetFixtures = {
    * to start with others, call `resetTodos(list)`. demo: the todos feature
    */
   network: NetworkFixture;
-};
+}
 
 /**
  * Playwright's `test` plus `appTarget`, `blockSentry` and `network`. Import

@@ -5,11 +5,11 @@ const log = getLogger('ui:dynamic-list:hooks');
 
 export type ListStatus = 'idle' | 'loading' | 'aborted' | 'error' | 'done';
 
-type ListObserverOptions = {
+interface ListObserverOptions {
   listStatus: ListStatus;
   fetchNext: () => Promise<void>;
   abortFetch: () => void;
-};
+}
 
 /**
  * Watches the list container with an IntersectionObserver: shows items as they

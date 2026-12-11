@@ -6,6 +6,7 @@ paths:
 # TypeScript
 
 - Infer types — annotate only what TS cannot infer.
+- `interface` for object shapes, and `interface B extends A` over `type B = A & { … }`; `type` for everything else (unions, tuples, functions, mapped types). Why: [T0045-interface-for-object-types](../../docs/template/decisions/T0045-interface-for-object-types.md).
 - `as const` over enums.
 - Derive a union type from its `as const` constant (`keyof typeof RANKS`, `(typeof LEVELS)[number]`), never list the names twice; `satisfies Record<T, …>` only when `T` comes from elsewhere.
 - `satisfies` over `as` when narrowing config or literal objects — keeps the type narrow without widening.
@@ -20,7 +21,10 @@ const Status = { Active: 'active', Inactive: 'inactive' } as const;
 const RANKS = { debug: 0, info: 1 } as const;
 type Level = keyof typeof RANKS;
 
-type Config = { timeout: number; retries: number };
+interface Config {
+  timeout: number;
+  retries: number;
+}
 const defaults = { timeout: 5000, retries: 3 } satisfies Config;
 
 // ❌

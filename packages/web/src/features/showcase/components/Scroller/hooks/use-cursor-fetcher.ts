@@ -3,10 +3,10 @@ import { useCallback, useState } from 'react';
 
 const log = getLogger('web:showcase:use-cursor-fetcher');
 
-export type FetchResult<T, C> = {
+export interface FetchResult<T, C> {
   items: T[];
   nextCursor: C | null;
-};
+}
 
 /** Async fetch function for cursor pagination. */
 export type Fetcher<T, C> = (
