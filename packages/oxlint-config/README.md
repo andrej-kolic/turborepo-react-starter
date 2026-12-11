@@ -12,6 +12,12 @@ Every rule is `error` or `off`, never `warn`: [T0043-lint-rules-are-errors-or-of
 
 Type-aware rules run through the `--type-aware` flag in each package's `lint` script: oxlint rejects the `typeAware` option in a package config when it runs from the repo root, as lint-staged does. The editor gets them from `"oxc.typeAware": true` in `.vscode/settings.json` and `turborepo-react-starter.code-workspace`.
 
+## Repo rules
+
+`repo-plugin.ts` holds rules no published plugin has, loaded as `repo/<rule>`; `pnpm --filter @repo/oxlint-config test` runs them against valid and invalid code.
+
+- `repo/no-readonly-type-literal` fails `type X = Readonly<{ … }>`; `Readonly<Named>` and `Readonly<Record<…>>` pass: [T0045-interface-for-object-types](../../docs/template/decisions/T0045-interface-for-object-types.md).
+
 ## Editor
 
 The oxc extension lints only open files, through a language server that finds a `jsPlugins` entry from the repo root, not from the config's package. pnpm installs the plugins only in the packages that depend on them, so a plugin given by name fails in the editor with `Cannot find module '@stylistic/eslint-plugin'`, while `pnpm lint` passes. Each config gives its plugins as full paths instead, from `require.resolve('<plugin>')`. A plugin added to a package's own config needs the same.
