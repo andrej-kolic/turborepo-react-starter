@@ -107,8 +107,6 @@ const buildResult = await esbuild.build({
       watch: false,
     }),
   ],
-
-  // external: ['react', 'react-dom'],
 });
 
 debuglog('Build successful:', buildResult);
