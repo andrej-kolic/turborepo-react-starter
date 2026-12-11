@@ -2,7 +2,7 @@ import * as esbuild from 'esbuild';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { copy } from 'esbuild-plugin-copy';
 import { htmlPlugin } from '@craftamap/esbuild-plugin-html';
-import { createRequire } from 'module';
+import pkg from '../package.json' with { type: 'json' };
 import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
@@ -11,12 +11,6 @@ import { packageDir } from '@repo/dev-tools/config/package-dir';
 import * as webTooling from '@repo/web/tooling';
 import util from 'util';
 import path from 'path';
-
-const _require = createRequire(import.meta.url);
-const pkg = _require('../package.json') as {
-  devPort: number;
-  previewPort: number;
-};
 
 const debuglog = util.debuglog('web-esbuild');
 

@@ -22,7 +22,7 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
    - A mark on a line of its own: delete it and the element or block right below it.
    - Any other line with the mark, such as an import or a table row: delete the line.
 
-   Other `// demo:` lines, such as the lint warning examples in each app's `index.tsx`, don't belong to these features; delete them whenever you like.
+   Other `// demo:` lines, such as the click handlers on the header and card titles, don't belong to these features; delete them whenever you like.
 
 3. Regenerate the route tree and format:
 
