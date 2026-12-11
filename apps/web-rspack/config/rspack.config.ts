@@ -6,6 +6,7 @@ import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
 import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
+  readBuildEnvironment,
 } from '@repo/dev-tools/config/environment';
 import { packageDir } from '@repo/dev-tools/config/package-dir';
 import * as webTooling from '@repo/web/tooling';
@@ -34,17 +35,11 @@ const rspackConfig = (
 ): Configuration => {
   debuglog('RspackConfigOptions:', options);
 
-  if (!process.env.BUILD_ENVIRONMENT) {
-    const errorMsg =
-      'BUILD_ENVIRONMENT environment variable is not set. ' +
-      'If you are running locally, edit .env file and run task from project root. ' +
-      'IF on CI/CD, set the variable in your pipeline.';
-    throw new Error(errorMsg);
-  }
+  const buildEnvironment = readBuildEnvironment();
 
   const environmentVariables = loadEnvironmentVariables({
     envDir: webEnvDir,
-    buildEnvironment: process.env.BUILD_ENVIRONMENT,
+    buildEnvironment,
     // The Rspack CLI sets RSPACK_SERVE only for `rspack serve`; --mode can be
     // development in a build too.
     devServer: env.RSPACK_SERVE === true,
@@ -52,7 +47,7 @@ const rspackConfig = (
       BUNDLER: 'web-rspack',
       // The build environment, as in Vite (--mode); options.mode is only
       // Rspack's own build mode.
-      MODE: process.env.BUILD_ENVIRONMENT,
+      MODE: buildEnvironment,
       PROD: options.mode === 'production',
     },
   });
@@ -143,7 +138,7 @@ const rspackConfig = (
         template: `./src/index.html`,
         templateParameters: {
           title: process.env.APP_REACT_TITLE ?? '',
-          mode: process.env.BUILD_ENVIRONMENT,
+          mode: buildEnvironment,
         },
       }),
 

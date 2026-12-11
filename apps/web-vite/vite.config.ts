@@ -9,6 +9,7 @@ const debuglog = util.debuglog('web-vite');
 import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
+  readBuildEnvironment,
 } from '@repo/dev-tools/config/environment';
 import path from 'node:path';
 import { packageDir } from '@repo/dev-tools/config/package-dir';
@@ -21,16 +22,7 @@ const webPublic = path.join(webDir, webTooling.publicDir);
 
 // NOTE on environments: Vite's mode should be set to the same as
 // BUILD_ENVIRONMENT
-
-if (!process.env.BUILD_ENVIRONMENT) {
-  const errorMsg =
-    'BUILD_ENVIRONMENT environment variable is not set. ' +
-    'If you are running locally, edit .env file and run task from project root. ' +
-    'IF on CI/CD, set the variable in your pipeline.';
-  throw new Error(errorMsg);
-}
-
-const buildEnvironment = process.env.BUILD_ENVIRONMENT;
+const buildEnvironment = readBuildEnvironment();
 
 export default defineConfig((configEnv) => {
   // Vite's configEnv.mode should be set to the same as BUILD_ENVIRONMENT
