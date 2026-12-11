@@ -28,7 +28,7 @@ Every config fails a comment line longer than 80 characters, the same width oxfm
 
 - It checks whole-line comments: `//` lines, every line of a `/* */` or `/** */` block, JSDoc tags such as `@param`, and a one-line `{/* */}` in JSX. In a JSX comment over several lines, only the lines between the first and last are checked.
 - It skips a comment after code on the same line (`code; // why`), a line with a URL, and a line that starts with an `oxlint-disable` or `oxlint-enable` directive. Code lines are checked only at 1000 characters (`code: 1000`), a trailing comment included.
-- It only checks packages that have an `oxlint.config.ts`. This package, the config files at the repo root (such as `knip.ts` and `lint-staged.config.js`), the root `scripts/` folder and folders in `ignorePatterns` (`turbo/`) have none, so wrap their comments without a check.
+- It only checks packages that have an `oxlint.config.ts`. The config files at the repo root (such as `knip.ts` and `lint-staged.config.js`), the root `scripts/` folder and folders in `ignorePatterns` (`turbo/`) have none, so wrap their comments without a check.
 
 No tool wraps comments, so wrap a long one by hand at 80 and keep its words: oxfmt and Prettier never break a comment.
 

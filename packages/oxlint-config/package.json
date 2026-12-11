@@ -9,6 +9,7 @@
     "./react": "./react.ts"
   },
   "scripts": {
+    "lint": "oxlint --type-aware",
     "check:type": "tsc --noEmit",
     "test": "vitest run"
   },
