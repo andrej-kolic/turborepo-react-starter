@@ -32,7 +32,8 @@ export default defineConfig({
       'error',
       { allowNumber: true },
     ],
-    'typescript/consistent-type-definitions': ['error', 'type'],
+    // docs/template/decisions/T0045-interface-for-object-types.md
+    'typescript/consistent-type-definitions': ['error', 'interface'],
     // From typescript-eslint's strict and stylistic sets: the rules that found
     // nothing here, plus no-non-null-assertion and prefer-nullish-coalescing.
     // docs/template/decisions/T0044-strict-typescript-setup.md
@@ -94,12 +95,6 @@ export default defineConfig({
         // Partial test doubles stand in for large library types.
         'typescript/no-unsafe-type-assertion': 'off',
       },
-    },
-    {
-      // Global type files extend existing interfaces (ImportMetaEnv,
-      // ViteTypeOptions); only an interface can do that.
-      files: ['**/*.d.ts'],
-      rules: { 'typescript/consistent-type-definitions': 'off' },
     },
   ],
 });

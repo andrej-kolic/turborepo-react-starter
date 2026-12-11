@@ -5,10 +5,10 @@ const PAGE_SIZE = 10;
 const TOTAL_ITEMS = 22;
 const FETCH_DELAY = 1000;
 
-export type ItemDto = {
+export interface ItemDto {
   id: number;
   name: string;
-};
+}
 
 /**
  * Demo Fetcher that simulates paginated data with a fixed delay.

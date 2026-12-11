@@ -24,12 +24,12 @@ log.info('starting', {
   bundler: BUNDLER,
 });
 
-type WebAppProps = {
+interface WebAppProps {
   className?: string;
   title: string;
   children: React.ReactNode;
   href: string;
-};
+}
 
 export function WebApp(props: WebAppProps): React.JSX.Element {
   return (

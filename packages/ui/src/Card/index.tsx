@@ -5,7 +5,7 @@ import './styles.css';
 
 const log = getLogger('ui:card');
 
-export type CardProps = {
+export interface CardProps {
   className?: string;
   /**
    * Shown in the circle at the top. Omit for the default picture icon; `null`
@@ -15,7 +15,7 @@ export type CardProps = {
   title: string;
   children?: React.ReactNode;
   href?: string;
-};
+}
 
 export function Card({
   className,

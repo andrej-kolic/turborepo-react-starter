@@ -23,11 +23,11 @@ const MSW_ENTRY = /[\\/]core[\\/]src[\\/]mocks[\\/]msw-browser\.ts$/;
 
 const debuglog = util.debuglog('web-rspack');
 
-type RspackConfigOptions = {
+interface RspackConfigOptions {
   mode: 'development' | 'production';
   config: string;
   env: Record<string, string | boolean>;
-};
+}
 
 const rspackConfig = (
   env: Record<string, string | boolean>,
