@@ -9,6 +9,7 @@ import {
 } from '@repo/dev-tools/config/environment';
 import { packageDir } from '@repo/dev-tools/config/package-dir';
 import * as webTooling from '@repo/web/tooling';
+import fs from 'fs';
 import util from 'util';
 import path from 'path';
 
@@ -47,6 +48,9 @@ const environmentVariables = loadEnvironmentVariables({
 debuglog('Runtime environment Variables:', environmentVariables);
 
 async function dev() {
+  // Hashed chunks from earlier runs would otherwise pile up in dev/.
+  fs.rmSync(DEV_DIR, { recursive: true, force: true });
+
   const ctx = await esbuild.context({
     entryPoints: ['src/index.tsx'],
     bundle: true,
