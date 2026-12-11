@@ -33,7 +33,7 @@ async function dev() {
   fs.rmSync(DEV_DIR, { recursive: true, force: true });
 
   const ctx = await esbuild.context({
-    ...sharedOptions(DEV_DIR, true),
+    ...sharedOptions(DEV_DIR, { watchPublic: true }),
     sourcemap: true,
     logLevel: 'info',
     define: defineEnvironmentVariables(environmentVariables),

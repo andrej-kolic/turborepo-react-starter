@@ -30,7 +30,7 @@ debuglog('Runtime environment Variables:', environmentVariables);
 fs.rmSync(BUILD_DIR, { recursive: true, force: true });
 
 const buildResult = await esbuild.build({
-  ...sharedOptions(BUILD_DIR, false),
+  ...sharedOptions(BUILD_DIR, { watchPublic: false }),
   // Content-hashed names under assets/ let hosts cache them for a year (see
   // infra deploy).
   entryNames: 'assets/[name]-[hash]',
