@@ -40,9 +40,8 @@ export type State<T, C> =
   | { status: 'done'; items: T[] };
 
 /**
- * Cursor-based pagination hook that loads pages via fetch, merges items, and
- * exposes fetchNext and abortFetch.
- * Ignores duplicate calls while loading or after completion.
+ * Loads a list one page at a time with `fetch`, each page starting at the
+ * cursor the previous page returned, and keeps every item loaded so far.
  */
 export const useCursorFetcher = <T, C>(
   fetch: Fetcher<T, C>,
@@ -121,8 +120,18 @@ export const useCursorFetcher = <T, C>(
   }, [state]);
 
   return {
+    /**
+     * Loads the next page and appends its items. Does nothing while a page is
+     * loading or after the last page.
+     */
     fetchNext,
+    /** Cancels the page being loaded; `state.status` becomes `'aborted'`. */
     abortFetch,
+    /**
+     * The items loaded so far and a `status`: `'idle'`, `'loading'`,
+     * `'aborted'`, `'error'` (with a `message`) or `'done'` after the last
+     * page.
+     */
     state,
   };
 };

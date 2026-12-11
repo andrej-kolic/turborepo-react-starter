@@ -8,6 +8,8 @@ Shared [oxlint](https://oxc.rs/docs/guide/usage/linter.html) configs. Each packa
 
 Every rule is `error` or `off`, never `warn`: [T0043-lint-rules-are-errors-or-off](../../docs/template/decisions/T0043-lint-rules-are-errors-or-off.md).
 
+`base` turns on 16 rules from typescript-eslint's `strict` and `stylistic` sets, not all of them; `prefer-nullish-coalescing` skips strings: [T0044-strict-typescript-setup](../../docs/template/decisions/T0044-strict-typescript-setup.md).
+
 Type-aware rules run through the `--type-aware` flag in each package's `lint` script: oxlint rejects the `typeAware` option in a package config when it runs from the repo root, as lint-staged does. The editor gets them from `"oxc.typeAware": true` in `.vscode/settings.json` and `turborepo-react-starter.code-workspace`.
 
 ## Editor

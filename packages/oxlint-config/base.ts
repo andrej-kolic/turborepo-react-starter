@@ -33,6 +33,30 @@ export default defineConfig({
       { allowNumber: true },
     ],
     'typescript/consistent-type-definitions': ['error', 'type'],
+    // From typescript-eslint's strict and stylistic sets: the rules that found
+    // nothing here, plus no-non-null-assertion and prefer-nullish-coalescing.
+    // docs/template/decisions/T0044-strict-typescript-setup.md
+    'typescript/no-explicit-any': 'error',
+    'typescript/ban-ts-comment': 'error',
+    'typescript/no-non-null-assertion': 'error',
+    'typescript/no-unnecessary-type-assertion': 'error',
+    'typescript/no-unnecessary-type-arguments': 'error',
+    'typescript/no-unnecessary-template-expression': 'error',
+    'typescript/no-unsafe-function-type': 'error',
+    'typescript/no-dynamic-delete': 'error',
+    'typescript/no-extraneous-class': 'error',
+    'typescript/no-namespace': 'error',
+    'typescript/array-type': 'error',
+    'typescript/prefer-optional-chain': 'error',
+    'typescript/prefer-includes': 'error',
+    'typescript/prefer-for-of': 'error',
+    'typescript/dot-notation': 'error',
+    // Strings skipped: `Number(process.env.CHROME_DEBUG_PORT || 9222)` must
+    // treat an empty variable as unset, and `??` would give Number('') = 0.
+    'typescript/prefer-nullish-coalescing': [
+      'error',
+      { ignorePrimitives: { string: true } },
+    ],
     'no-unused-vars': [
       'error',
       { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },

@@ -58,7 +58,7 @@ export async function resetTodos(
 ): Promise<void> {
   todos.clear();
   await todos.createMany(list.length, (index) => ({
-    // NOTE: index is always below list.length.
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- index is always below list.length.
     ...list[index]!,
   }));
   // Continue from the highest id, so that a new todo never gets an id that is
