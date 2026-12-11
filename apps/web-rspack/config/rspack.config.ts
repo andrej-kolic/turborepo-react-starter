@@ -2,6 +2,7 @@ import path from 'node:path';
 import pkg from '../package.json' with { type: 'json' };
 import util from 'util';
 import { rspack, type Configuration } from '@rspack/core';
+import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
 import {
   defineEnvironmentVariables,
   loadEnvironmentVariables,
@@ -61,6 +62,15 @@ const rspackConfig = (
   // Hashes only in production: in dev they slow rebuilds and nothing caches the
   // files.
   const hash = options.mode === 'production' ? '-[contenthash:8]' : '';
+
+  // Fast Refresh needs the dev server's hot updates, which a build made with
+  // --mode development has none of. The plugin also turns itself off when
+  // NODE_ENV is production; swc must then leave out the refresh calls too, or
+  // every component throws `$RefreshSig$ is not defined`.
+  const fastRefresh =
+    options.mode === 'development' &&
+    env.RSPACK_SERVE === true &&
+    process.env.NODE_ENV !== 'production';
 
   return {
     entry: './src/index.tsx',
@@ -153,6 +163,8 @@ const rspackConfig = (
           ]
         : []),
 
+      ...(fastRefresh ? [new ReactRefreshRspackPlugin()] : []),
+
       new rspack.CopyRspackPlugin({
         patterns: [
           {
@@ -176,6 +188,7 @@ const rspackConfig = (
                 react: {
                   runtime: 'automatic',
                   development: options.mode === 'development',
+                  refresh: fastRefresh,
                 },
               },
             },
