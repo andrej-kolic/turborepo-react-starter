@@ -4,14 +4,14 @@
  * completed todos while that setting is on.
  */
 
-import React, { useTransition } from 'react';
+import { useTransition } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { todoQueries, type Todo } from '@repo/core';
 import { apiBaseUrl } from '../../../../config/api';
 import { useSettings } from '../../../../stores/settings';
 import { useAddTodoAction, useTodoMutations } from './hooks';
 
-export function TodoList(): React.JSX.Element {
+export function TodoList() {
   const { data: todos } = useSuspenseQuery(todoQueries.list(apiBaseUrl));
   const { add, toggle, remove } = useTodoMutations();
   const hideCompleted = useSettings((state) => state.hideCompleted);
@@ -60,12 +60,7 @@ interface TodoItemProps {
   onDelete: () => void;
 }
 
-function TodoItem({
-  todo,
-  disabled,
-  onToggle,
-  onDelete,
-}: TodoItemProps): React.JSX.Element {
+function TodoItem({ todo, disabled, onToggle, onDelete }: TodoItemProps) {
   return (
     <li>
       <label>

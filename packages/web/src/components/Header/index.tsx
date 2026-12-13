@@ -6,7 +6,7 @@ import { getEnvironmentVariables } from '../../config/environment';
 
 const log = getLogger('web:components:header');
 
-export function Header({ title }: { title: string }): React.ReactNode {
+export function Header({ title }: { title: string }) {
   const handleClick: React.MouseEventHandler<HTMLHeadingElement> = (event) => {
     // demo: a click handler on the header title
     log.debug('title clicked', event);

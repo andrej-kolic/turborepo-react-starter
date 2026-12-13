@@ -1,4 +1,3 @@
-import React from 'react';
 import { Card } from '@repo/ui';
 import { triggerAppError } from '../AppErrorThrower/trigger';
 import { RouteErrorButton } from './RouteErrorButton';
@@ -8,7 +7,7 @@ import './styles.css';
  * One card per error screen: an error inside a page, and an error outside the
  * router.
  */
-export function ErrorDemos(): React.JSX.Element {
+export function ErrorDemos() {
   return (
     <section
       className="ErrorDemos"

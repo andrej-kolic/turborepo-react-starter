@@ -1,9 +1,8 @@
 /** Showcase page (`/showcase`): links to one page per demo component. */
 
-import React from 'react';
 import { Link } from '@tanstack/react-router';
 
-export function ShowcasePage(): React.JSX.Element {
+export function ShowcasePage() {
   return (
     <section aria-label="Showcase" data-testid="showcase-page">
       <h1>Showcase</h1>

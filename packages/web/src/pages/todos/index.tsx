@@ -3,11 +3,10 @@
  * from the settings.
  */
 
-import React from 'react';
 import { TodoList } from '../../features/todos/components/TodoList';
 import { useSettings } from '../../stores/settings';
 
-export function TodosPage(): React.JSX.Element {
+export function TodosPage() {
   const username = useSettings((state) => state.username);
 
   return (

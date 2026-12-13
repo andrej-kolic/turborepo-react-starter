@@ -3,9 +3,8 @@
  * scrolls.
  */
 
-import React from 'react';
 import { Scroller } from '../../features/showcase/components/Scroller';
 
-export function ScrollerPage(): React.JSX.Element {
+export function ScrollerPage() {
   return <Scroller />;
 }

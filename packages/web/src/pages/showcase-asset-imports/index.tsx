@@ -4,9 +4,8 @@
  * that asset URLs don't depend on the page's path.
  */
 
-import React from 'react';
 import { ResourceCards } from '../../features/showcase/components/ResourceCards';
 
-export function AssetImportsPage(): React.JSX.Element {
+export function AssetImportsPage() {
   return <ResourceCards />;
 }

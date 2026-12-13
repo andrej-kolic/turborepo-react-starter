@@ -3,7 +3,6 @@
  * passes down.
  */
 
-import React from 'react';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import type { QueryClient } from '@tanstack/react-query';
 import { Header } from '../components/Header';
@@ -29,7 +28,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   notFoundComponent: NotFound,
 });
 
-function RootLayout(): React.JSX.Element {
+function RootLayout() {
   const { title } = Route.useRouteContext();
 
   return (
