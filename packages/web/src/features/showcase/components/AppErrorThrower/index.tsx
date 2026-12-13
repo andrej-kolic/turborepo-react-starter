@@ -8,7 +8,7 @@ import { onAppErrorTriggered } from './trigger';
  * triggers it can sit on any page. It throws during render, not in the caller,
  * because error boundaries only catch render errors.
  */
-export function AppErrorThrower(): null {
+export function AppErrorThrower() {
   const [shouldThrow, setShouldThrow] = useState(false);
 
   useEffect(() => onAppErrorTriggered(() => setShouldThrow(true)), []);

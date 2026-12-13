@@ -3,9 +3,8 @@
  * error screens.
  */
 
-import React from 'react';
 import { ErrorDemos } from '../../features/showcase/components/ErrorDemos';
 
-export function ErrorsPage(): React.JSX.Element {
+export function ErrorsPage() {
   return <ErrorDemos />;
 }

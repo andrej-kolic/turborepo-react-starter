@@ -3,10 +3,9 @@
  * todo list hides completed todos while it is on.
  */
 
-import React from 'react';
 import { useSettings } from '../../../../stores/settings';
 
-export function HideCompletedToggle(): React.JSX.Element {
+export function HideCompletedToggle() {
   const hideCompleted = useSettings((state) => state.hideCompleted);
   const setHideCompleted = useSettings((state) => state.setHideCompleted);
 

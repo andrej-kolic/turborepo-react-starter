@@ -31,7 +31,7 @@ interface WebAppProps {
   href: string;
 }
 
-export function WebApp(props: WebAppProps): React.JSX.Element {
+export function WebApp(props: WebAppProps) {
   return (
     <AppErrorBoundary>
       <RouterProvider router={router} context={{ title: props.title }} />
