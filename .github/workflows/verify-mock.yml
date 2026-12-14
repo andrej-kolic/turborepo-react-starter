@@ -1,5 +1,5 @@
 # The mock inside the app (APP_REACT_API_URL="mock"), which the dev server and the demo site use.
-# Builds each bundler's app with it, checks env guards (MSW's code loads only through import())
+# Builds each bundler's app with it, checks env guards (the mock loads only through import())
 # and page split, then runs the @in-app-mock E2E test on that build.
 # On PRs that change the mock or its dependencies: 3 bundlers on bare. Run by hand: both profiles.
 # Not a required check: verify-build.yml checks the build production ships, without the mock.

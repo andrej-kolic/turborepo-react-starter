@@ -5,7 +5,12 @@
  * (docs/template/error-reporting.md).
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { readBuildScripts, readEagerFiles } from './build-output';
+import { basename } from 'node:path';
+import {
+  readBuildScripts,
+  readEagerFiles,
+  readSourceFiles,
+} from './build-output';
 
 const PROD_TEXT = 'env-guard:prod';
 const ON_TEXT = 'env-guard:on';
@@ -14,10 +19,6 @@ const OFF_TEXT = 'env-guard:off';
 // The global every Sentry SDK sets up, and a DSN: https://<32-hex public key>@<host>/<project id>.
 const SENTRY_TEXT = '__SENTRY__';
 const DSN_PATTERN = /https?:\/\/[0-9a-f]{32}@[^\s"'`]+\/\d+/;
-
-// A message MSW's browser code sends its service worker; no other code in the
-// app has it.
-const MSW_TEXT = 'MOCKING_ENABLED';
 
 // The comment that tells the browser where a script's source map is.
 const SOURCE_MAP_COMMENT = /^\/\/[#@] sourceMappingURL=/m;
@@ -35,8 +36,9 @@ const GUARD_LINES = [
  * and APP_REACT_GUARD_ON (set) must ship, code behind APP_REACT_GUARD_OFF
  * (unset) must be gone. Sentry's code ships only with APP_REACT_SENTRY_DSN set,
  * must ship on a features build (docs/template/build-profiles.md), and never
- * loads before the app starts. MSW's code is only in a file the app loads
- * through import().
+ * loads before the app starts. The mock's entry file (`mockSourcePath`) is in
+ * no script's source map that the page loads before the app starts, so the
+ * app loads it through import(); this needs the build's hidden source maps.
  * No script may link a source map.
  *
  * Also fails when the guard file no longer has all of `GUARD_LINES`, or when
@@ -45,19 +47,23 @@ const GUARD_LINES = [
  * @returns one message per failure; empty when the build passes
  */
 export function checkEnvGuards({
-  app,
+  appDir,
   distDir,
   isFeaturesBuild,
   guardSourcePath,
+  mockSourcePath,
 }: {
-  /** The app's name, which starts each message. */
-  app: string;
+  /** The app's folder: its name starts each message. */
+  appDir: string;
   /** The app's build output folder. */
   distDir: string;
   isFeaturesBuild: boolean;
   /** The file in the app's source that holds `GUARD_LINES`. */
   guardSourcePath: string;
+  /** The mock's entry file: `/repo/packages/core/src/mocks/msw-browser.ts`. */
+  mockSourcePath: string;
 }) {
+  const app = basename(appDir);
   // Whole lines only: a commented-out guard line must not count.
   const sourceLines = new Set(
     readFileSync(guardSourcePath, 'utf8')
@@ -125,12 +131,18 @@ export function checkEnvGuards({
       `Sentry's code is in ${eagerSentryFiles.join(', ')}, which loads before the app starts: load it with import() instead.`,
     );
   }
-  const eagerMswFiles = files
-    .filter(({ file, text }) => eagerFiles.has(file) && text.includes(MSW_TEXT))
-    .map(({ file }) => file);
-  if (eagerMswFiles.length > 0) {
+  const sourcesByFile = readSourceFiles(distDir, appDir, files);
+  if (sourcesByFile.size === 0) {
     errors.push(
-      `MSW's code is in ${eagerMswFiles.join(', ')}, which the page loads without import(): load it with import() instead.`,
+      `no script has a source map, so the mock check can't run: build hidden source maps. See docs/template/error-reporting.md.`,
+    );
+  }
+  const eagerMockFiles = [...eagerFiles].filter((file) =>
+    sourcesByFile.get(file)?.has(mockSourcePath),
+  );
+  if (eagerMockFiles.length > 0) {
+    errors.push(
+      `the mock (${mockSourcePath}) is in ${eagerMockFiles.join(', ')}, which the page loads without import(): load it with import() instead.`,
     );
   }
 
