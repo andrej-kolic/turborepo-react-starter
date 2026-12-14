@@ -38,7 +38,8 @@ const GUARD_LINES = [
  * must ship on a features build (docs/template/build-profiles.md), and never
  * loads before the app starts. The mock's entry file (`mockSourcePath`) is in
  * no script's source map that the page loads before the app starts, so the
- * app loads it through import(); this needs the build's hidden source maps.
+ * app loads it through import(); this needs the build's hidden source maps,
+ * and a map must list the guard file, or the check can't match any path.
  * No script may link a source map.
  *
  * Also fails when the guard file no longer has all of `GUARD_LINES`, or when
@@ -135,6 +136,15 @@ export function checkEnvGuards({
   if (sourcesByFile.size === 0) {
     errors.push(
       `no script has a source map, so the mock check can't run: build hidden source maps. See docs/template/error-reporting.md.`,
+    );
+  } else if (
+    ![...sourcesByFile.values()].some((sources) => sources.has(guardSourcePath))
+  ) {
+    // Every build ships the guard file, so a map must list it. When none
+    // does, readSourceFiles can't read this bundler's source paths, and the
+    // mock check below would pass whatever the build loads.
+    errors.push(
+      `no source map lists ${guardSourcePath}, which every build ships, so the mock check can't find the mock's file: make readSourceFiles in build-output.ts read this bundler's source paths.`,
     );
   }
   const eagerMockFiles = [...eagerFiles].filter((file) =>
