@@ -22,6 +22,9 @@ function sourceMap(...sources: string[]) {
 // The mock's entry file, as the scripts' maps in dist/assets reach it.
 const MOCK_SOURCE = '../../../core/src/mocks/msw-browser.ts';
 
+// The guard file, as the entry script's map reaches it.
+const GUARD_MAP_SOURCE = '../../../env-guards.ts';
+
 let tempDir: string | undefined;
 
 function check(
@@ -37,7 +40,9 @@ function check(
   } = {},
 ) {
   const app = createApp({
-    files: hasMaps ? { 'assets/index.js.map': sourceMap(), ...files } : files,
+    files: hasMaps
+      ? { 'assets/index.js.map': sourceMap(GUARD_MAP_SOURCE), ...files }
+      : files,
   });
   tempDir = app.tempDir;
   const guardSourcePath = join(app.tempDir, 'env-guards.ts');
@@ -171,6 +176,7 @@ describe('checkEnvGuards', () => {
     const errors = check({
       'assets/index.js': GUARDED,
       'assets/index.js.map': sourceMap(
+        'webpack://app-test/../env-guards.ts',
         'webpack://app-test/../core/src/mocks/msw-browser.ts',
       ),
     });
@@ -184,6 +190,7 @@ describe('checkEnvGuards', () => {
     const errors = check({
       'assets/index.js': GUARDED,
       'assets/index.js.map': sourceMap(
+        'webpack://@acme/app-test/../env-guards.ts',
         'webpack://@acme/app-test/../core/src/mocks/msw-browser.ts',
       ),
     });
@@ -210,6 +217,15 @@ describe('checkEnvGuards', () => {
     });
 
     expect(errors).toEqual([]);
+  });
+
+  it("fails when no map lists the guard file, so the maps' paths can't be matched", () => {
+    const errors = check({
+      'assets/index.js': GUARDED,
+      'assets/index.js.map': sourceMap('unknown://app/env-guards.ts'),
+    });
+
+    expect(errors).toEqual([expect.stringContaining('no source map lists')]);
   });
 
   it('fails when the build has no source maps', () => {
