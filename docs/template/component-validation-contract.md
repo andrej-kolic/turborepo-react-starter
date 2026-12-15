@@ -25,8 +25,8 @@ A component gets `data-testid` when all three hold:
 Pair the testid with a landmark element where one fits. The element gets an ARIA role for free, so unit tests and screen readers find the same region by role:
 
 ```tsx
-<header className="Header" data-testid="app-header">
-<section className="ResourceCards" aria-label="Resources" data-testid="resource-cards">
+<header data-testid="app-header">
+<section aria-label="Resources" data-testid="resource-cards">
 ```
 
 | Component       | Element                    | Implicit ARIA role |
@@ -60,9 +60,9 @@ This table lists the template repo's test IDs. A repo made from it lists its own
 
 `@repo/ui` components with a `data-testid` prop:
 
-| Component     | Prop                   | Forwarded to                    |
-| ------------- | ---------------------- | ------------------------------- |
-| `DynamicList` | `data-testid?: string` | `<div className="DynamicList">` |
+| Component     | Prop                   | Forwarded to      |
+| ------------- | ---------------------- | ----------------- |
+| `DynamicList` | `data-testid?: string` | Its outer `<div>` |
 
 `data-testid` attributes stay in production builds: [T0005-testids-in-production-builds](decisions/T0005-testids-in-production-builds.md).
 

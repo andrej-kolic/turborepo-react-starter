@@ -1,7 +1,6 @@
-import { Card } from '@repo/ui';
+import { Button, Card } from '@repo/ui';
 import { triggerAppError } from '../AppErrorThrower/trigger';
 import { RouteErrorButton } from './RouteErrorButton';
-import './styles.css';
 
 /**
  * One card per error screen: an error inside a page, and an error outside the
@@ -10,7 +9,7 @@ import './styles.css';
 export function ErrorDemos() {
   return (
     <section
-      className="ErrorDemos"
+      className="flex flex-wrap gap-5"
       aria-label="Errors"
       data-testid="error-demos"
     >
@@ -21,9 +20,7 @@ export function ErrorDemos() {
 
       <Card title="App error" image={null}>
         <p>Replaces the whole app.</p>
-        <button type="button" className="Button" onClick={triggerAppError}>
-          Throw app error
-        </button>
+        <Button onClick={triggerAppError}>Throw app error</Button>
       </Card>
     </section>
   );

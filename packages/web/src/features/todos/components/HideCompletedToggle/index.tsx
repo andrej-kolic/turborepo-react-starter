@@ -10,7 +10,7 @@ export function HideCompletedToggle() {
   const setHideCompleted = useSettings((state) => state.setHideCompleted);
 
   return (
-    <label>
+    <label className="flex items-center gap-2">
       <input
         type="checkbox"
         checked={hideCompleted}

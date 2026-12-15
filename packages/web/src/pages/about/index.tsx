@@ -5,7 +5,7 @@
 
 export function AboutPage() {
   return (
-    <section className="AboutPage" aria-label="About" data-testid="about-page">
+    <section className="space-y-4" aria-label="About" data-testid="about-page">
       <h1>About</h1>
       <p>
         This page loads in its own file: the main bundle has only its route, not

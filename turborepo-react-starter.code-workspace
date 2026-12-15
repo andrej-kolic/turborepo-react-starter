@@ -76,6 +76,10 @@
 	"settings": {
 		"js/ts.tsdk.path": "✨ turborepo-react-starter/node_modules/typescript/lib",
 		"oxc.typeAware": true,
+		// Tailwind's own CSS mode: the built-in one warns on @source, @theme and @apply.
+		"files.associations": {
+			"*.css": "tailwindcss"
+		},
 		// One language per block. A combined key loses to a single-language user setting.
 		// Folder settings in .vscode/settings.json do not apply to these nested roots.
 		"[javascript]": {
@@ -97,6 +101,9 @@
 			"editor.defaultFormatter": "oxc.oxc-vscode"
 		},
 		"[css]": {
+			"editor.defaultFormatter": "oxc.oxc-vscode"
+		},
+		"[tailwindcss]": {
 			"editor.defaultFormatter": "oxc.oxc-vscode"
 		},
 		"[markdown]": {

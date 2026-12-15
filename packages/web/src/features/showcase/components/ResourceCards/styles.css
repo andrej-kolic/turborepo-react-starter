@@ -1,13 +1,4 @@
-.ResourceCards {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
+/* Plain CSS on purpose: this card shows a bundler resolving url() in a CSS file. */
 .ResourceCards__card-image {
-  width: 80px;
-  height: 80px;
   background-image: url('./assets/landscape.svg');
-  background-size: cover;
-  background-position: center;
 }

@@ -10,7 +10,11 @@ export function TodosPage() {
   const username = useSettings((state) => state.username);
 
   return (
-    <section className="TodosPage" aria-label="Todos" data-testid="todos-page">
+    <section
+      className="max-w-md space-y-4"
+      aria-label="Todos"
+      data-testid="todos-page"
+    >
       <h1>{username ? `${username}'s todos` : 'My todos'}</h1>
       <TodoList />
     </section>

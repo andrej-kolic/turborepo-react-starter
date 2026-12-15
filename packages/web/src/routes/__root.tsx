@@ -32,7 +32,7 @@ function RootLayout() {
   const { title } = Route.useRouteContext();
 
   return (
-    <main className="WebApp">
+    <main className="flex flex-col gap-7.5 border-2 border-dashed border-foreground/30 p-5">
       <Header title={title} />
       <MainNav />
       <Outlet />

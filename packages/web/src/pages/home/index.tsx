@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router';
 
 export function HomePage() {
   return (
-    <section aria-label="Home" data-testid="home-page">
+    <section className="space-y-4" aria-label="Home" data-testid="home-page">
       <h1>Home</h1>
       <p>A React starter built with three bundlers.</p>
       {/* demo: the todos feature */}

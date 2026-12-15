@@ -4,9 +4,13 @@ import { Link } from '@tanstack/react-router';
 
 export function ShowcasePage() {
   return (
-    <section aria-label="Showcase" data-testid="showcase-page">
+    <section
+      className="space-y-4"
+      aria-label="Showcase"
+      data-testid="showcase-page"
+    >
       <h1>Showcase</h1>
-      <ul>
+      <ul className="list-disc pl-5">
         <li>
           <Link to="/showcase/asset-imports">Asset imports</Link>
         </li>
