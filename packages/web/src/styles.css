@@ -3,6 +3,19 @@
 /* Tailwind skips node_modules, where this package is linked, so name it here. */
 @source '.';
 
+@theme {
+  --animate-glow-drift: glow-drift 12s ease-in-out infinite alternate;
+
+  @keyframes glow-drift {
+    from {
+      transform: translateX(-6%);
+    }
+    to {
+      transform: translateX(6%);
+    }
+  }
+}
+
 /* Tailwind resets headings and links to plain text. */
 @layer base {
   h1 {
