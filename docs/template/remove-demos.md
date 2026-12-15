@@ -22,7 +22,7 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
    - A mark on a line of its own: delete it and the element or block right below it.
    - Any other line with the mark, such as an import or a table row: delete the line.
 
-   Other `// demo:` lines, such as the click handlers on the header and card titles, don't belong to these features; delete them whenever you like.
+   Other `// demo:` lines, such as the click handler on the card title, don't belong to these features; delete them whenever you like.
 
 3. Replace the home page's text in `packages/web/src/pages/home/index.tsx`: its title, subtitle and feature cards describe the template, not your app. Keep the `home-page` test ID and one `<h1>`, which the E2E tests use.
 
