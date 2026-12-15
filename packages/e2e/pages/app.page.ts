@@ -20,6 +20,7 @@ export class AppPage {
   readonly main: Locator;
   readonly header: Locator;
   readonly homePage: Locator;
+  readonly homeTitle: Locator;
   readonly aboutPage: Locator;
   readonly routeError: Locator;
   readonly appError: Locator;
@@ -29,6 +30,7 @@ export class AppPage {
     this.main = page.locator('main');
     this.header = page.getByTestId('app-header');
     this.homePage = page.getByTestId('home-page');
+    this.homeTitle = this.homePage.getByRole('heading', { level: 1 });
     this.aboutPage = page.getByTestId('about-page');
     this.routeError = page.getByTestId('route-error');
     this.appError = page.getByTestId('app-error');
