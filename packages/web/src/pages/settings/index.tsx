@@ -14,7 +14,7 @@ export function SettingsPage() {
 
   return (
     <section
-      className="max-w-2xl space-y-4"
+      className="mx-auto max-w-2xl space-y-4"
       aria-label="Settings"
       data-testid="settings-page"
     >
