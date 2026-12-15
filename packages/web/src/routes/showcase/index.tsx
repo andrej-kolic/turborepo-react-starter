@@ -1,8 +1,12 @@
 /**
- * Showcase page route (`/showcase`). `index.lazy.tsx` imports its component
- * from `src/pages/`, so it loads in its own file.
+ * `/showcase` has no page of its own: it opens the first page in the showcase
+ * menu.
  */
 
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/showcase/')();
+export const Route = createFileRoute('/showcase/')({
+  beforeLoad: () => {
+    redirect({ to: '/showcase/asset-imports', replace: true, throw: true });
+  },
+});

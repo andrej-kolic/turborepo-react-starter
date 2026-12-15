@@ -53,7 +53,6 @@ This table lists the template repo's test IDs. A repo made from it lists its own
 | `route-error`    | `RouteError` (router error screen)                              | `packages/web/src/components/RouteError/index.tsx`                      |
 | `not-found`      | `NotFound` (no route matches)                                   | `packages/web/src/components/NotFound/index.tsx`                        |
 | `home-page`      | `HomePage` (`/`)                                                | `packages/web/src/pages/home/index.tsx`                                 |
-| `showcase-page`  | `ShowcasePage` (`/showcase`), demo: the showcase feature        | `packages/web/src/pages/showcase/index.tsx`                             |
 | `about-page`     | `AboutPage` (`/about`)                                          | `packages/web/src/pages/about/index.tsx`                                |
 | `todos-page`     | `TodosPage` (`/todos`), demo: the todos feature                 | `packages/web/src/pages/todos/index.tsx`                                |
 | `settings-page`  | `SettingsPage` (`/settings`)                                    | `packages/web/src/pages/settings/index.tsx`                             |

@@ -26,8 +26,8 @@ describe('/', () => {
     fireEvent.click(within(home).getByRole('link', { name: 'showcase' }));
 
     expect(
-      await screen.findByRole('heading', { name: 'Showcase' }),
+      await screen.findByRole('region', { name: 'Resources' }),
     ).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe('/showcase');
+    expect(router.state.location.pathname).toBe('/showcase/asset-imports');
   });
 });

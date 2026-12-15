@@ -4,29 +4,28 @@ import { AppPage } from '../pages/app.page';
 import { ShowcasePage } from '../pages/showcase.page';
 
 test.describe('showcase', () => {
-  test('opens the showcase from the home page and each component page from the showcase', async ({
+  test('opens the first component page from the home page and the others from the menu', async ({
     page,
   }) => {
     const showcase = new ShowcasePage(page);
     await page.goto('/');
 
     await showcase.openShowcaseFromHome();
-    await expect(showcase.showcasePage).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/showcase');
+    await expect(showcase.resourceCards).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/showcase/asset-imports');
 
-    await showcase.openFromShowcase('Scroller');
+    // /showcase redirects, so Back must skip it
+    await page.goBack();
+    await expect(showcase.homePage).toBeVisible();
+    await showcase.openShowcaseFromHome();
+
+    await showcase.openFromMenu('Scroller');
     await expect(showcase.scroller).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/showcase/scroller');
 
-    await page.goBack();
-    await showcase.openFromShowcase('Errors');
+    await showcase.openFromMenu('Errors');
     await expect(showcase.errorDemos).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/showcase/errors');
-
-    await page.goBack();
-    await showcase.openFromShowcase('Asset imports');
-    await expect(showcase.resourceCards).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/showcase/asset-imports');
   });
 
   test('shows the route error screen on a page error and recovers on Try again', async ({
