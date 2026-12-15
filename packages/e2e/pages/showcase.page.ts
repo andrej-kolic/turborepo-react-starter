@@ -42,7 +42,7 @@ export class ShowcasePage {
   }
 
   async openShowcaseFromHome(): Promise<void> {
-    await this.homePage.getByRole('link', { name: 'showcase' }).click();
+    await this.homePage.getByRole('link', { name: 'See the showcase' }).click();
   }
 
   async openFromMenu(name: string): Promise<void> {

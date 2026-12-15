@@ -24,14 +24,16 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
 
    Other `// demo:` lines, such as the click handlers on the header and card titles, don't belong to these features; delete them whenever you like.
 
-3. Regenerate the route tree and format:
+3. Replace the home page's text in `packages/web/src/pages/home/index.tsx`: its title, subtitle and feature cards describe the template, not your app. Keep the `home-page` test ID and one `<h1>`, which the E2E tests use.
+
+4. Regenerate the route tree and format:
 
    ```bash
    pnpm --filter @repo/web generate:routes
    pnpm format:code
    ```
 
-4. Fix what the checks report, and run them until they pass:
+5. Fix what the checks report, and run them until they pass:
 
    ```bash
    pnpm check:type

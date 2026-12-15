@@ -23,7 +23,9 @@ describe('/', () => {
     const router = renderAt('/');
     const home = await screen.findByRole('region', { name: 'Home' });
 
-    fireEvent.click(within(home).getByRole('link', { name: 'showcase' }));
+    fireEvent.click(
+      within(home).getByRole('link', { name: 'See the showcase' }),
+    );
 
     expect(
       await screen.findByRole('region', { name: 'Resources' }),
