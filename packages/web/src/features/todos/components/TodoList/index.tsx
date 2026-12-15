@@ -5,6 +5,7 @@
  */
 
 import { useTransition } from 'react';
+import { Button, Input } from '@repo/ui';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { todoQueries, type Todo } from '@repo/core';
 import { apiBaseUrl } from '../../../../config/api';
@@ -31,14 +32,14 @@ export function TodoList() {
 
   return (
     <>
-      <form action={addTodo}>
+      <form action={addTodo} className="flex gap-2">
         {/* pattern: a title of only spaces is refused like an empty one. */}
-        <input name="title" aria-label="New todo" required pattern=".*\S.*" />
-        <button type="submit" disabled={isAdding}>
+        <Input name="title" aria-label="New todo" required pattern=".*\S.*" />
+        <Button type="submit" disabled={isAdding}>
           Add
-        </button>
+        </Button>
       </form>
-      <ul>
+      <ul className="space-y-2">
         {shown.map((todo) => (
           <TodoItem
             key={todo.id}
@@ -62,8 +63,8 @@ interface TodoItemProps {
 
 function TodoItem({ todo, disabled, onToggle, onDelete }: TodoItemProps) {
   return (
-    <li>
-      <label>
+    <li className="flex items-center justify-between gap-2">
+      <label className="flex items-center gap-2">
         <input
           type="checkbox"
           checked={todo.done}
@@ -72,14 +73,15 @@ function TodoItem({ todo, disabled, onToggle, onDelete }: TodoItemProps) {
         />
         {todo.title}
       </label>
-      <button
-        type="button"
+      <Button
+        variant="destructive"
+        size="sm"
         disabled={disabled}
         onClick={onDelete}
         aria-label={`Delete ${todo.title}`}
       >
         Delete
-      </button>
+      </Button>
     </li>
   );
 }

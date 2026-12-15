@@ -5,7 +5,7 @@ import './styles.css';
 export function ResourceCards() {
   return (
     <section
-      className="ResourceCards"
+      className="flex flex-wrap gap-5"
       aria-label="Resources"
       data-testid="resource-cards"
     >
@@ -22,7 +22,9 @@ export function ResourceCards() {
 
       <Card
         title="Css image"
-        image={<div className="ResourceCards__card-image"></div>}
+        image={
+          <div className="ResourceCards__card-image size-10 bg-cover bg-center"></div>
+        }
       >
         <div>{"background-image: url('./assets/pic.svg')"}</div>
       </Card>

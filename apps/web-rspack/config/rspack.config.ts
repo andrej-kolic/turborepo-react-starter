@@ -2,6 +2,7 @@ import path from 'node:path';
 import pkg from '../package.json' with { type: 'json' };
 import util from 'util';
 import { rspack, type Configuration } from '@rspack/core';
+import tailwindcss from '@tailwindcss/postcss';
 import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
 import {
   defineEnvironmentVariables,
@@ -201,6 +202,8 @@ const rspackConfig = (
         },
         {
           test: /\.css$/i,
+          loader: 'postcss-loader',
+          options: { postcssOptions: { plugins: [tailwindcss()] } },
           type: 'css',
         },
         {

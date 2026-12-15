@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@repo/ui';
 
 // throws during render, not in the click handler, because error boundaries only
 // catch render errors
@@ -10,12 +11,6 @@ export function RouteErrorButton() {
   }
 
   return (
-    <button
-      type="button"
-      className="Button"
-      onClick={() => setShouldThrow(true)}
-    >
-      Throw route error
-    </button>
+    <Button onClick={() => setShouldThrow(true)}>Throw route error</Button>
   );
 }

@@ -9,9 +9,9 @@ import { AppErrorThrower } from './features/showcase/components/AppErrorThrower'
 import { router } from './app/router';
 import { getEnvironmentVariables } from './config/environment';
 
-import '@repo/ui/theme.css';
 import './styles.css';
 import './app/env-guards';
+import './app/theme';
 
 const { BUILD_ENVIRONMENT, BUNDLER, APP_REACT_VERSION } =
   getEnvironmentVariables();

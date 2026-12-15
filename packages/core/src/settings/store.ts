@@ -14,6 +14,7 @@ import {
 const settingsSchema = z.object({
   /** The user's name; empty when not set. */
   username: z.string(),
+  theme: z.enum(['dark', 'light']),
   hideCompleted: z.boolean(), // demo: the todos feature
 });
 
@@ -21,31 +22,37 @@ export type Settings = z.infer<typeof settingsSchema>;
 
 export interface SettingsState extends Settings {
   setUsername: (username: string) => void;
+  setTheme: (theme: Settings['theme']) => void;
   setHideCompleted: (hideCompleted: boolean) => void; // demo: the todos feature
 }
 
 /**
- * A settings store saved to `storage` under the key `settings`: `localStorage`
- * on the web, AsyncStorage on React Native, a file for a CLI. With async
- * storage, saved settings load after the store is made.
+ * A settings store saved under the key `settings` to the storage `getStorage`
+ * returns: `localStorage` on the web, AsyncStorage on React Native, a file for
+ * a CLI. With async storage, saved settings load after the store is made.
+ * When `getStorage` throws, as `() => localStorage` does in a browser that
+ * blocks storage, the store still works but its settings are not saved.
  * Saved settings with a wrong type, such as `username: 42`, are ignored and the
  * defaults kept; a missing one keeps its default.
  * React reads it with Zustand's `useStore`, other code with `getState()`.
  */
-export function createSettingsStore(storage: StateStorage) {
+export function createSettingsStore(getStorage: () => StateStorage) {
   return createStore<SettingsState>()(
     persist(
       (set) => ({
         username: '',
+        theme: 'dark',
         hideCompleted: false, // demo: the todos feature
         setUsername: (username) => set({ username }),
+        setTheme: (theme) => set({ theme }),
         setHideCompleted: (hideCompleted) => set({ hideCompleted }), // demo: the todos feature
       }),
       {
         name: 'settings',
-        storage: createJSONStorage(() => storage),
+        storage: createJSONStorage(getStorage),
         partialize: (state): Settings => ({
           username: state.username,
+          theme: state.theme,
           hideCompleted: state.hideCompleted, // demo: the todos feature
         }),
         merge: (saved, current) => {

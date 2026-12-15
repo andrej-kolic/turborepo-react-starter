@@ -14,12 +14,12 @@ const sizeLimitConfig = [
   {
     name: 'JavaScript',
     path: ['dist/assets/*.js', `!${SENTRY_FILES}`],
-    limit: '135 kB',
+    limit: '180 kB',
   },
   {
     name: 'CSS',
     path: 'dist/assets/*.css',
-    limit: '3 kB',
+    limit: '8.4 kB',
   },
   {
     name: 'Everything downloaded',
@@ -30,9 +30,12 @@ const sizeLimitConfig = [
       // Every build copies MSW's service worker from public/, but only a
       // page with the mocked API downloads it.
       '!dist/mockServiceWorker.js',
+      // Every build has one Roboto file per alphabet, but a browser downloads
+      // only those a page's text uses: for English, just the Latin one.
+      '!dist/assets/roboto-{cyrillic,greek,latin-ext,math,symbols,vietnamese}*.woff2',
       `!${SENTRY_FILES}`,
     ],
-    limit: '268 kB',
+    limit: '370 kB',
   },
   // Only builds with APP_REACT_SENTRY_DSN have the file; size-limit fails a
   // check that finds none.

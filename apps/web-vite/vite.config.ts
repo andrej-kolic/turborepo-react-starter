@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
 import util from 'util';
 import pkg from './package.json' with { type: 'json' };
@@ -78,7 +79,7 @@ export default defineConfig((configEnv) => {
       strictPort: true,
     },
 
-    plugins: [react()],
+    plugins: [react(), tailwindcss()],
 
     // Exclude workspace packages from pre-bundling so Vite's transform pipeline
     // handles them.
