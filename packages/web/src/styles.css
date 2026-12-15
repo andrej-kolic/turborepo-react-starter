@@ -3,20 +3,6 @@
 /* Tailwind skips node_modules, where this package is linked, so name it here. */
 @source '.';
 
-/* A layer of its own, because CSS can't fade only an element's background. The theme's background
-   color shows through it. */
-body::before {
-  content: '';
-  /* sized to the window, not the page, so pages of any height show the same background */
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  /* image should be in src/assets folder, but this is to test css url transform */
-  background-image: url('./assets/bg-pattern.webp');
-  background-size: cover;
-  opacity: 0.5;
-}
-
 /* Tailwind resets headings and links to plain text. */
 @layer base {
   h1 {
@@ -25,11 +11,4 @@ body::before {
   a {
     @apply underline underline-offset-4;
   }
-}
-
-/* A glow in the background color, so text stays readable on the photo. */
-@utility text-glow {
-  text-shadow:
-    0 0 6px var(--background),
-    0 0 42px var(--background);
 }

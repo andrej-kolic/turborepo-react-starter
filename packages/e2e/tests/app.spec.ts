@@ -33,16 +33,17 @@ test.describe('app smoke', () => {
     },
   );
 
-  test('shows the build version and environment in the header', async ({
+  test('shows the build version and environment on the about page', async ({
     page,
   }) => {
     const appPage = new AppPage(page);
     await appPage.goto();
+    await appPage.openAboutByLink();
 
     // Format, not exact values: a TARGET_URL preview may be built from another
     // .env.
     const environments = environmentSchema.shape.BUILD_ENVIRONMENT.options;
-    await expect(appPage.header).toContainText(
+    await expect(appPage.aboutPage).toContainText(
       new RegExp(String.raw`v\d+\.\d+\.\d+\S* - (${environments.join('|')})`),
     );
   });

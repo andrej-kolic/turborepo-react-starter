@@ -11,7 +11,7 @@ export function ThemeSwitch() {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       size="icon"
       aria-label={`Switch to ${other} theme`}
       onClick={() => setTheme(other)}

@@ -29,6 +29,8 @@ catalog:
   '@tailwindcss/vite': 4.3.5
   '@tailwindcss/postcss': 4.3.5
   postcss: 8.5.35
+  # Icons (@repo/ui, @repo/web)
+  lucide-react: 1.91.0
 
   # Lint
   oxlint: 1.96.0

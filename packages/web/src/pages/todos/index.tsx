@@ -11,7 +11,7 @@ export function TodosPage() {
 
   return (
     <section
-      className="max-w-md space-y-4"
+      className="max-w-2xl space-y-4"
       aria-label="Todos"
       data-testid="todos-page"
     >

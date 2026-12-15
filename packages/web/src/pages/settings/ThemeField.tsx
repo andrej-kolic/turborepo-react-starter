@@ -13,7 +13,7 @@ export function ThemeField() {
   const setTheme = useSettings((state) => state.setTheme);
 
   return (
-    <div className="space-y-1.5">
+    <div>
       <div id="theme-label">Theme</div>
       <ToggleGroup
         aria-labelledby="theme-label"

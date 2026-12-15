@@ -228,6 +228,9 @@ catalogs:
     jsdom:
       specifier: 31.0.1
       version: 31.0.1
+    lucide-react:
+      specifier: 1.91.0
+      version: 1.91.0
     msw:
       specifier: 3.0.9
       version: 3.0.9
@@ -818,6 +821,9 @@ importers:
       cn:
         specifier: 0.5.2
         version: 0.5.2
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
       shadcn:
         specifier: 4.24.1
         version: 4.24.1(supports-color@7.2.0)
@@ -889,7 +895,7 @@ importers:
         specifier: 1.171.0
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
-        specifier: 1.91.0
+        specifier: 'catalog:'
         version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
