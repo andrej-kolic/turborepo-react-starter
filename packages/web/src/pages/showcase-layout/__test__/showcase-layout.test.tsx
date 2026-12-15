@@ -45,9 +45,9 @@ describe('showcase layout', () => {
   });
 
   it('showsNoMenu_whenPageOutsideShowcaseOpened', async () => {
-    renderAt('/about');
+    renderAt('/settings');
 
-    await screen.findByRole('region', { name: 'About' });
+    await screen.findByRole('region', { name: 'Settings' });
     expect(
       screen.queryByRole('navigation', { name: 'Showcase pages' }),
     ).not.toBeInTheDocument();

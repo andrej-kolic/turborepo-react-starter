@@ -33,7 +33,7 @@ export class TodosPage {
    * Follows a link in the main navigation, as a visitor would: the page doesn't
    * reload.
    */
-  async openByLink(name: 'Todos' | 'Settings' | 'About'): Promise<void> {
+  async openByLink(name: 'Todos' | 'Settings'): Promise<void> {
     await this.page
       .getByRole('navigation', { name: 'Main' })
       .getByRole('link', { name })

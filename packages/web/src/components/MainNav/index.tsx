@@ -25,9 +25,6 @@ export function MainNav() {
       <Link to="/settings" className={linkClass}>
         Settings
       </Link>
-      <Link to="/about" className={linkClass}>
-        About
-      </Link>
     </nav>
   );
 }

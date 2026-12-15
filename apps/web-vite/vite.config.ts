@@ -48,7 +48,7 @@ export default defineConfig((configEnv) => {
   debuglog('Runtime environment Variables:', environmentVariables);
 
   return {
-    // Absolute asset URLs, so a deep link like /about/x still loads
+    // Absolute asset URLs, so a deep link like /settings/x still loads
     // /assets/...; the app must be served from the domain root.
     base: '/',
 

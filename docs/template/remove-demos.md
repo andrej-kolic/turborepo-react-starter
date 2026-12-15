@@ -24,7 +24,10 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
 
    Other `// demo:` lines, such as the click handler on the card title, don't belong to these features; delete them whenever you like.
 
-3. Replace the home page's text in `packages/web/src/pages/home/index.tsx`: its title, subtitle and feature cards describe the template, not your app. Keep the `home-page` test ID and one `<h1>`, which the E2E tests use.
+3. Replace what describes the template, not your app. The E2E tests use the parts to keep.
+
+   - Home page, `packages/web/src/pages/home/index.tsx`: replace the title, subtitle and cards. Keep the `home-page` test ID and one `<h1>`.
+   - Footer, `packages/web/src/components/Footer/index.tsx`: replace the GitHub link. Keep the `app-footer` test ID, and the version and environment.
 
 4. Regenerate the route tree and format:
 

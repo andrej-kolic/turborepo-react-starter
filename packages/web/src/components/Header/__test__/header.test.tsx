@@ -3,7 +3,7 @@ import { renderAt } from '../../../app/__test__/render-at';
 
 describe('Header', () => {
   it('showsTitlePageLinksAndThemeButton_whenPageOpened', async () => {
-    renderAt('/about');
+    renderAt('/settings');
 
     const header = within(await screen.findByRole('banner'));
     expect(header.getByText('Test app')).toBeInTheDocument();
@@ -12,7 +12,7 @@ describe('Header', () => {
   });
 
   it('opensHomePage_whenLogoAndTitleClicked', async () => {
-    const router = renderAt('/about');
+    const router = renderAt('/settings');
     const header = within(await screen.findByRole('banner'));
 
     fireEvent.click(header.getByRole('link', { name: 'Test app' }));

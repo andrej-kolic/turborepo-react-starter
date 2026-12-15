@@ -55,7 +55,7 @@ test.describe('todo page', () => {
     await todos.add('Book flights');
     await expect(todos.titles).toHaveText([...SAMPLES, 'Book flights']);
 
-    await todos.openByLink('About');
+    await todos.openByLink('Settings');
     await todos.openByLink('Todos');
     await expect(todos.titles).toHaveText([...SAMPLES, 'Book flights']);
   });
@@ -93,7 +93,7 @@ test.describe('todo page', () => {
     await todos.toggle('Water the plants');
     await expect(todos.checkbox('Water the plants')).toBeChecked();
 
-    await todos.openByLink('About');
+    await todos.openByLink('Settings');
     await todos.openByLink('Todos');
     await expect(todos.checkbox('Water the plants')).toBeChecked();
   });
@@ -107,7 +107,7 @@ test.describe('todo page', () => {
     await todos.remove('Call the bank');
     await expect(todos.titles).toHaveText(['Buy milk', 'Water the plants']);
 
-    await todos.openByLink('About');
+    await todos.openByLink('Settings');
     await todos.openByLink('Todos');
     await expect(todos.titles).toHaveText(['Buy milk', 'Water the plants']);
   });

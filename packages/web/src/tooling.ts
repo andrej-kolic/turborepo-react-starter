@@ -62,9 +62,4 @@ export const pages = [
     source: 'src/pages/settings/index.tsx',
     testId: 'settings-page',
   },
-  {
-    path: '/about',
-    source: 'src/pages/about/index.tsx',
-    testId: 'about-page',
-  },
 ] as const;

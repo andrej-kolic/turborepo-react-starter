@@ -1,11 +1,11 @@
 /**
  * Shared helper for the E2E tests that open the app's pages: the layout, the
- * home page and the about page.
+ * home page and the settings page.
  *
- * It knows how to find the pages' parts (main, header, error screens) and how
- * to do what a test needs (open a page, follow a menu link, click "Try again",
- * switch the tab away), so each test calls `appPage.openAboutByLink()` instead
- * of repeating how to find that link.
+ * It knows how to find the pages' parts (main, header, footer, error screens)
+ * and how to do what a test needs (open a page, follow a menu link, click "Try
+ * again", switch the tab away), so each test calls
+ * `appPage.openSettingsByLink()` instead of repeating how to find that link.
  */
 
 import {
@@ -19,9 +19,10 @@ export class AppPage {
   readonly page: Page;
   readonly main: Locator;
   readonly header: Locator;
+  readonly footer: Locator;
   readonly homePage: Locator;
   readonly homeTitle: Locator;
-  readonly aboutPage: Locator;
+  readonly settingsPage: Locator;
   readonly routeError: Locator;
   readonly appError: Locator;
 
@@ -29,9 +30,10 @@ export class AppPage {
     this.page = page;
     this.main = page.locator('main');
     this.header = page.getByTestId('app-header');
+    this.footer = page.getByTestId('app-footer');
     this.homePage = page.getByTestId('home-page');
     this.homeTitle = this.homePage.getByRole('heading', { level: 1 });
-    this.aboutPage = page.getByTestId('about-page');
+    this.settingsPage = page.getByTestId('settings-page');
     this.routeError = page.getByTestId('route-error');
     this.appError = page.getByTestId('app-error');
   }
@@ -58,12 +60,13 @@ export class AppPage {
     await expect(this.main).toBeVisible();
     await expect(this.header).toBeVisible();
     await expect(this.homePage).toBeVisible();
+    await expect(this.footer).toBeVisible();
   }
 
-  async openAboutByLink(): Promise<void> {
+  async openSettingsByLink(): Promise<void> {
     await this.page
       .getByRole('navigation', { name: 'Main' })
-      .getByRole('link', { name: 'About' })
+      .getByRole('link', { name: 'Settings' })
       .click();
   }
 
