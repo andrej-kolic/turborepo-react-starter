@@ -1,17 +1,21 @@
-import { screen, within } from '@testing-library/react';
-import { renderAt } from '../../../app/__test__/render-at';
-import { getEnvironmentVariables } from '../../../config/environment';
+import { render, screen } from '@testing-library/react';
 
 describe('Footer', () => {
-  it('showsEnvironmentAndSourceLink_whenPageOpened', async () => {
-    const { BUILD_ENVIRONMENT } = getEnvironmentVariables();
-    renderAt('/settings');
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
 
-    const footer = within(await screen.findByRole('contentinfo'));
-    // Only the environment: unit tests have no version, the E2E tests check it.
-    expect(
-      footer.getByText(BUILD_ENVIRONMENT, { exact: false }),
-    ).toBeInTheDocument();
-    expect(footer.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
+  it('showsVersionEnvironmentAndSourceLink_whenRendered', async () => {
+    vi.stubEnv('APP_REACT_VERSION', '1.2.3');
+    vi.stubEnv('BUILD_ENVIRONMENT', 'staging');
+    // The app reads these values once, on import, so import it after setting
+    // them.
+    vi.resetModules();
+    const { Footer } = await import('..');
+
+    render(<Footer />);
+
+    expect(screen.getByText('v1.2.3 · staging')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
   });
 });
