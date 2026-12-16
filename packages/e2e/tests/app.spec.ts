@@ -33,6 +33,18 @@ test.describe('app smoke', () => {
     },
   );
 
+  test('opens the architecture page from the menu', async ({ page }) => {
+    const appPage = new AppPage(page);
+    await appPage.goto();
+
+    await appPage.openArchitectureByLink();
+
+    await expect(
+      appPage.architecturePage.getByRole('heading', { level: 1 }),
+    ).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/architecture');
+  });
+
   test('shows the build version and environment in the footer', async ({
     page,
   }) => {

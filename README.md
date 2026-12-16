@@ -50,6 +50,8 @@ pnpm dev:ui     # Storybook for @repo/ui
 
 ## What's inside
 
+![Diagram of the template: three bundler apps wrap @repo/web, which loads data through @repo/core and builds screens from @repo/ui](docs/template/images/architecture.png)
+
 Apps (`apps/`):
 
 - `web-vite`, `web-rspack`, `web-esbuild`: the same app on three bundlers
@@ -59,7 +61,7 @@ Packages (`packages/`) export source with no build step of their own, except `co
 
 - `web`: the React app, developed as a library
 - `core`: logic every client shares (API functions, models, settings store, mocked API), with no React, DOM or Node APIs: [add a feature](docs/template/core.md)
-- `ui`: stub React component library
+- `ui`: shadcn/ui components and the dark and light theme: [style the app](docs/template/styling.md)
 - `commons`: stub shared library, compiled with tsdown; apps import its `dist/`, which Turbo builds first
 - `client-types`: bundler-neutral types for client code (`import.meta.env`, asset imports) and the Zod schema the build validates env values against
 - `dev-tools`: development helpers, not for app code
@@ -79,6 +81,7 @@ Every app builds for the `browserslist` query in the root `package.json`, `basel
 Docs about this template live in `docs/template/`. A repo made from it never adds its own text there: it syncs them from [`andrej-kolic/turborepo-react-starter`](https://github.com/andrej-kolic/turborepo-react-starter) and deletes the text about code it removed. Its own docs go in the rest of `docs/`. Why: [T0033-no-project-text-in-template-docs](docs/template/decisions/T0033-no-project-text-in-template-docs.md)
 
 - [`docs/template/features.md`](docs/template/features.md): everything this template does for you
+- [`docs/template/styling.md`](docs/template/styling.md): add a shadcn component, change the theme
 - [`docs/template/remove-demos.md`](docs/template/remove-demos.md): remove the todo and showcase demos
 - [`docs/template/e2e.md`](docs/template/e2e.md): run and extend the E2E tests
 - [`docs/template/bundle-size.md`](docs/template/bundle-size.md): the bundle size check, how to block merges on it, and how to raise a limit
