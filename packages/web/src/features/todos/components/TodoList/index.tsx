@@ -33,7 +33,10 @@ export function TodoList() {
 
   return (
     <>
-      <form action={addTodo} className="flex gap-2">
+      <form
+        action={addTodo}
+        className="flex gap-2 rounded-2xl bg-card p-2 ring-1 ring-foreground/10"
+      >
         {/* pattern: a title of only spaces is refused like an empty one. */}
         <Input
           name="title"
