@@ -5,6 +5,7 @@
 
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import type { QueryClient } from '@tanstack/react-query';
+import { Background } from '../components/Background';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { NotFound } from '../components/NotFound';
@@ -34,9 +35,12 @@ function RootLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <Header title={title} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8">
-        <Outlet />
-      </main>
+      <div className="relative flex flex-1 flex-col">
+        <Background />
+        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8">
+          <Outlet />
+        </main>
+      </div>
       <Footer />
     </div>
   );
