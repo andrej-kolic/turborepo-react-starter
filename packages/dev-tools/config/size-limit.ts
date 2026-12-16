@@ -19,7 +19,7 @@ const sizeLimitConfig = [
   {
     name: 'CSS',
     path: 'dist/assets/*.css',
-    limit: '8.4 kB',
+    limit: '10 kB',
   },
   {
     name: 'Everything downloaded',

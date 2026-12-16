@@ -43,19 +43,20 @@ Kebab-case, unique within a rendered page, no package prefix (`app-header`, not 
 
 This table lists the template repo's test IDs. A repo made from it lists its own in `docs/test-ids.md`, with the same columns, and deletes the rows of components it removed: [T0033-no-project-text-in-template-docs](decisions/T0033-no-project-text-in-template-docs.md).
 
-| `data-testid`    | Component                                                       | File                                                                    |
-| ---------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `app-header`     | `Header`                                                        | `packages/web/src/components/Header/index.tsx`                          |
-| `app-footer`     | `Footer`                                                        | `packages/web/src/components/Footer/index.tsx`                          |
-| `resource-cards` | `ResourceCards`, demo: the showcase feature                     | `packages/web/src/features/showcase/components/ResourceCards/index.tsx` |
-| `scroller`       | `Scroller` (via `DynamicList` prop), demo: the showcase feature | `packages/web/src/features/showcase/components/Scroller/index.tsx`      |
-| `error-demos`    | `ErrorDemos`, demo: the showcase feature                        | `packages/web/src/features/showcase/components/ErrorDemos/index.tsx`    |
-| `app-error`      | `AppErrorBoundary` fallback                                     | `packages/web/src/components/AppErrorBoundary/index.tsx`                |
-| `route-error`    | `RouteError` (router error screen)                              | `packages/web/src/components/RouteError/index.tsx`                      |
-| `not-found`      | `NotFound` (no route matches)                                   | `packages/web/src/components/NotFound/index.tsx`                        |
-| `home-page`      | `HomePage` (`/`)                                                | `packages/web/src/pages/home/index.tsx`                                 |
-| `todos-page`     | `TodosPage` (`/todos`), demo: the todos feature                 | `packages/web/src/pages/todos/index.tsx`                                |
-| `settings-page`  | `SettingsPage` (`/settings`)                                    | `packages/web/src/pages/settings/index.tsx`                             |
+| `data-testid`       | Component                                                       | File                                                                    |
+| ------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `app-header`        | `Header`                                                        | `packages/web/src/components/Header/index.tsx`                          |
+| `app-footer`        | `Footer`                                                        | `packages/web/src/components/Footer/index.tsx`                          |
+| `resource-cards`    | `ResourceCards`, demo: the showcase feature                     | `packages/web/src/features/showcase/components/ResourceCards/index.tsx` |
+| `scroller`          | `Scroller` (via `DynamicList` prop), demo: the showcase feature | `packages/web/src/features/showcase/components/Scroller/index.tsx`      |
+| `error-demos`       | `ErrorDemos`, demo: the showcase feature                        | `packages/web/src/features/showcase/components/ErrorDemos/index.tsx`    |
+| `app-error`         | `AppErrorBoundary` fallback                                     | `packages/web/src/components/AppErrorBoundary/index.tsx`                |
+| `route-error`       | `RouteError` (router error screen)                              | `packages/web/src/components/RouteError/index.tsx`                      |
+| `not-found`         | `NotFound` (no route matches)                                   | `packages/web/src/components/NotFound/index.tsx`                        |
+| `home-page`         | `HomePage` (`/`)                                                | `packages/web/src/pages/home/index.tsx`                                 |
+| `todos-page`        | `TodosPage` (`/todos`), demo: the todos feature                 | `packages/web/src/pages/todos/index.tsx`                                |
+| `architecture-page` | `ArchitecturePage` (`/architecture`)                            | `packages/web/src/pages/architecture/index.tsx`                         |
+| `settings-page`     | `SettingsPage` (`/settings`)                                    | `packages/web/src/pages/settings/index.tsx`                             |
 
 `@repo/ui` components with a `data-testid` prop:
 
