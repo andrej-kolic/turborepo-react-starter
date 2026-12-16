@@ -43,7 +43,7 @@ test.describe('app smoke', () => {
     // .env.
     const environments = environmentSchema.shape.BUILD_ENVIRONMENT.options;
     await expect(appPage.footer).toContainText(
-      new RegExp(String.raw`v\d+\.\d+\.\d+\S* - (${environments.join('|')})`),
+      new RegExp(String.raw`v\d+\.\d+\.\d+\S* · (${environments.join('|')})`),
     );
   });
 });
