@@ -5,8 +5,9 @@
 
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import type { QueryClient } from '@tanstack/react-query';
+import { Background } from '../components/Background';
+import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
-import { MainNav } from '../components/MainNav';
 import { NotFound } from '../components/NotFound';
 import { debugLog } from '../utils/debug';
 
@@ -15,7 +16,7 @@ import { debugLog } from '../utils/debug';
 debugLog();
 
 // Exported because the route types TypeScript infers in other files name it,
-// such as `Route` in `routes/about.tsx`; an unexported interface fails there
+// such as `Route` in `routes/settings.tsx`; an unexported interface fails there
 // with TS4023, where a type alias was copied in.
 export interface RouterContext {
   title: string;
@@ -32,10 +33,15 @@ function RootLayout() {
   const { title } = Route.useRouteContext();
 
   return (
-    <main className="flex flex-col gap-7.5 border-2 border-dashed border-foreground/30 p-5">
+    <div className="flex min-h-dvh flex-col">
       <Header title={title} />
-      <MainNav />
-      <Outlet />
-    </main>
+      <div className="relative flex flex-1 flex-col">
+        <Background />
+        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8">
+          <Outlet />
+        </main>
+      </div>
+      <Footer />
+    </div>
   );
 }

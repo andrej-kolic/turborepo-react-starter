@@ -14,22 +14,27 @@ export function SettingsPage() {
 
   return (
     <section
-      className="max-w-sm space-y-4"
+      className="mx-auto max-w-2xl space-y-4"
       aria-label="Settings"
       data-testid="settings-page"
     >
       <h1>Settings</h1>
-      <label htmlFor="username" className="block space-y-1.5">
-        Username
-        <Input
-          id="username"
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-        />
-      </label>
-      <ThemeField />
-      {/* demo: the todos feature */}
-      <HideCompletedToggle />
+      {/* Each child is one row: the setting's name, then its control. */}
+      <div className="divide-y rounded-2xl bg-card ring-1 ring-foreground/10 *:flex *:min-h-14 *:items-center *:justify-between *:gap-4 *:px-4 *:py-2">
+        <label htmlFor="username">
+          Username
+          <Input
+            id="username"
+            className="max-w-60"
+            placeholder="Your name"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+          />
+        </label>
+        <ThemeField />
+        {/* demo: the todos feature */}
+        <HideCompletedToggle />
+      </div>
     </section>
   );
 }

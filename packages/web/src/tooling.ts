@@ -41,12 +41,6 @@ export const pages = [
   },
   // demo: the showcase feature
   {
-    path: '/showcase',
-    source: 'src/pages/showcase/index.tsx',
-    testId: 'showcase-page',
-  },
-  // demo: the showcase feature
-  {
     path: '/showcase/asset-imports',
     source: 'src/features/showcase/components/ResourceCards/index.tsx',
     testId: 'resource-cards',
@@ -67,10 +61,5 @@ export const pages = [
     path: '/settings',
     source: 'src/pages/settings/index.tsx',
     testId: 'settings-page',
-  },
-  {
-    path: '/about',
-    source: 'src/pages/about/index.tsx',
-    testId: 'about-page',
   },
 ] as const;

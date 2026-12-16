@@ -3,6 +3,7 @@
  * todo list hides completed todos while it is on.
  */
 
+import { Checkbox } from '@repo/ui';
 import { useSettings } from '../../../../stores/settings';
 
 export function HideCompletedToggle() {
@@ -10,13 +11,9 @@ export function HideCompletedToggle() {
   const setHideCompleted = useSettings((state) => state.setHideCompleted);
 
   return (
-    <label className="flex items-center gap-2">
-      <input
-        type="checkbox"
-        checked={hideCompleted}
-        onChange={(event) => setHideCompleted(event.target.checked)}
-      />
+    <label>
       Hide completed todos
+      <Checkbox checked={hideCompleted} onCheckedChange={setHideCompleted} />
     </label>
   );
 }

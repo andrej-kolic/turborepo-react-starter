@@ -79,7 +79,7 @@ const rspackConfig = (
     // infra deploy).
     output: {
       path: distPath,
-      // Absolute asset URLs, so a deep link like /about/x still loads
+      // Absolute asset URLs, so a deep link like /settings/x still loads
       // /assets/...; the app must be served from the domain root.
       publicPath: '/',
       filename: `assets/[name]${hash}.js`,

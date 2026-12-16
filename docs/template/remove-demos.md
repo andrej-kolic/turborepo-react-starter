@@ -22,16 +22,21 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
    - A mark on a line of its own: delete it and the element or block right below it.
    - Any other line with the mark, such as an import or a table row: delete the line.
 
-   Other `// demo:` lines, such as the click handlers on the header and card titles, don't belong to these features; delete them whenever you like.
+   Other `// demo:` lines, such as the click handler on the card title, don't belong to these features; delete them whenever you like.
 
-3. Regenerate the route tree and format:
+3. Replace what describes the template, not your app. The E2E tests use the parts to keep.
+
+   - Home page, `packages/web/src/pages/home/index.tsx`: replace the title, subtitle and cards. Keep the `home-page` test ID and one `<h1>`.
+   - Footer, `packages/web/src/components/Footer/index.tsx`: replace the GitHub link. Keep the `app-footer` test ID, and the version and environment.
+
+4. Regenerate the route tree and format:
 
    ```bash
    pnpm --filter @repo/web generate:routes
    pnpm format:code
    ```
 
-4. Fix what the checks report, and run them until they pass:
+5. Fix what the checks report, and run them until they pass:
 
    ```bash
    pnpm check:type

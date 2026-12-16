@@ -33,11 +33,11 @@ export function ErrorScreen({
       data-testid={testId}
     >
       {/* the button that threw is gone, so move keyboard focus here */}
-      <h1 className="text-glow" tabIndex={-1} ref={focusOnMount}>
+      <h1 tabIndex={-1} ref={focusOnMount}>
         Something went wrong
       </h1>
       {showErrorMessage && (
-        <pre className="whitespace-pre-wrap text-glow wrap-anywhere">
+        <pre className="whitespace-pre-wrap wrap-anywhere">
           {getErrorMessage(error) ?? String(error)}
         </pre>
       )}

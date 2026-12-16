@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShowcaseRouteRouteImport } from './routes/showcase/route'
 import { Route as TodosRouteImport } from './routes/todos'
 import { Route as ShowcaseIndexRouteImport } from './routes/showcase/index'
 import { Route as ShowcaseAssetImportsRouteImport } from './routes/showcase/asset-imports'
@@ -23,53 +23,53 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/about.lazy').then((d) => d.Route))
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/settings.lazy').then((d) => d.Route))
+const ShowcaseRouteRoute = ShowcaseRouteRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/showcase/route.lazy').then((d) => d.Route),
+)
 const TodosRoute = TodosRouteImport.update({
   id: '/todos',
   path: '/todos',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/todos.lazy').then((d) => d.Route))
 const ShowcaseIndexRoute = ShowcaseIndexRouteImport.update({
-  id: '/showcase/',
-  path: '/showcase/',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() =>
-  import('./routes/showcase/index.lazy').then((d) => d.Route),
-)
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShowcaseRouteRoute,
+} as any)
 const ShowcaseAssetImportsRoute = ShowcaseAssetImportsRouteImport.update({
-  id: '/showcase/asset-imports',
-  path: '/showcase/asset-imports',
-  getParentRoute: () => rootRouteImport,
+  id: '/asset-imports',
+  path: '/asset-imports',
+  getParentRoute: () => ShowcaseRouteRoute,
 } as any).lazy(() =>
   import('./routes/showcase/asset-imports.lazy').then((d) => d.Route),
 )
 const ShowcaseErrorsRoute = ShowcaseErrorsRouteImport.update({
-  id: '/showcase/errors',
-  path: '/showcase/errors',
-  getParentRoute: () => rootRouteImport,
+  id: '/errors',
+  path: '/errors',
+  getParentRoute: () => ShowcaseRouteRoute,
 } as any).lazy(() =>
   import('./routes/showcase/errors.lazy').then((d) => d.Route),
 )
 const ShowcaseScrollerRoute = ShowcaseScrollerRouteImport.update({
-  id: '/showcase/scroller',
-  path: '/showcase/scroller',
-  getParentRoute: () => rootRouteImport,
+  id: '/scroller',
+  path: '/scroller',
+  getParentRoute: () => ShowcaseRouteRoute,
 } as any).lazy(() =>
   import('./routes/showcase/scroller.lazy').then((d) => d.Route),
 )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/showcase': typeof ShowcaseRouteRouteWithChildren
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
@@ -79,7 +79,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
@@ -90,7 +89,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/showcase': typeof ShowcaseRouteRouteWithChildren
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
@@ -102,7 +101,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
+    | '/showcase'
     | '/settings'
     | '/todos'
     | '/showcase/asset-imports'
@@ -112,7 +111,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
     | '/settings'
     | '/todos'
     | '/showcase/asset-imports'
@@ -122,7 +120,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/about'
+    | '/showcase'
     | '/settings'
     | '/todos'
     | '/showcase/asset-imports'
@@ -133,13 +131,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  ShowcaseRouteRoute: typeof ShowcaseRouteRouteWithChildren
   SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
-  ShowcaseAssetImportsRoute: typeof ShowcaseAssetImportsRoute
-  ShowcaseErrorsRoute: typeof ShowcaseErrorsRoute
-  ShowcaseScrollerRoute: typeof ShowcaseScrollerRoute
-  ShowcaseIndexRoute: typeof ShowcaseIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -151,18 +145,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/todos': {
@@ -174,44 +168,58 @@ declare module '@tanstack/react-router' {
     }
     '/showcase/': {
       id: '/showcase/'
-      path: '/showcase'
+      path: '/'
       fullPath: '/showcase/'
       preLoaderRoute: typeof ShowcaseIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ShowcaseRouteRoute
     }
     '/showcase/asset-imports': {
       id: '/showcase/asset-imports'
-      path: '/showcase/asset-imports'
+      path: '/asset-imports'
       fullPath: '/showcase/asset-imports'
       preLoaderRoute: typeof ShowcaseAssetImportsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ShowcaseRouteRoute
     }
     '/showcase/errors': {
       id: '/showcase/errors'
-      path: '/showcase/errors'
+      path: '/errors'
       fullPath: '/showcase/errors'
       preLoaderRoute: typeof ShowcaseErrorsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ShowcaseRouteRoute
     }
     '/showcase/scroller': {
       id: '/showcase/scroller'
-      path: '/showcase/scroller'
+      path: '/scroller'
       fullPath: '/showcase/scroller'
       preLoaderRoute: typeof ShowcaseScrollerRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ShowcaseRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  SettingsRoute: SettingsRoute,
-  TodosRoute: TodosRoute,
+interface ShowcaseRouteRouteChildren {
+  ShowcaseAssetImportsRoute: typeof ShowcaseAssetImportsRoute
+  ShowcaseErrorsRoute: typeof ShowcaseErrorsRoute
+  ShowcaseScrollerRoute: typeof ShowcaseScrollerRoute
+  ShowcaseIndexRoute: typeof ShowcaseIndexRoute
+}
+
+const ShowcaseRouteRouteChildren: ShowcaseRouteRouteChildren = {
   ShowcaseAssetImportsRoute: ShowcaseAssetImportsRoute,
   ShowcaseErrorsRoute: ShowcaseErrorsRoute,
   ShowcaseScrollerRoute: ShowcaseScrollerRoute,
   ShowcaseIndexRoute: ShowcaseIndexRoute,
+}
+
+const ShowcaseRouteRouteWithChildren = ShowcaseRouteRoute._addFileChildren(
+  ShowcaseRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  ShowcaseRouteRoute: ShowcaseRouteRouteWithChildren,
+  SettingsRoute: SettingsRoute,
+  TodosRoute: TodosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

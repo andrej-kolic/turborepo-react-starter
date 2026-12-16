@@ -14,7 +14,7 @@ export function ErrorDemos() {
       data-testid="error-demos"
     >
       <Card title="Route error" image={null}>
-        <p>Replaces the page; the header and nav stay.</p>
+        <p>Replaces the page.</p>
         <RouteErrorButton />
       </Card>
 

@@ -15,7 +15,7 @@ import {
 export class ShowcasePage {
   readonly page: Page;
   readonly homePage: Locator;
-  readonly showcasePage: Locator;
+  readonly menu: Locator;
   readonly resourceCards: Locator;
   readonly scroller: Locator;
   readonly errorDemos: Locator;
@@ -23,7 +23,7 @@ export class ShowcasePage {
   constructor(page: Page) {
     this.page = page;
     this.homePage = page.getByTestId('home-page');
-    this.showcasePage = page.getByTestId('showcase-page');
+    this.menu = page.getByRole('navigation', { name: 'Showcase pages' });
     this.resourceCards = page.getByTestId('resource-cards');
     this.scroller = page.getByTestId('scroller');
     this.errorDemos = page.getByTestId('error-demos');
@@ -42,11 +42,11 @@ export class ShowcasePage {
   }
 
   async openShowcaseFromHome(): Promise<void> {
-    await this.homePage.getByRole('link', { name: 'showcase' }).click();
+    await this.homePage.getByRole('link', { name: 'See the showcase' }).click();
   }
 
-  async openFromShowcase(name: string): Promise<void> {
-    await this.showcasePage.getByRole('link', { name }).click();
+  async openFromMenu(name: string): Promise<void> {
+    await this.menu.getByRole('link', { name }).click();
   }
 
   /**
