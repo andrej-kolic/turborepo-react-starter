@@ -9,10 +9,16 @@ describe('/showcase/errors', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
   });
 
   it('showsRouteErrorInLayout_whenThrowRouteErrorClicked', async () => {
-    renderAt('/showcase/errors');
+    vi.stubEnv('BUILD_ENVIRONMENT', 'staging');
+    // The app reads this value once, on import, so import it after setting it.
+    vi.resetModules();
+    const { renderAt: renderStagingAt } =
+      await import('../../../app/__test__/render-at');
+    renderStagingAt('/showcase/errors');
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Throw route error' }),

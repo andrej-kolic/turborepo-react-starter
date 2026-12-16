@@ -1,10 +1,15 @@
 import React from 'react';
 import { fireEvent, screen, render } from '@testing-library/react';
-import { ErrorDemos } from '..';
-import { AppErrorBoundary } from '../../../../../components/AppErrorBoundary';
-import { AppErrorThrower } from '../../AppErrorThrower';
 
-function renderInApp() {
+async function renderInApp() {
+  vi.stubEnv('BUILD_ENVIRONMENT', 'staging');
+  // The app reads this value once, on import, so import it after setting it.
+  vi.resetModules();
+  const { ErrorDemos } = await import('..');
+  const { AppErrorBoundary } =
+    await import('../../../../../components/AppErrorBoundary');
+  const { AppErrorThrower } = await import('../../AppErrorThrower');
+
   render(
     <AppErrorBoundary>
       <ErrorDemos />
@@ -21,10 +26,11 @@ describe('ErrorDemos', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
   });
 
-  it('showsErrorFallbackFromThrower_whenThrowAppErrorClicked', () => {
-    renderInApp();
+  it('showsErrorFallbackFromThrower_whenThrowAppErrorClicked', async () => {
+    await renderInApp();
 
     fireEvent.click(screen.getByRole('button', { name: 'Throw app error' }));
 
@@ -33,8 +39,8 @@ describe('ErrorDemos', () => {
     );
   });
 
-  it('showsDemosAgain_whenTryAgainClickedAfterAppError', () => {
-    renderInApp();
+  it('showsDemosAgain_whenTryAgainClickedAfterAppError', async () => {
+    await renderInApp();
 
     fireEvent.click(screen.getByRole('button', { name: 'Throw app error' }));
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
