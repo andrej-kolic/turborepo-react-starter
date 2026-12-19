@@ -28,7 +28,7 @@ The template repo ships two demo features: the todo app (`/todos`) and the showc
 
    - Home page, `packages/web/src/pages/home/index.tsx`: replace the title, subtitle and cards. Keep the `home-page` test ID and one `<h1>`.
    - Architecture page, `packages/web/src/pages/architecture/index.tsx`: replace the texts, links and grid layout with your project's, and update its test in `__test__/`. Keep the `architecture-page` test ID and one `<h1>`, and the files that draw the boxes and arrows, `DiagramBox.tsx` and `DiagramArrow.tsx`. In the root `README.md`, replace the screenshot of the diagram and its link.
-   - Footer, `packages/web/src/components/Footer/index.tsx`: replace the GitHub link. Keep the `app-footer` test ID, and the version and environment.
+   - Footer, `packages/web/src/components/Footer/index.tsx`: replace the GitHub link. Keep the `app-footer` test ID, and the version, environment and bundler.
 
 4. Regenerate the route tree and format:
 
