@@ -16,6 +16,7 @@ import { Route as ShowcaseRouteRouteImport } from './routes/showcase/route'
 import { Route as TodosRouteImport } from './routes/todos'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
 import { Route as DocsArchitectureRouteImport } from './routes/docs/architecture'
+import { Route as DocsEnvironmentsRouteImport } from './routes/docs/environments'
 import { Route as ShowcaseIndexRouteImport } from './routes/showcase/index'
 import { Route as ShowcaseAssetImportsRouteImport } from './routes/showcase/asset-imports'
 import { Route as ShowcaseErrorsRouteImport } from './routes/showcase/errors'
@@ -60,6 +61,13 @@ const DocsArchitectureRoute = DocsArchitectureRouteImport.update({
 } as any).lazy(() =>
   import('./routes/docs/architecture.lazy').then((d) => d.Route),
 )
+const DocsEnvironmentsRoute = DocsEnvironmentsRouteImport.update({
+  id: '/environments',
+  path: '/environments',
+  getParentRoute: () => DocsRouteRoute,
+} as any).lazy(() =>
+  import('./routes/docs/environments.lazy').then((d) => d.Route),
+)
 const ShowcaseIndexRoute = ShowcaseIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -94,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/docs/architecture': typeof DocsArchitectureRoute
+  '/docs/environments': typeof DocsEnvironmentsRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
   '/showcase/errors': typeof ShowcaseErrorsRoute
   '/showcase/scroller': typeof ShowcaseScrollerRoute
@@ -105,6 +114,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/docs/architecture': typeof DocsArchitectureRoute
+  '/docs/environments': typeof DocsEnvironmentsRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
   '/showcase/errors': typeof ShowcaseErrorsRoute
   '/showcase/scroller': typeof ShowcaseScrollerRoute
@@ -119,6 +129,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
   '/docs/architecture': typeof DocsArchitectureRoute
+  '/docs/environments': typeof DocsEnvironmentsRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
   '/showcase/errors': typeof ShowcaseErrorsRoute
   '/showcase/scroller': typeof ShowcaseScrollerRoute
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/todos'
     | '/docs/architecture'
+    | '/docs/environments'
     | '/showcase/asset-imports'
     | '/showcase/errors'
     | '/showcase/scroller'
@@ -145,6 +157,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/todos'
     | '/docs/architecture'
+    | '/docs/environments'
     | '/showcase/asset-imports'
     | '/showcase/errors'
     | '/showcase/scroller'
@@ -158,6 +171,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/todos'
     | '/docs/architecture'
+    | '/docs/environments'
     | '/showcase/asset-imports'
     | '/showcase/errors'
     | '/showcase/scroller'
@@ -224,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsArchitectureRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/docs/environments': {
+      id: '/docs/environments'
+      path: '/environments'
+      fullPath: '/docs/environments'
+      preLoaderRoute: typeof DocsEnvironmentsRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/showcase/': {
       id: '/showcase/'
       path: '/'
@@ -257,11 +278,13 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteRouteChildren {
   DocsArchitectureRoute: typeof DocsArchitectureRoute
+  DocsEnvironmentsRoute: typeof DocsEnvironmentsRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
 
 const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsArchitectureRoute: DocsArchitectureRoute,
+  DocsEnvironmentsRoute: DocsEnvironmentsRoute,
   DocsIndexRoute: DocsIndexRoute,
 }
 
