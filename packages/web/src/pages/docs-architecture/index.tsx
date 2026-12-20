@@ -1,6 +1,6 @@
 /**
- * Architecture page (`/architecture`): a diagram of how the template's parts
- * connect, and why it is built this way.
+ * Architecture page (`/docs/architecture`): a diagram of how the template's
+ * parts connect, and why it is built this way.
  *
  * This file holds the content: texts, links and grid layout. `DiagramBox` and
  * `DiagramArrow` draw any content, so a repo made from the template replaces
