@@ -16,7 +16,6 @@ describe('MainNav', () => {
       'Todos', // demo: the todos feature
       'Showcase', // demo: the showcase feature
       'Architecture',
-      'Settings',
     ]);
   });
 
