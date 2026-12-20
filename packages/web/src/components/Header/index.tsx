@@ -1,11 +1,14 @@
+import { buttonVariants } from '@repo/ui/shadcn/button';
 import { Link } from '@tanstack/react-router';
+import { Settings } from 'lucide-react';
 import LogoIcon from './assets/idea.svg'; // TODO: report for bad path
 import { MainNav } from '../MainNav';
 import { ThemeSwitch } from '../ThemeSwitch';
 
 /**
  * The bar at the top of every page: logo and title (one link to the home
- * page), page links, theme button.
+ * page), page links, theme button, and a gear button that opens the settings
+ * page.
  */
 export function Header({ title }: { title: string }) {
   return (
@@ -21,8 +24,15 @@ export function Header({ title }: { title: string }) {
           {title}
         </Link>
         <MainNav />
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center">
           <ThemeSwitch />
+          <Link
+            to="/settings"
+            aria-label="Settings"
+            className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+          >
+            <Settings />
+          </Link>
         </div>
       </div>
     </header>

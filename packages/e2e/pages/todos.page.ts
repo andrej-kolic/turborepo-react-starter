@@ -30,12 +30,12 @@ export class TodosPage {
   }
 
   /**
-   * Follows a link in the main navigation, as a visitor would: the page doesn't
-   * reload.
+   * Follows a link in the header (Todos in the main navigation, Settings the
+   * gear button), as a visitor would: the page doesn't reload.
    */
   async openByLink(name: 'Todos' | 'Settings'): Promise<void> {
     await this.page
-      .getByRole('navigation', { name: 'Main' })
+      .getByTestId('app-header')
       .getByRole('link', { name })
       .click();
   }
