@@ -55,7 +55,7 @@ This table lists the template repo's test IDs. A repo made from it lists its own
 | `not-found`         | `NotFound` (no route matches)                                   | `packages/web/src/components/NotFound/index.tsx`                        |
 | `home-page`         | `HomePage` (`/`)                                                | `packages/web/src/pages/home/index.tsx`                                 |
 | `todos-page`        | `TodosPage` (`/todos`), demo: the todos feature                 | `packages/web/src/pages/todos/index.tsx`                                |
-| `architecture-page` | `ArchitecturePage` (`/architecture`)                            | `packages/web/src/pages/architecture/index.tsx`                         |
+| `architecture-page` | `ArchitecturePage` (`/docs/architecture`)                       | `packages/web/src/pages/docs-architecture/index.tsx`                    |
 | `settings-page`     | `SettingsPage` (`/settings`)                                    | `packages/web/src/pages/settings/index.tsx`                             |
 
 `@repo/ui` components with a `data-testid` prop:

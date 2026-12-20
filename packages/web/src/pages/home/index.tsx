@@ -1,6 +1,6 @@
 /**
- * Home page (`/`): what the template is, links to its demos, and one card per
- * main feature.
+ * Home page (`/`): what the template is, links to its demos and its
+ * architecture, and one card per main feature.
  */
 
 import { Link } from '@tanstack/react-router';
@@ -75,7 +75,7 @@ export function HomePage() {
           <span className="whitespace-nowrap">bundler-independent</span>, tested
           in CI and ready to deploy.
         </p>
-        <div className="mt-2 flex flex-wrap justify-center gap-3 empty:hidden">
+        <div className="mt-2 flex flex-wrap justify-center gap-3">
           {/* demo: the todos feature */}
           <Link
             to="/todos"
@@ -92,6 +92,15 @@ export function HomePage() {
             })}
           >
             See the showcase
+          </Link>
+          <Link
+            to="/docs/architecture"
+            className={buttonVariants({
+              variant: 'secondary',
+              className: 'no-underline',
+            })}
+          >
+            See the architecture
           </Link>
         </div>
       </div>

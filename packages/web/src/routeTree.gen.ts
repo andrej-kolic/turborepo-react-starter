@@ -10,10 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ArchitectureRouteImport } from './routes/architecture'
+import { Route as DocsRouteRouteImport } from './routes/docs/route'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ShowcaseRouteRouteImport } from './routes/showcase/route'
 import { Route as TodosRouteImport } from './routes/todos'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsArchitectureRouteImport } from './routes/docs/architecture'
 import { Route as ShowcaseIndexRouteImport } from './routes/showcase/index'
 import { Route as ShowcaseAssetImportsRouteImport } from './routes/showcase/asset-imports'
 import { Route as ShowcaseErrorsRouteImport } from './routes/showcase/errors'
@@ -24,11 +26,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
-const ArchitectureRoute = ArchitectureRouteImport.update({
-  id: '/architecture',
-  path: '/architecture',
+const DocsRouteRoute = DocsRouteRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/architecture.lazy').then((d) => d.Route))
+} as any).lazy(() => import('./routes/docs/route.lazy').then((d) => d.Route))
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -46,6 +48,18 @@ const TodosRoute = TodosRouteImport.update({
   path: '/todos',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/todos.lazy').then((d) => d.Route))
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsArchitectureRoute = DocsArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
+  getParentRoute: () => DocsRouteRoute,
+} as any).lazy(() =>
+  import('./routes/docs/architecture.lazy').then((d) => d.Route),
+)
 const ShowcaseIndexRoute = ShowcaseIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -75,76 +89,86 @@ const ShowcaseScrollerRoute = ShowcaseScrollerRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteRouteWithChildren
   '/showcase': typeof ShowcaseRouteRouteWithChildren
-  '/architecture': typeof ArchitectureRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
+  '/docs/architecture': typeof DocsArchitectureRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
   '/showcase/errors': typeof ShowcaseErrorsRoute
   '/showcase/scroller': typeof ShowcaseScrollerRoute
+  '/docs/': typeof DocsIndexRoute
   '/showcase/': typeof ShowcaseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/architecture': typeof ArchitectureRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
+  '/docs/architecture': typeof DocsArchitectureRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
   '/showcase/errors': typeof ShowcaseErrorsRoute
   '/showcase/scroller': typeof ShowcaseScrollerRoute
+  '/docs': typeof DocsIndexRoute
   '/showcase': typeof ShowcaseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/docs': typeof DocsRouteRouteWithChildren
   '/showcase': typeof ShowcaseRouteRouteWithChildren
-  '/architecture': typeof ArchitectureRoute
   '/settings': typeof SettingsRoute
   '/todos': typeof TodosRoute
+  '/docs/architecture': typeof DocsArchitectureRoute
   '/showcase/asset-imports': typeof ShowcaseAssetImportsRoute
   '/showcase/errors': typeof ShowcaseErrorsRoute
   '/showcase/scroller': typeof ShowcaseScrollerRoute
+  '/docs/': typeof DocsIndexRoute
   '/showcase/': typeof ShowcaseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/docs'
     | '/showcase'
-    | '/architecture'
     | '/settings'
     | '/todos'
+    | '/docs/architecture'
     | '/showcase/asset-imports'
     | '/showcase/errors'
     | '/showcase/scroller'
+    | '/docs/'
     | '/showcase/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/architecture'
     | '/settings'
     | '/todos'
+    | '/docs/architecture'
     | '/showcase/asset-imports'
     | '/showcase/errors'
     | '/showcase/scroller'
+    | '/docs'
     | '/showcase'
   id:
     | '__root__'
     | '/'
+    | '/docs'
     | '/showcase'
-    | '/architecture'
     | '/settings'
     | '/todos'
+    | '/docs/architecture'
     | '/showcase/asset-imports'
     | '/showcase/errors'
     | '/showcase/scroller'
+    | '/docs/'
     | '/showcase/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocsRouteRoute: typeof DocsRouteRouteWithChildren
   ShowcaseRouteRoute: typeof ShowcaseRouteRouteWithChildren
-  ArchitectureRoute: typeof ArchitectureRoute
   SettingsRoute: typeof SettingsRoute
   TodosRoute: typeof TodosRoute
 }
@@ -158,11 +182,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/architecture': {
-      id: '/architecture'
-      path: '/architecture'
-      fullPath: '/architecture'
-      preLoaderRoute: typeof ArchitectureRouteImport
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -185,6 +209,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/todos'
       preLoaderRoute: typeof TodosRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/architecture': {
+      id: '/docs/architecture'
+      path: '/architecture'
+      fullPath: '/docs/architecture'
+      preLoaderRoute: typeof DocsArchitectureRouteImport
+      parentRoute: typeof DocsRouteRoute
     }
     '/showcase/': {
       id: '/showcase/'
@@ -217,6 +255,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DocsRouteRouteChildren {
+  DocsArchitectureRoute: typeof DocsArchitectureRoute
+  DocsIndexRoute: typeof DocsIndexRoute
+}
+
+const DocsRouteRouteChildren: DocsRouteRouteChildren = {
+  DocsArchitectureRoute: DocsArchitectureRoute,
+  DocsIndexRoute: DocsIndexRoute,
+}
+
+const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
+  DocsRouteRouteChildren,
+)
+
 interface ShowcaseRouteRouteChildren {
   ShowcaseAssetImportsRoute: typeof ShowcaseAssetImportsRoute
   ShowcaseErrorsRoute: typeof ShowcaseErrorsRoute
@@ -237,8 +289,8 @@ const ShowcaseRouteRouteWithChildren = ShowcaseRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocsRouteRoute: DocsRouteRouteWithChildren,
   ShowcaseRouteRoute: ShowcaseRouteRouteWithChildren,
-  ArchitectureRoute: ArchitectureRoute,
   SettingsRoute: SettingsRoute,
   TodosRoute: TodosRoute,
 }

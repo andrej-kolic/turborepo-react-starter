@@ -22,8 +22,8 @@ export function MainNav() {
       <Link to="/showcase" className={linkClass}>
         Showcase
       </Link>
-      <Link to="/architecture" className={linkClass}>
-        Architecture
+      <Link to="/docs" className={linkClass}>
+        Docs
       </Link>
     </nav>
   );
