@@ -26,13 +26,13 @@
     "@repo/commons": "workspace:*",
     "@repo/core": "workspace:*",
     "@repo/ui": "workspace:*",
-    "@sentry/react": "11.23.0",
+    "@sentry/react": "11.28.0",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "1.171.0",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-error-boundary": "6.1.6",
+    "react-error-boundary": "6.1.7",
     "zustand": "catalog:"
   },
   "devDependencies": {
