@@ -13,7 +13,12 @@ describe('docs layout', () => {
     expect(links.map((link) => link.textContent)).toEqual([
       'Architecture',
       'Environments',
+      'Storybook',
     ]);
+    expect(links[2]).toHaveAttribute(
+      'href',
+      'https://andrej-kolic.github.io/turborepo-react-starter/',
+    );
     expect(links[0]).toHaveAttribute('aria-current', 'page');
     expect(
       await screen.findByRole('region', { name: 'Architecture' }),
