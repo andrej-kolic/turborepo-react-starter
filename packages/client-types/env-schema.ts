@@ -51,7 +51,7 @@ export const environmentSchema = z.strictObject({
       [
         z.literal('mock'),
         z.url(API_URL_MESSAGE).refine((url) => !/[?#]/.test(url), {
-          message:
+          error:
             'must not have a query string or #: the API functions append paths to it',
         }),
       ],
