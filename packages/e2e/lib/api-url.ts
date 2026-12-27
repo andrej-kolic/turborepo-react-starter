@@ -3,20 +3,7 @@
  * API built into the app.
  */
 
-import { join } from 'node:path';
-import { readEnvFiles } from '@repo/dev-tools/config/environment';
-import { packageDir } from '@repo/dev-tools/config/package-dir';
-import { envDir } from '@repo/web/tooling';
-import { PROFILE } from './build-profile';
-
-const values = readEnvFiles({
-  envDir: join(packageDir('@repo/web/tooling', import.meta.url), envDir),
-  buildEnvironment: process.env.BUILD_ENVIRONMENT ?? '',
-  // `.env.profile` loads after `.env.dev-server`, so a dev server under test
-  // (`TARGET_URL`) gets the same address as a build.
-  devServer: false,
-  profile: PROFILE,
-});
+import { BUILD_ENV } from './build-env';
 
 /**
  * The API the tested app was built with: `APP_REACT_API_URL` from the shell,
@@ -25,7 +12,7 @@ const values = readEnvFiles({
  * If you test an app that is already running (`TARGET_URL`), set it in the
  * shell to the value that app was built with.
  */
-export const API_URL = (values.APP_REACT_API_URL ?? '').replace(/\/+$/, '');
+export const API_URL = (BUILD_ENV.APP_REACT_API_URL ?? '').replace(/\/+$/, '');
 
 // An empty address would make the tests answer every request, the app's own
 // files included, and fail with errors that don't name the cause.

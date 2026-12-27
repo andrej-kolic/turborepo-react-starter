@@ -184,8 +184,9 @@ export function loadEnvironmentVariables({
  * loads them: `{ APP_REACT_API_URL: 'https://api.example.test', ... }` on a
  * profile.
  * Writes nothing to `process.env` and validates nothing: E2E reads the build's
- * API address with it, and a value written into `process.env` would change
- * Turbo's hash of the build, so the preview would not reuse the checked one
+ * API address and title with it, and a value written into `process.env` would
+ * change Turbo's hash of the build, so the preview would not reuse the checked
+ * one
  * (docs/template/decisions/T0040-check-builds-load-env-profile.md).
  *
  * @param envDir directory where .env files are located
