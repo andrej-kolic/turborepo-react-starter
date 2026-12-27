@@ -3,10 +3,11 @@ name: x-browser-validation
 description: >-
   Live dev verification — assert DOM, text, and selectors against the running
   app or Storybook (browser-tools, MCP, or CLI). Not CI regression (`pnpm e2e`).
-  Use when the user mentions browser open, browser validate, browser read,
-  browser eval, browser snapshot, browser screenshot, --attach, chrome-devtools
-  MCP, DOM assertions, or checking rendered UI in local, CLI, remote, or Cloud
-  Agent environments.
+  Use to check what a page is at one moment: content, structure, styles, look,
+  or the result of an action such as a click. Also when the user mentions
+  browser open, browser validate, browser read, browser eval, browser snapshot,
+  browser screenshot, --attach, chrome-devtools MCP, DOM assertions, or checking
+  rendered UI in local, CLI, remote, or Cloud Agent environments.
 ---
 # Browser Validation
 

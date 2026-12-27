@@ -66,9 +66,19 @@ and pass `--url` with the `previewUrl` from that app's `package.json` (or set `T
 
 Avoid root `pnpm dev` unless you need all bundlers + Storybook + commons watch at once; it is heavy.
 
+## Pick a tool to check the app
+
+Pick by what the question is about:
+
+- **Logic or data**, no browser needed: `pnpm test`.
+- **A state**, what the page is once it has settled (content, structure, styles, look), or what an action such as a click leads to: `x-browser-validation` skill (`pnpm browser eval` can click). For a `@repo/ui` component on its own, run it on Storybook.
+- **A process**, anything that changes, moves or takes time (loading, rendering, responding, network): `x-browser-capture` skill. It only records: it doesn't click or check a result.
+- **The user's own browser**, when the check needs their login or open tabs, or they want to watch: the browser extension (`mcp__claude-in-chrome__*`).
+- **A guard**, what must keep working after this change: an E2E test, `pnpm e2e`.
+
 ## Validation map
 
-- While developing: browser snapshot / screenshot / validate (browser-tools)
+- While developing: [Pick a tool to check the app](#pick-a-tool-to-check-the-app)
 - CI regression: the full Playwright E2E suite on every bundler's preview build in verify-build.yml (`BUNDLER` in `.env` locally)
 - Multi-bundler boot: verify-dev.yml (every bundler's dev server, `@smoke` test)
 - Mock inside the app: verify-mock.yml (`@in-app-mock` test, on PRs that change the mock; not required)
@@ -120,9 +130,6 @@ Decision records: a decision about the template repo goes in `docs/template/deci
 | [`docs/template/design-spec-validation.md`](docs/template/design-spec-validation.md)               | Agent design checks: snapshot, screenshot, `browser eval`                                     |
 | [`docs/template/sync.md`](docs/template/sync.md)                                                   | Sync a repo made from the template: steps, the sync issue, the last-sync line                 |
 | [`docs/template/decisions/`](docs/template/decisions/)                                             | Decision records: why the repo works this way                                                 |
-
-Pick the **lightest** tool for the question: `pnpm test` (logic) · `pnpm e2e` (CI regression) ·
-Storybook (isolated UI) · browser-validation skill (live dev DOM/text) · browser-capture skill (artifacts).
 
 ## Agent config (rulesync)
 

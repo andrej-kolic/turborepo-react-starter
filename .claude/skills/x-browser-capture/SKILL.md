@@ -3,10 +3,12 @@ name: x-browser-capture
 description: >-
   Capture Chrome DevTools artifacts — HAR, Playwright traces, Web Vitals
   (LCP/CLS/INP), console logs, and recorded interactions — via the
-  devtools-capture MCP server or the browser-capture CLI. Use when the user asks
-  to record a trace, profile performance, capture network/HAR, dump console, or
-  produce a CI debugging artifact. For routine DOM/text checks, use the
-  browser-validation skill instead.
+  devtools-capture MCP server or the browser-capture CLI. Use to check what
+  happens over time, while a page loads, runs or responds; it only records, it
+  doesn't click or check a result. Also when the user asks to record a trace,
+  profile performance, capture network/HAR, dump console, or produce a CI
+  debugging artifact. For routine DOM/text checks, use the browser-validation
+  skill instead.
 ---
 # Browser Capture
 
