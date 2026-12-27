@@ -71,8 +71,8 @@ Avoid root `pnpm dev` unless you need all bundlers + Storybook + commons watch a
 Pick by what the question is about:
 
 - **Logic or data**, no browser needed: `pnpm test`.
-- **A state**, what the page is once it has settled (content, structure, styles, look): `x-browser-validation` skill. For a `@repo/ui` component on its own, run it on Storybook.
-- **A process**, anything that changes, moves or takes time (loading, rendering, responding, network): `x-browser-capture` skill. A check of the settled page can't show it.
+- **A state**, what the page is once it has settled (content, structure, styles, look), or what an action such as a click leads to: `x-browser-validation` skill (`pnpm browser eval` can click). For a `@repo/ui` component on its own, run it on Storybook.
+- **A process**, anything that changes, moves or takes time (loading, rendering, responding, network): `x-browser-capture` skill. It only records: it doesn't click or check a result.
 - **The user's own browser**, when the check needs their login or open tabs, or they want to watch: the browser extension (`mcp__claude-in-chrome__*`).
 - **A guard**, what must keep working after this change: an E2E test, `pnpm e2e`.
 
