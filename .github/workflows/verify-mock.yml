@@ -19,6 +19,7 @@ on:
       - 'packages/e2e/tests/in-app-mock.spec.ts'
       - 'packages/e2e/playwright.config.ts'
       - 'packages/e2e/lib/api-url.ts'
+      - 'packages/e2e/lib/build-env.ts'
       - 'packages/e2e/lib/build-profile.ts'
       - 'packages/dev-tools/config/environment.ts'
       - 'packages/web/.env.profile'

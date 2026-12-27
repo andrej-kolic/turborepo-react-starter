@@ -1,5 +1,6 @@
 import { environmentSchema } from '@repo/client-types/env-schema';
 import { expect, test } from '../fixtures/app-target';
+import { BUILD_ENV } from '../lib/build-env';
 import { AppPage } from '../pages/app.page';
 import { ShowcasePage } from '../pages/showcase.page'; // demo: the showcase feature
 
@@ -45,6 +46,19 @@ test.describe('app smoke', () => {
       appPage.architecturePage.getByRole('heading', { level: 1 }),
     ).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/docs/architecture');
+  });
+
+  test('shows the APP_REACT_TITLE of the build in the header', async ({
+    page,
+  }) => {
+    const title = BUILD_ENV.APP_REACT_TITLE ?? '';
+    // Every header contains an empty text, so with an empty title the last
+    // check would always pass.
+    expect(title, 'APP_REACT_TITLE').not.toBe('');
+    const appPage = new AppPage(page);
+    await appPage.goto();
+
+    await expect(appPage.header).toContainText(title);
   });
 
   test('shows the build version, environment and bundler in the footer', async ({
