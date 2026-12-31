@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
-    "@fontsource-variable/roboto": "5.3.1",
+    "@fontsource-variable/roboto": "6.0.1",
     "@repo/commons": "workspace:*",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
