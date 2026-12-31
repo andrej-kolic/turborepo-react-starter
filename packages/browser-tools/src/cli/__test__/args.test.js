@@ -30,6 +30,18 @@ describe('parseArgs', () => {
     expect(options.json).toBe(true);
   });
 
+  it('preserves equals signs in inline option values', () => {
+    const { options } = parseArgs([
+      '--url=http://x.test/?a=b&c=d',
+      '--selector=[data-testid=app-header]',
+    ]);
+
+    expect(options).toEqual({
+      url: 'http://x.test/?a=b&c=d',
+      selector: '[data-testid=app-header]',
+    });
+  });
+
   it('collects positionals', () => {
     const { positionals } = parseArgs([
       'path/to/file',
