@@ -16,6 +16,7 @@ export function isTruthyFlag(value) {
 
 /**
  * Parse argv into positional args and `--key` / `--key=value` options.
+ * Only the first `=` separates the key from its inline value.
  *
  * @param {string[]} argv
  * @returns {{
@@ -35,12 +36,12 @@ export function parseArgs(argv) {
       positionals.push(arg);
       continue;
     }
-    const withoutPrefix = arg.slice(2);
-    const [key = '', inlineValue] = withoutPrefix.split('=', 2);
-    if (inlineValue !== undefined) {
-      options[key] = inlineValue;
+    const separator = arg.indexOf('=');
+    if (separator !== -1) {
+      options[arg.slice(2, separator)] = arg.slice(separator + 1);
       continue;
     }
+    const key = arg.slice(2);
     const next = argv[i + 1];
     if (next && !next.startsWith('--')) {
       options[key] = next;
