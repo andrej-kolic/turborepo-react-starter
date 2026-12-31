@@ -15,7 +15,7 @@ catalog:
   '@types/node': '26.6.12'
 
   # Build tools
-  vite: 8.4.4
+  vite: 8.4.6
   browserslist-to-esbuild: 2.1.1
   tsx: '4.23.16'
   serve: 14.2.8
@@ -30,10 +30,10 @@ catalog:
   '@tailwindcss/postcss': 4.3.5
   postcss: 8.5.35
   # Icons (@repo/ui, @repo/web)
-  lucide-react: 1.94.0
+  lucide-react: 1.96.0
 
   # Lint
-  oxlint: 1.98.0
+  oxlint: 1.99.0
 
   # Bundle size
   size-limit: 14.3.0
@@ -44,12 +44,12 @@ catalog:
 
   # Server state (@repo/core, @repo/web): react-query depends on query-core at
   # its own exact version, so the two move together.
-  '@tanstack/query-core': 5.108.9
-  '@tanstack/react-query': 5.108.9
+  '@tanstack/query-core': 5.109.0
+  '@tanstack/react-query': 5.109.0
 
   # State and API mocking (@repo/core, @repo/web)
-  zustand: 5.1.0
-  msw: 3.0.12
+  zustand: 5.1.1
+  msw: 3.0.13
 
   # Browser capture
   playwright-core: 1.66.1
